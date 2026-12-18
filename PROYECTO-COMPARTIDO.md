@@ -80,3 +80,13 @@ En ~40 segundos se actualiza automáticamente `https://aldahirenciso.github.io/n
   - QA independiente (`APROBADO` 2.ª pasada): 0 errores consola/HTTP, 0 imágenes rotas, Mega-Menú sin recorte (`731px < 900px`), fachada Vimeo sin 401 y paridad SHA-256 con `_deploy_cf/`.
 - **Pendiente (con cliente):** foto grupal nueva del equipo actual (provisionalmente se muestra Recepción 101), validar precios calculadora (`$3,200–$4,800` / `$75,000`) y fotos opcionales propias de equipos nuevos.
 - **Publicado:** GitHub Pages (`main`) y Cloudflare Preview (`nara-med-spa-preview.abundiss-hub.workers.dev`). **Turno:** espera feedback del cliente.
+
+---
+
+## 7. Turno Antigravity — 2026-12-18 (Cierre de retratos de estudio y Vimeo)
+- **Cambios en `generate_site.py` (+ 14 HTML regenerados y sincronizados a `_deploy_cf/` con paridad SHA-256):**
+  - Unificados los 6 retratos del equipo en `conocenos.html` (`background:#F7F6FA;`, `object-fit:cover; object-position:50% 16%;`) reemplazando las 3 fotos con aro rosa (`Foto-Dra.-Steph-1.png`, `Foto-Moni.png`, `Foto-Saris.png`) por `equipo-dra-stephanie.webp`, `equipo-monica-casillas.webp` y `equipo-sara-aguirre.webp` (+ actualización de `equipo-karen-rangel.webp` y `equipo-sherlyn-carballo.webp`).
+  - Actualizado el avatar circular de la Dra. Stephanie en el Hero de `index.html` a `assets/img/equipo-dra-stephanie.webp` (`object-position:50% 15%`), dejando intacto el Mapa Anatómico Facial.
+  - Cambiado el enlace externo de Vimeo en `servicio-piel-corporal.html` por contenedor clic-para-incrustar (clic, `Enter` y `Espacio`) con póster `RellenoGluteos2-1.png`, botón `▶ Reproducir Aquí` e iframe `1027023903?color=C9A46A&title=0&byline=0&portrait=0&autoplay=1` (`allow="autoplay; fullscreen; picture-in-picture; clipboard-write"`).
+- **QA independiente (`APROBADO` en escritorio 1440×900 y móvil 390×844 en vivo):** 0 errores consola/HTTP al cargar, 0 imágenes rotas, 0 URLs/fondos rosas obsoletos. Nota: tras inyectar el iframe en Chromium headless, `player.vimeo.com` devuelve HTTP 401/Cloudflare Turnstile (mismo caso que `1009728451` en `index.html`); validar reproducción real en navegador humano.
+- **Publicado:** Cloudflare Preview (`49300e01-e093-4654-8ff6-a6bceed6483d`) y GitHub Pages (`main`). **Turno:** validación final de Diana/Nara.

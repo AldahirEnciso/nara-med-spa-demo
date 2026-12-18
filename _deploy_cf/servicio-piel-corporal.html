@@ -436,8 +436,8 @@
       transition: transform 0.65s ease;
     }
     .card:hover .card-img img { transform: scale(1.07); }
-    .card-img.portrait-team { height: 350px; }
-    .card-img.portrait-team img { object-position: 50% 16%; }
+    .card-img.portrait-team { height: 350px; background: #F7F6FA; }
+    .card-img.portrait-team img { object-fit: cover; object-position: 50% 16%; }
     .card-img.portrait-facility { height: 330px; }
     .card-img.portrait-facility img { object-position: center 32%; }
     .card-img.portrait-logo img { object-position: center 22%; }
@@ -1331,13 +1331,13 @@
   <section class="section" style="background: var(--bg-dark); color:#fff;">
     <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:38px;align-items:center;">
       <div style="border-radius:22px;overflow:hidden;border:2px solid var(--border-gold);background:#0c090a;">
-        <a href="https://vimeo.com/1027023903" target="_blank" rel="noopener" aria-label="Ver Video Clínico en Vimeo sobre Procedimientos para la Piel y Remodelación Corporal Médica" style="position:relative;display:block;padding-top:56.25%;text-decoration:none;overflow:hidden;">
+        <div role="button" tabindex="0" aria-label="Reproducir Video Clínico sobre Procedimientos para la Piel y Remodelación Corporal Médica" data-vimeo-src="https://player.vimeo.com/video/1027023903?color=C9A46A&title=0&byline=0&portrait=0&autoplay=1" data-vimeo-title="Procedimientos para la Piel y Remodelación Corporal Médica Video Clínico" style="position:relative;display:block;padding-top:56.25%;background:#0e0a0b;cursor:pointer;overflow:hidden;" onclick="if(this.querySelector('iframe'))return;var f=document.createElement('iframe');f.src=this.dataset.vimeoSrc;f.title=this.dataset.vimeoTitle;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';f.allow='autoplay; fullscreen; picture-in-picture; clipboard-write';f.allowFullscreen=true;this.removeAttribute('role');this.removeAttribute('tabindex');this.style.cursor='default';this.innerHTML='';this.appendChild(f);" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
           <img src="https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png" alt="Procedimientos para la Piel y Remodelación Corporal Médica Video Clínico en Nara Med Spa Tijuana" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.76);transition:transform 0.55s ease;" />
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,17,0.18) 0%,rgba(20,15,17,0.82) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px;">
-            <span class="btn btn-gold" style="pointer-events:none;box-shadow:0 14px 32px rgba(0,0,0,0.45);">▶ Ver Video Clínico en Vimeo →</span>
-            <span style="color:#F1E4E2;font-size:0.84rem;font-weight:500;">Abre el video real en alta definición en una nueva pestaña</span>
+            <span class="btn btn-gold" style="pointer-events:none;box-shadow:0 14px 32px rgba(0,0,0,0.45);">▶ Reproducir Aquí</span>
+            <span style="color:#F1E4E2;font-size:0.84rem;font-weight:500;">Haz clic para reproducir el video en alta definición sin salir de la página</span>
           </div>
-        </a>
+        </div>
       </div>
       <div>
         <span class="eyebrow" style="background:rgba(201,164,106,0.16);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Video Clínico del Procedimiento</span>

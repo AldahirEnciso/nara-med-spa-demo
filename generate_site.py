@@ -555,8 +555,8 @@ SHARED_CSS = """
       transition: transform 0.65s ease;
     }
     .card:hover .card-img img { transform: scale(1.07); }
-    .card-img.portrait-team { height: 350px; }
-    .card-img.portrait-team img { object-position: 50% 16%; }
+    .card-img.portrait-team { height: 350px; background: #F7F6FA; }
+    .card-img.portrait-team img { object-fit: cover; object-position: 50% 16%; }
     .card-img.portrait-facility { height: 330px; }
     .card-img.portrait-facility img { object-position: center 32%; }
     .card-img.portrait-logo img { object-position: center 22%; }
@@ -1628,7 +1628,7 @@ HOME_BODY = f"""
         </div>
         <div style="padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#fff;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0010_Foto-Dra.-Steph-1.png" alt="Dra. Stephanie Flores" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);" />
+            <img src="assets/img/equipo-dra-stephanie.webp" alt="Dra. Stephanie Flores" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid var(--gold);" />
             <div>
               <strong style="display:block;font-size:0.95rem;">Dra. Stephanie Flores · Directora Médica</strong>
               <span style="font-size:0.78rem;color:var(--gold-light);">Maestría en Medicina Estética y Regenerativa · Céd. 11777648</span>
@@ -2357,16 +2357,16 @@ def build_service_subpage(filename, seo_title, seo_desc, h1, category, lead, alb
     if video_embed:
         if "vimeo.com" in video_embed:
             vimeo_id = video_embed.split("/video/")[-1].split("?")[0].strip("/")
-            vimeo_url = f"https://vimeo.com/{vimeo_id}"
+            vimeo_src = f"https://player.vimeo.com/video/{vimeo_id}?color=C9A46A&title=0&byline=0&portrait=0&autoplay=1"
             video_poster = "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png"
             video_media_html = f"""
-        <a href="{vimeo_url}" target="_blank" rel="noopener" aria-label="Ver Video Clínico en Vimeo sobre {h1}" style="position:relative;display:block;padding-top:56.25%;text-decoration:none;overflow:hidden;">
+        <div role="button" tabindex="0" aria-label="Reproducir Video Clínico sobre {h1}" data-vimeo-src="{vimeo_src}" data-vimeo-title="{h1} Video Clínico" style="position:relative;display:block;padding-top:56.25%;background:#0e0a0b;cursor:pointer;overflow:hidden;" onclick="if(this.querySelector('iframe'))return;var f=document.createElement('iframe');f.src=this.dataset.vimeoSrc;f.title=this.dataset.vimeoTitle;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';f.allow='autoplay; fullscreen; picture-in-picture; clipboard-write';f.allowFullscreen=true;this.removeAttribute('role');this.removeAttribute('tabindex');this.style.cursor='default';this.innerHTML='';this.appendChild(f);" onkeydown="if(event.key==='Enter'||event.key===' '){{event.preventDefault();this.click();}}">
           <img src="{video_poster}" alt="{h1} Video Clínico en Nara Med Spa Tijuana" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.76);transition:transform 0.55s ease;" />
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,17,0.18) 0%,rgba(20,15,17,0.82) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px;">
-            <span class="btn btn-gold" style="pointer-events:none;box-shadow:0 14px 32px rgba(0,0,0,0.45);">▶ Ver Video Clínico en Vimeo →</span>
-            <span style="color:#F1E4E2;font-size:0.84rem;font-weight:500;">Abre el video real en alta definición en una nueva pestaña</span>
+            <span class="btn btn-gold" style="pointer-events:none;box-shadow:0 14px 32px rgba(0,0,0,0.45);">▶ Reproducir Aquí</span>
+            <span style="color:#F1E4E2;font-size:0.84rem;font-weight:500;">Haz clic para reproducir el video en alta definición sin salir de la página</span>
           </div>
-        </a>"""
+        </div>"""
         else:
             video_media_html = f"""
         <div style="position:relative;padding-top:56.25%;">
@@ -2892,8 +2892,8 @@ CONOCENOS_BODY = """
 
       <div class="grid-3">
         <article class="card reveal-up">
-          <div class="card-img portrait-team" style="background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
-            <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0010_Foto-Dra.-Steph-1.png" alt="Dra. Stephanie Flores Médico Estético" style="object-position:top;" />
+          <div class="card-img portrait-team">
+            <img src="assets/img/equipo-dra-stephanie.webp" alt="Dra. Stephanie Flores Médico Estético" />
           </div>
           <div class="card-body">
             <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Médico Estético · CÉD. PROF. 11777648</span>
@@ -2903,7 +2903,7 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img portrait-team" style="background:#ffffff;">
+          <div class="card-img portrait-team">
             <img src="assets/img/equipo-sherline-gonzalez.webp" alt="Sherline González Cosmetóloga Cosmiatra en Nara Med Spa" />
           </div>
           <div class="card-body">
@@ -2914,7 +2914,7 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img portrait-team" style="background:#f5f0ee;">
+          <div class="card-img portrait-team">
             <img src="assets/img/equipo-sherlyn-carballo.webp" alt="Sherlyn Carballo Especialista en Masoterapia y Estética Corporal en Nara Med Spa" />
           </div>
           <div class="card-body">
@@ -2925,7 +2925,7 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img portrait-team" style="background:#2a2220;">
+          <div class="card-img portrait-team">
             <img src="assets/img/equipo-karen-rangel.webp" alt="Karen Rangel Enfermera Cuidados Clínicos y Sueroterapia IV en Nara Med Spa" />
           </div>
           <div class="card-body">
@@ -2936,8 +2936,8 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img portrait-team" style="background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
-            <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0014_Foto-Moni.png" alt="Lic. Mónica Casillas Asesora" style="object-position:top;" />
+          <div class="card-img portrait-team">
+            <img src="assets/img/equipo-monica-casillas.webp" alt="Lic. Mónica Casillas Asesora" />
           </div>
           <div class="card-body">
             <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Asesora Clínica</span>
@@ -2947,8 +2947,8 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img portrait-team" style="background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
-            <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0002_Foto-Saris.png" alt="Sara Aguirre Recepcionista" style="object-position:top;" />
+          <div class="card-img portrait-team">
+            <img src="assets/img/equipo-sara-aguirre.webp" alt="Sara Aguirre Recepcionista" />
           </div>
           <div class="card-body">
             <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Recepción y Atención al Paciente</span>
