@@ -273,12 +273,15 @@ SHARED_CSS = """
       right: 24px;
       width: auto;
       max-width: 1292px;
+      max-height: calc(100vh - 185px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       margin: 0 auto;
       transform: translateY(8px);
       background: var(--bg-dark-card);
       border: 1.5px solid var(--border-gold);
       border-radius: 0 0 22px 22px;
-      padding: 26px;
+      padding: 18px 22px;
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88);
       opacity: 0;
       visibility: hidden;
@@ -305,13 +308,13 @@ SHARED_CSS = """
     .mega-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      gap: 14px;
     }
     .mega-col {
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 12px 13px;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
     .mega-col:hover {
@@ -320,10 +323,10 @@ SHARED_CSS = """
     }
     .mega-col-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--gold-light);
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(201, 164, 106, 0.25);
       display: flex;
       align-items: center;
@@ -332,25 +335,26 @@ SHARED_CSS = """
     }
     .mega-col-title:hover { color: #fff; }
     .mega-subhead {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--rose-primary);
       font-weight: 800;
-      margin: 10px 0 6px;
+      margin: 7px 0 4px;
       display: block;
     }
     .mega-list { list-style: none; }
-    .mega-list li { margin-bottom: 5px; }
+    .mega-list li { margin-bottom: 2px; }
     .mega-list a {
       color: #dfd4d6;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      line-height: 1.35;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 6px;
-      border-radius: 8px;
+      gap: 5px;
+      padding: 2px 6px;
+      border-radius: 7px;
       transition: all 0.18s ease;
     }
     .mega-list a:hover {
@@ -359,14 +363,14 @@ SHARED_CSS = """
       transform: translateX(4px);
     }
     .mega-footer {
-      margin-top: 18px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* DROPDOWN SIMPLE PARA ANTES Y DESPUÉS CON PUENTE INVISIBLE */
@@ -551,6 +555,11 @@ SHARED_CSS = """
       transition: transform 0.65s ease;
     }
     .card:hover .card-img img { transform: scale(1.07); }
+    .card-img.portrait-team { height: 350px; }
+    .card-img.portrait-team img { object-position: 50% 16%; }
+    .card-img.portrait-facility { height: 330px; }
+    .card-img.portrait-facility img { object-position: center 32%; }
+    .card-img.portrait-logo img { object-position: center 22%; }
     .card-badge {
       position: absolute;
       top: 14px;
@@ -941,7 +950,7 @@ SHARED_CSS = """
       .nav-link { width: 100%; justify-content: space-between; padding: 15px 2px; font-size: 1rem; text-align: left; }
       .mega-menu, .dropdown-menu {
         display: none; position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
-        min-width: 0; max-width: none; margin: 0 0 12px; padding: 14px; box-shadow: none; border-radius: 14px;
+        min-width: 0; max-width: none; max-height: none; overflow-y: visible; margin: 0 0 12px; padding: 14px; box-shadow: none; border-radius: 14px;
       }
       .mega-menu::before, .dropdown-menu::before { display: none; }
       .has-mega.open .mega-menu, .nav-item.dropdown-open .dropdown-menu { display: block; }
@@ -957,12 +966,12 @@ def render_header(active_page="inicio"):
   <div class="topbar">
     <div class="topbar-inner">
       <div class="topbar-badges">
-        <span><i class="gold-dot"></i> Torre Norte, Consultorio 505 · Zona Río, Tijuana, B.C.</span>
+        <span><i class="gold-dot"></i> Torre Norte, Piso 1, Consultorio 101 · Zona Río, Tijuana, B.C.</span>
         <span><i class="gold-dot"></i> Dra. Stephanie Flores · Céd. Prof. 11777648</span>
         <span><i class="gold-dot"></i> Productos Certificados por COFEPRIS</span>
       </div>
       <div class="topbar-links">
-        <span>Lun – Sáb: 9:00 A.M. – 5:00 P.M.</span>
+        <span>Lun – Vie: 9:00 A.M. – 7:00 P.M. | Sáb: 9:00 A.M. – 6:00 P.M.</span>
         <a href="tel:+526632061157">📞 +52 663 206 1157</a>
         <a href="auditoria.html" style="background: rgba(255,77,94,0.2); color: #ff9aa3; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(255,77,94,0.4);">Ver Diagnóstico Web Actual</a>
       </div>
@@ -998,6 +1007,7 @@ def render_header(active_page="inicio"):
                     <li><a href="servicio-toxina-botulinica.html#baby-botox">✦ Baby Botox Preventivo</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html">✦ Bioestimulación de Colágeno</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#hilos-pdo">✦ Hilos Tensores PDO (Lifting)</a></li>
+                    <li><a href="servicio-pdrn-rejuvenecimiento.html#hilos-lisos">✦ Revitalizante con Hilos Lisos</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn">✦ ADN de Salmón Facial (PDRN)</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#colageno">✦ Nutrición Facial (Skinbooster)</a></li>
                   </ul>
@@ -1024,6 +1034,7 @@ def render_header(active_page="inicio"):
                   <span class="mega-subhead">Contorno de Ojos</span>
                   <ul class="mega-list">
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#ojeras">✦ Corrección de Ojeras</a></li>
+                    <li><a href="servicio-pdrn-rejuvenecimiento.html#bolsas-subpalpebrales">✦ Bolsas Subpalpebrales</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn-ojos">✦ Líneas Finas Periocular</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn-ojos">✦ ADN de Salmón en Ojos</a></li>
                   </ul>
@@ -1038,13 +1049,13 @@ def render_header(active_page="inicio"):
                     <li><a href="servicio-piel-corporal.html#melasma">✦ Despigmentante / Melasma</a></li>
                     <li><a href="servicio-piel-corporal.html#acne">✦ Control de Piel Grasa y Poros</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Enzimas Reafirmantes</a></li>
-                    <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Eliminación de Verrugas</a></li>
+                    <li><a href="servicio-piel-corporal.html#verrugas">✦ Verrugas (Plasma Pen)</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Control de Caída de Cabello</a></li>
                   </ul>
                   <span class="mega-subhead">Médico Corporal</span>
                   <ul class="mega-list">
                     <li><a href="servicio-piel-corporal.html#gluteos">✦ Relleno de Glúteos sin Cirugía</a></li>
-                    <li><a href="servicio-piel-corporal.html#tirzepatida">✦ Quemador de Grasa (Enzimas)</a></li>
+                    <li><a href="servicio-piel-corporal.html#peptidos-otesaly">✦ Péptidos (Quemador Otesaly)</a></li>
                     <li><a href="servicio-piel-corporal.html#tirzepatida">✦ Control de Peso (Tirzepatida)</a></li>
                     <li><a href="servicio-piel-corporal.html#varices">✦ Eliminación de Várices</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Rejuvenecimiento Cuello y Manos</a></li>
@@ -1056,16 +1067,21 @@ def render_header(active_page="inicio"):
                   <a href="servicio-aparatologia.html" class="mega-col-title">Aparatología <span>→</span></a>
                   <span class="mega-subhead">Tecnología Médica</span>
                   <ul class="mega-list">
-                    <li><a href="servicio-aparatologia.html#hifu">✦ Ultraformer (HIFU Lifting)</a></li>
+                    <li><a href="servicio-aparatologia.html#hifu">✦ Ultraformer HIFU</a></li>
                     <li><a href="servicio-aparatologia.html#co2">✦ Láser CO2 Fraccionado</a></li>
-                    <li><a href="servicio-aparatologia.html#zeus">✦ Zeus (Microagujas + RF)</a></li>
+                    <li><a href="servicio-aparatologia.html#picolaser">✦ Picoláser y Hollywood Peel</a></li>
+                    <li><a href="servicio-aparatologia.html#endolaser">✦ Endoláser · Perfilado Láser</a></li>
+                    <li><a href="servicio-aparatologia.html#rf-fraccionada">✦ RF Facial y Fraccionada</a></li>
+                    <li><a href="servicio-aparatologia.html#ipl">✦ IPL y Microneedling PDRN</a></li>
+                    <li><a href="servicio-aparatologia.html#camara-hiperbarica">✦ Cámara Hiperbárica</a></li>
                     <li><a href="servicio-aparatologia.html#soprano">✦ Depilación Soprano Titanium</a></li>
                   </ul>
                   <span class="mega-subhead">Cosmetología Clínica</span>
                   <ul class="mega-list">
-                    <li><a href="servicio-cosmetologia.html#faciales">✦ Limpiezas Faciales Profundas</a></li>
-                    <li><a href="servicio-cosmetologia.html#masajes">✦ Masajes Manuales Terapéuticos</a></li>
-                    <li><a href="servicio-cosmetologia.html#corporales">✦ Tratamientos Corporales Moldeo</a></li>
+                    <li><a href="servicio-cosmetologia.html#microdermoabrasion">✦ Faciales, Microdermo y Despigmentante</a></li>
+                    <li><a href="servicio-cosmetologia.html#cavitacion">✦ Cavitación, RF Corporal y Anticelulítico</a></li>
+                    <li><a href="servicio-cosmetologia.html#levantamiento-gluteos">✦ Levantamiento Glúteos y Cintura Perfecta</a></li>
+                    <li><a href="servicio-cosmetologia.html#masaje-reductivo">✦ Masaje Reductivo y Detox Iónico</a></li>
                   </ul>
                 </div>
 
@@ -1076,13 +1092,10 @@ def render_header(active_page="inicio"):
                   <ul class="mega-list">
                     <li><a href="sueroterapia.html#nad">💧 Suero NAD+ (Longevidad)</a></li>
                     <li><a href="sueroterapia.html#glutation">💧 Glutatión (Detox y Piel)</a></li>
-                    <li><a href="sueroterapia.html#biodefense">💧 Biodefense (Inmunidad)</a></li>
-                    <li><a href="sueroterapia.html#stress-relief">💧 Stress Relief (Antifatiga)</a></li>
                     <li><a href="sueroterapia.html#power-boost">💧 Power Boost (Energía)</a></li>
-                    <li><a href="sueroterapia.html#anti-aging">💧 Anti Aging (Regenerador)</a></li>
-                    <li><a href="sueroterapia.html#anti-aging">💧 Megadosis Vitamina C</a></li>
+                    <li><a href="sueroterapia.html#vitamina-c">💧 Megadosis Vitamina C</a></li>
                   </ul>
-                  <a href="sueroterapia.html" class="btn btn-gold" style="width: 100%; margin-top: 12px; padding: 9px 14px; font-size: 0.78rem;">Ver Lounge de Sueros →</a>
+                  <a href="sueroterapia.html" class="btn btn-gold" style="width: 100%; margin-top: 12px; padding: 9px 14px; font-size: 0.78rem;">Ver Lounge de Sueros (4 Fórmulas) →</a>
                 </div>
               </div>
 
@@ -1243,7 +1256,7 @@ def render_footer():
           <li><a href="servicio-toxina-botulinica.html">Toxina Botulínica, Bruxismo y Sudoración</a></li>
           <li><a href="servicio-armonizacion-facial.html">Armonización, Mandíbula y Mentón</a></li>
           <li><a href="servicio-pdrn-rejuvenecimiento.html">ADN de Salmón (PDRN), Ojeras e Hilos PDO</a></li>
-          <li><a href="servicio-aparatologia.html">Ultraformer HIFU, Láser CO2 y Soprano</a></li>
+          <li><a href="servicio-aparatologia.html">Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Cámara Hiperbárica</a></li>
           <li><a href="servicio-piel-corporal.html">Acné, Melasma, Glúteos y Control de Peso</a></li>
           <li><a href="servicio-cosmetologia.html">Cosmetología, Faciales y Masajes</a></li>
         </ul>
@@ -1265,9 +1278,9 @@ def render_footer():
       <div class="footer-col">
         <h4>Ubicación y Contacto</h4>
         <ul>
-          <li>📍 Torre Norte, Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río, 22010 Tijuana, B.C.</li>
+          <li>📍 Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, 22010 Tijuana, B.C.</li>
           <li>📞 <a href="tel:+526632061157">+52 663 206 1157</a></li>
-          <li>🕘 Lunes a Sábado: 9:00 A.M. – 5:00 P.M.</li>
+          <li>🕘 Lunes a Viernes: 9:00 A.M. – 7:00 P.M. · Sábados: 9:00 A.M. – 6:00 P.M.</li>
           <li style="margin-top: 10px;">
             <a href="https://www.instagram.com/naramedspa/" target="_blank" rel="noopener">Instagram @naramedspa</a> ·
             <a href="https://www.facebook.com/Naramedspa" target="_blank" rel="noopener">Facebook</a>
@@ -1605,7 +1618,7 @@ HOME_BODY = f"""
       <!-- Video Oficial de Bienvenida Con Poster Interactivo (Nunca bloquea el Mega-Menú) -->
       <div class="reveal-up in-view" style="background:#6B4346;border-radius:26px;overflow:hidden;border:3px solid #fff;box-shadow:0 28px 65px rgba(29,22,24,0.22);position:relative;z-index:1;">
         <div id="heroVideoBox" style="position:relative;aspect-ratio:16/10;background:#0e0a0b;cursor:pointer;overflow:hidden;" onclick="var f=document.createElement('iframe');f.src='https://player.vimeo.com/video/1009728451?autoplay=1&color=C9A46A&title=0&portrait=0&byline=0';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;this.innerHTML='';this.appendChild(f);">
-          <img src="https://naramedspa.com/wp-content/uploads/2024/10/GRUPAL2.png" alt="Equipo Médico Nara Med Spa Tijuana" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(0.82);" />
+          <img src="assets/img/recepcion-consultorio-101.webp" alt="Recepción Principal Nara Med Spa en Consultorio 101, Zona Río Tijuana" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:brightness(0.82);" />
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,17,0.1) 30%,rgba(20,15,17,0.88) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;">
             <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(201,164,106,0.95);color:#140f11;padding:12px 22px;border-radius:999px;font-weight:800;font-size:0.9rem;width:fit-content;margin-bottom:10px;box-shadow:0 12px 28px rgba(0,0,0,0.4);">
               <span>▶</span> <span>Reproducir Video Oficial de Nara Med Spa</span>
@@ -1946,8 +1959,8 @@ HOME_BODY = f"""
             <span class="card-badge">Subpágina + Video</span>
           </div>
           <div class="card-body">
-            <h3>Aparatología: HIFU, Láser CO2, Zeus y Soprano</h3>
-            <p>Ultrasonido focalizado Ultraformer, Láser CO2 Fraccionado, radiofrecuencia con microagujas Zeus y depilación tridiodo.</p>
+            <h3>Aparatología: HIFU, Láser CO2, Picoláser y Soprano</h3>
+            <p>Ultrasonido Ultraformer HIFU, Láser CO2 Fraccionado, Picoláser, Endoláser, Cámara Hiperbárica, IPL, Hollywood Peel, Radiofrecuencia Fraccionada y Soprano Titanium.</p>
             <a href="servicio-aparatologia.html" class="btn btn-outline" style="width:100%;">Entrar a Aparatología →</a>
           </div>
         </article>
@@ -1966,12 +1979,12 @@ HOME_BODY = f"""
 
         <article class="card reveal-up">
           <div class="card-img">
-            <img src="https://naramedspa.com/wp-content/uploads/2024/09/IMG_7870.png" alt="Cosmetología limpiezas faciales y masajes en Tijuana" loading="lazy" />
+            <img src="assets/img/cabina-cosmetologia.webp" alt="Cabina de cosmetología, limpiezas faciales y masajes en Nara Med Spa Tijuana" style="object-position: center 35%;" loading="lazy" />
             <span class="card-badge">Subpágina Dedicada</span>
           </div>
           <div class="card-body">
             <h3>Cosmetología: Limpiezas Faciales y Masajes</h3>
-            <p>Faciales personalizados previa valoración, masajes terapéuticos/descontracturantes y moldeo corporal sin agujas.</p>
+            <p>Limpiezas faciales profundas, microdermoabrasión, despigmentante, cavitación, radiofrecuencia corporal, masaje reductivo, levantamiento de glúteos, cintura perfecta, anti celulítico y detox iónico.</p>
             <a href="servicio-cosmetologia.html" class="btn btn-outline" style="width:100%;">Entrar a Cosmetología →</a>
           </div>
         </article>
@@ -1986,7 +1999,7 @@ HOME_BODY = f"""
         <img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana-Nara.jpg" alt="Sueroterapia Intravenosa en Nara Med Spa Tijuana" style="width:100%;height:480px;object-fit:cover;display:block;" loading="lazy" />
         <div style="position:absolute;bottom:0;inset-inline:0;padding:24px;background:linear-gradient(180deg,transparent,rgba(14,10,11,0.94));">
           <span style="color:var(--gold-light);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">★ Servicio Estrella en Tijuana</span>
-          <h3 class="serif" style="font-size:1.9rem;">IV Drip Lounge · 7 Fórmulas Intravenosas</h3>
+          <h3 class="serif" style="font-size:1.9rem;">IV Drip Lounge · 4 Fórmulas Intravenosas</h3>
         </div>
       </div>
       <div class="reveal-up">
@@ -1998,8 +2011,8 @@ HOME_BODY = f"""
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px;">
           <a href="sueroterapia.html#nad" style="background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;text-decoration:none;border:1px solid rgba(201,164,106,0.3);">💧 <strong>NAD+</strong> · Energía y Longevidad</a>
           <a href="sueroterapia.html#glutation" style="background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;text-decoration:none;border:1px solid rgba(201,164,106,0.3);">💧 <strong>Glutatión</strong> · Detox y Piel</a>
-          <a href="sueroterapia.html#biodefense" style="background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;text-decoration:none;border:1px solid rgba(201,164,106,0.3);">💧 <strong>Biodefense</strong> · Inmunidad</a>
-          <a href="sueroterapia.html#stress-relief" style="background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;text-decoration:none;border:1px solid rgba(201,164,106,0.3);">💧 <strong>Stress Relief</strong> & Power Boost</a>
+          <a href="sueroterapia.html#power-boost" style="background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;text-decoration:none;border:1px solid rgba(201,164,106,0.3);">💧 <strong>Power Boost</strong> · Energía y Rendimiento</a>
+          <a href="sueroterapia.html#vitamina-c" style="background:rgba(255,255,255,0.06);padding:12px 16px;border-radius:12px;color:#fff;text-decoration:none;border:1px solid rgba(201,164,106,0.3);">💧 <strong>Megadosis Vitamina C</strong> · Inmunidad y Colágeno</a>
         </div>
         <a href="sueroterapia.html" class="btn btn-gold">Entrar a la Subpágina de Sueroterapia IV →</a>
       </div>
@@ -2012,7 +2025,7 @@ HOME_BODY = f"""
       <div class="section-head reveal-up">
         <div class="eyebrow">✦ Ubicación Estratégica a 8 Minutos de la Garita de San Ysidro</div>
         <h2>Visítanos en Torre Norte · Zona Urbana Río Tijuana</h2>
-        <p>Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río, 22010 Tijuana, B.C. · Estacionamiento y seguridad en el edificio.</p>
+        <p>Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, 22010 Tijuana, B.C. · Estacionamiento y seguridad en el edificio.</p>
       </div>
 
       <div class="reveal-up" style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;background:#fff;border:1.5px solid var(--border-soft);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lux);">
@@ -2028,13 +2041,13 @@ HOME_BODY = f"""
         </div>
         <div style="padding:32px;display:flex;flex-direction:column;justify-content:center;">
           <span class="eyebrow" style="width:fit-content;">📍 Zona Río Tijuana</span>
-          <h3 style="font-size:2rem;margin-bottom:10px;">Torre Norte · Consultorio 505</h3>
+          <h3 style="font-size:2rem;margin-bottom:10px;">Torre Norte · Consultorio 101, Piso 1</h3>
           <p style="font-size:0.93rem;color:var(--text-muted);margin-bottom:16px;">
-            <strong>Dirección exacta:</strong> Av. Diego Rivera 2351, Piso 5, Consultorio 505, Zona Urbana Río, C.P. 22010, Tijuana, B.C.
+            <strong>Dirección exacta:</strong> Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, C.P. 22010, Tijuana, B.C.
           </p>
           <div style="background:var(--bg-blush);padding:14px 16px;border-radius:14px;margin-bottom:20px;font-size:0.86rem;">
             <div>🚗 <strong>Desde Garita San Ysidro:</strong> 8 minutos por Paseo de los Héroes.</div>
-            <div style="margin-top:4px;">🕘 <strong>Horario:</strong> Lunes a Sábado de 9:00 A.M. a 5:00 P.M.</div>
+            <div style="margin-top:4px;">🕘 <strong>Horario:</strong> Lunes a Viernes de 9:00 A.M. a 7:00 P.M. · Sábados de 9:00 A.M. a 6:00 P.M.</div>
             <div style="margin-top:4px;">📞 <strong>Recepción:</strong> +52 663 206 1157</div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -2324,10 +2337,12 @@ def build_service_subpage(filename, seo_title, seo_desc, h1, category, lead, alb
 
     subs_html = ""
     for st in sub_treatments:
+        img_pos = st.get("img_pos") or ("center 35%" if st["img"].startswith("assets/img/") else "")
+        img_style = f' style="object-position: {img_pos};"' if img_pos else ""
         subs_html += f"""
         <article class="card reveal-up" id="{st['id']}">
           <div class="card-img" style="height:220px;">
-            <img src="{st['img']}" alt="{st['name']} en Nara Med Spa Tijuana" loading="lazy" />
+            <img src="{st['img']}" alt="{st['name']} en Nara Med Spa Tijuana"{img_style} loading="lazy" />
             <span class="card-badge">{st['badge']}</span>
           </div>
           <div class="card-body">
@@ -2340,13 +2355,27 @@ def build_service_subpage(filename, seo_title, seo_desc, h1, category, lead, alb
 
     video_block = ""
     if video_embed:
+        if "vimeo.com" in video_embed:
+            vimeo_id = video_embed.split("/video/")[-1].split("?")[0].strip("/")
+            vimeo_url = f"https://vimeo.com/{vimeo_id}"
+            video_poster = "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png"
+            video_media_html = f"""
+        <a href="{vimeo_url}" target="_blank" rel="noopener" aria-label="Ver Video Clínico en Vimeo sobre {h1}" style="position:relative;display:block;padding-top:56.25%;text-decoration:none;overflow:hidden;">
+          <img src="{video_poster}" alt="{h1} Video Clínico en Nara Med Spa Tijuana" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.76);transition:transform 0.55s ease;" />
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,17,0.18) 0%,rgba(20,15,17,0.82) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px;">
+            <span class="btn btn-gold" style="pointer-events:none;box-shadow:0 14px 32px rgba(0,0,0,0.45);">▶ Ver Video Clínico en Vimeo →</span>
+            <span style="color:#F1E4E2;font-size:0.84rem;font-weight:500;">Abre el video real en alta definición en una nueva pestaña</span>
+          </div>
+        </a>"""
+        else:
+            video_media_html = f"""
+        <div style="position:relative;padding-top:56.25%;">
+          <iframe src="{video_embed}" title="{h1} Video Clínico" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>"""
         video_block = f"""
   <section class="section" style="background: var(--bg-dark); color:#fff;">
     <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:38px;align-items:center;">
-      <div style="border-radius:22px;overflow:hidden;border:2px solid var(--border-gold);background:#0c090a;">
-        <div style="position:relative;padding-top:56.25%;">
-          <iframe src="{video_embed}" title="{h1} Video Clínico" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
+      <div style="border-radius:22px;overflow:hidden;border:2px solid var(--border-gold);background:#0c090a;">{video_media_html}
       </div>
       <div>
         <span class="eyebrow" style="background:rgba(201,164,106,0.16);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Video Clínico del Procedimiento</span>
@@ -2523,32 +2552,41 @@ build_service_subpage(
 build_service_subpage(
     "servicio-pdrn-rejuvenecimiento.html",
     "ADN de Salmón (PDRN), Ojeras, Bioestimulación e Hilos PDO en Tijuana | Nara Med Spa",
-    "Tratamientos regenerativos con ADN de salmón (PDRN), relleno de ojeras, Skinbooster, Sculptra e hilos tensores PDO en Zona Río, Tijuana.",
+    "Tratamientos regenerativos con ADN de salmón (PDRN), relleno de ojeras, bolsas subpalpebrales, Skinbooster, Sculptra e hilos tensores y lisos PDO en Zona Río, Tijuana.",
     "ADN de Salmón (PDRN), Contorno de Ojos, Colágeno e Hilos PDO",
     "Medicina Regenerativa y Bioestimulación",
-    "Estimula la producción natural de colágeno y regenera la piel desde nivel celular con polinucleótidos de ADN de salmón, hilos tensores PDO, bioestimuladores y tratamiento especializado de ojeras.",
+    "Estimula la producción natural de colágeno y regenera la piel desde nivel celular con polinucleótidos de ADN de salmón, hilos tensores y lisos PDO, bioestimuladores y tratamiento especializado de ojeras y bolsas subpalpebrales.",
     "ojeras",
     [
         {"id": "pdrn", "name": "ADN de Salmón Facial (PDRN)", "badge": "Regeneración Celular", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon.png", "desc": "Polinucleótidos de alto poder regenerativo que devuelven firmeza, luminosidad, hidratación y elasticidad a la piel."},
         {"id": "ojeras", "name": "Corrección y Relleno de Ojeras", "badge": "Mirada Descansada", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Relleno-de-ojeras.png", "desc": "Trata hundimientos profundos, bolsas o pigmentación en el párpado inferior e hidrata profundamente."},
+        {"id": "bolsas-subpalpebrales", "name": "Tratamiento de Bolsas Subpalpebrales", "badge": "Descongestión Periocular", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Relleno-de-ojeras2.png", "desc": "Protocolo médico no quirúrgico con enzimas específicas y bioestimulación periocular para desinflamar bolsas debajo de los ojos, tensar la piel fina y devolver frescura a la mirada."},
         {"id": "pdrn-ojos", "name": "ADN de Salmón y Enzimas en Contorno de Ojos", "badge": "Periocular", "img": "https://naramedspa.com/wp-content/uploads/2025/12/pure-eyes.png", "desc": "Enzimas Specific Periocular y PDRN para líneas finas, antioxidación y unificación del tono del párpado."},
-        {"id": "hilos-pdo", "name": "Levantamiento Facial con Hilos Tensores PDO", "badge": "Lifting sin Cirugía", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO.png", "desc": "Hilos lisos productores de colágeno e hilos espiculados de tracción mecánica para un efecto lifting inmediato."},
+        {"id": "hilos-pdo", "name": "Levantamiento Facial con Hilos Tensores PDO", "badge": "Lifting sin Cirugía", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO.png", "desc": "Hilos espiculados de tracción mecánica reabsorbibles que reposicionan los tejidos para lograr un efecto lifting inmediato sin quirófano."},
+        {"id": "hilos-lisos", "name": "Revitalizante Facial con Hilos Lisos PDO", "badge": "Colágeno y Redensificación", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO2.png", "desc": "Red de hilos monofilamento reabsorbibles que estimulan la síntesis progresiva de colágeno propio, mejorando la firmeza, densidad y textura cutánea sin aportar volumen extra."},
         {"id": "colageno", "name": "Bioestimulación de Colágeno y Skinbooster", "badge": "Firmeza y Elasticidad", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Sculptra.png", "desc": "Trata la flacidez facial y restaura la suavidad y nutrición profunda con ácido hialurónico e hidroxiapatita."},
     ]
 )
 
 build_service_subpage(
     "servicio-aparatologia.html",
-    "Ultraformer HIFU, Láser CO2, Zeus RF y Depilación Soprano Titanium en Tijuana | Nara Med Spa",
-    "Aparatología médica avanzada en Zona Río, Tijuana: lifting con Ultraformer HIFU, Láser CO2 Fraccionado, microagujas con radiofrecuencia Zeus y depilación láser tridiodo Soprano Titanium.",
-    "Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium",
+    "Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium en Tijuana | Nara Med Spa",
+    "Aparatología médica avanzada en Zona Río, Tijuana: Ultraformer HIFU, Láser CO2 Fraccionado, Picoláser, Endoláser, Cámara Hiperbárica, Radiofrecuencia Facial y Fraccionada, Hollywood Peel, IPL, Microneedling con PDRN y depilación Soprano Titanium.",
+    "Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium",
     "Tecnología Médica No Invasiva",
-    "Contamos con la tecnología más avanzada en Tijuana para tensado facial y corporal, renovación de cicatrices y arrugas, y depilación láser definitiva para todo tipo de piel.",
+    "Contamos con la tecnología médica más avanzada en Tijuana para tensado facial y corporal, renovación de cicatrices y manchas, oxigenación celular, perfilado láser y depilación definitiva para todo tipo de piel.",
     "bioestimulacion",
     [
         {"id": "hifu", "name": "Ultraformer (HIFU Facial y Corporal)", "badge": "Ultrasonido Focalizado", "img": "https://naramedspa.com/wp-content/uploads/2024/10/PORTADA1HIFU.png", "desc": "Ultrasonido micro y macrofocalizado de alta frecuencia que estimula colágeno y elastina creando un efecto lifting sin agujas."},
         {"id": "co2", "name": "Láser CO2 Fraccionado", "badge": "Renovación de Piel", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Laser-co2.png", "desc": "Activa la producción natural de colágeno, suaviza arrugas profundas, cicatrices de acné y mejora la textura y firmeza."},
-        {"id": "zeus", "name": "Zeus (Microagujas + Radiofrecuencia)", "badge": "Firmeza y Poros", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-aPARATOLOGIA.png", "desc": "Combina microagujas con energía de radiofrecuencia para rejuvenecer, reafirmar y reducir flacidez y poros dilatados."},
+        {"id": "picolaser", "name": "Picoláser", "badge": "Manchas y Tatuajes", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados3.png", "desc": "Pulsos ultracortos en picosegundos que fragmentan pigmentos de melasma, manchas solares, marcas post-acné y tatuajes con máxima precisión y mínima recuperación."},
+        {"id": "endolaser", "name": "Endoláser (Perfilado Láser)", "badge": "Tensado Subdérmico", "img": "https://naramedspa.com/wp-content/uploads/2024/10/HIFU2.png", "desc": "Fibra óptica láser mínimamente invasiva que reduce grasa localizada en papada y tercio inferior mientras retrae la piel y estimula colágeno profundo sin cirugía."},
+        {"id": "camara-hiperbarica", "name": "Cámara Hiperbárica", "badge": "Oxigenación Celular", "img": "assets/img/cabina-medicina-estetica.webp", "img_pos": "center 40%", "desc": "Terapia de oxígeno hiperbárico que potencia la regeneración celular, reduce inflamación, acelera la recuperación post-tratamiento y eleva tu energía y luminosidad."},
+        {"id": "rf-facial", "name": "Radiofrecuencia Facial", "badge": "Firmeza y Luminosidad", "img": "https://naramedspa.com/wp-content/uploads/2024/10/HIFU1.png", "desc": "Energía térmica dérmica no invasiva que estimula colágeno y elastina para reafirmar el óvalo facial, suavizar líneas finas y lograr un efecto buena cara inmediato."},
+        {"id": "rf-fraccionada", "name": "Radiofrecuencia Fraccionada en Rostro y Papada", "badge": "Tensado Profundo", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-aPARATOLOGIA.png", "desc": "Remodelación térmica fraccionada que combate flacidez en mejillas, línea mandibular y papada, afina poros dilatados y mejora textura y cicatrices."},
+        {"id": "hollywood-peel", "name": "Hollywood Peel", "badge": "Efecto Glass Skin", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados2.png", "desc": "Peeling láser con carbón activado que limpia poros a profundidad, regula la grasa, ilumina al instante y deja la piel suave y lista para eventos sin tiempo de reposo."},
+        {"id": "ipl", "name": "IPL (Luz Pulsada Intensa)", "badge": "Fotorrejuvenecimiento", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados4.png", "desc": "Fotorrejuvenecimiento médico que atenúa manchas solares, rojeces, rosácea leve y daño solar para recuperar un tono facial uniforme y radiante."},
+        {"id": "microneedling-pdrn", "name": "Microneedling con PDRN de Salmón", "badge": "Regeneración Avanzada", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon-1.png", "desc": "Microcanales dérmicos controlados combinados con polinucleótidos de ADN de salmón (PDRN) para multiplicar la absorción celular, cerrar poros y revitalizar la piel."},
         {"id": "soprano", "name": "Depilación Láser Tridiodo (Soprano Titanium)", "badge": "Elimina 90% del Vello", "img": "https://naramedspa.com/wp-content/uploads/2025/08/20250812_144522-scaled.jpg", "desc": "Rápido, cómodo y seguro para todo tipo de piel y vello (fino, claro, oscuro o grueso). Previene la foliculitis."},
     ],
     video_embed="https://www.youtube.com/embed/DPYDIvv0yNA",
@@ -2557,19 +2595,21 @@ build_service_subpage(
 
 build_service_subpage(
     "servicio-piel-corporal.html",
-    "Acné, Despigmentante, Relleno de Glúteos, Várices y Control de Peso en Tijuana | Nara Med Spa",
-    "Tratamientos dermatológicos y corporales en Tijuana: control de acné, melasma, eliminación de várices, relleno de glúteos sin cirugía, enzimas quemadoras de grasa y Tirzepatida.",
+    "Acné, Despigmentante, Verrugas, Péptidos Otesaly, Glúteos y Control de Peso en Tijuana | Nara Med Spa",
+    "Tratamientos dermatológicos y corporales en Tijuana: control de acné, melasma, verrugas con Plasma Pen, péptidos quemadores Otesaly, eliminación de várices, relleno de glúteos sin cirugía y Tirzepatida.",
     "Procedimientos para la Piel y Remodelación Corporal Médica",
     "Dermatología Estética y Médico Corporal",
-    "Soluciones médicas sin cirugía para acné activo, manchas difíciles/melasma, caída de cabello, aumento de glúteos con ácido hialurónico, eliminación de várices y control médico de peso con Tirzepatida.",
+    "Soluciones médicas sin cirugía para acné activo, manchas difíciles/melasma, remoción de verrugas con Plasma Pen, caída de cabello, aumento de glúteos con ácido hialurónico, eliminación de várices, péptidos Otesaly y control médico de peso con Tirzepatida.",
     "piel_corporal",
     [
         {"id": "gluteos", "name": "Relleno y Proyección de Glúteos sin Cirugía", "badge": "Ácido Hialurónico Corporal", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png", "desc": "Aumenta el volumen, mejora la proyección y corrige depresiones ('hip dips') en glúteos y caderas sin cirugía."},
         {"id": "tirzepatida", "name": "Control Médico de Peso (Tirzepatida) y Quemador", "badge": "Reducción de Tallas", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Control-de-peso.png", "desc": "Programa supervisado con Tirzepatida para regular apetito y glucosa, complementado con enzimas lipo-reductoras."},
+        {"id": "peptidos-otesaly", "name": "Péptidos (Quemador de Grasa Otesaly)", "badge": "Reducción Localizada", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Control-de-peso.png", "desc": "Protocolo médico con péptidos biomiméticos y quemador de grasa Otesaly para disolver adiposidad localizada en papada, abdomen, flancos o brazos sin cirugía ni incapacidad."},
         {"id": "acne", "name": "Control Clínico de Acné y Piel Grasa", "badge": "Enzimas Equilibrium & Multivit", "img": "https://naramedspa.com/wp-content/uploads/2025/09/Control-de-acne.png", "desc": "Renueva la capa superficial, controla brotes de acné, cierra poros dilatados y atenúa marcas post-acné."},
         {"id": "melasma", "name": "Súper Despigmentante de Melasma y Manchas", "badge": "Enzimas Radiant", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Super-despigmentante.png", "desc": "Trata melasma, lentigo solar, manchas hormonales y pigmentación postinflamatoria en rostro y cuerpo."},
+        {"id": "verrugas", "name": "Verrugas (Plasma Pen)", "badge": "Remoción Precisa", "img": "https://naramedspa.com/wp-content/uploads/2025/09/Captura-de-pantalla-2025-09-17-114025.png", "desc": "Eliminación médica controlada de verrugas, acrocordones y lesiones benignas superficiales mediante tecnología Plasma Pen sin bisturí, sin puntos y con rápida recuperación."},
         {"id": "varices", "name": "Eliminación de Várices y Anti-Celulitis", "badge": "Piernas Impecables", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-varices.png", "desc": "Elimina arañitas vasculares (telangiectasias) en pocas sesiones y mejora la piel de naranja con protocolo anticelulitis."},
-        {"id": "cuello-manos", "name": "Rejuvenecimiento de Cuello, Manos, Verrugas y Cabello", "badge": "Cuidado Integral", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Bioestimulacion-manos.png", "desc": "Enzimas Specific Hands, tensado de cuello, remoción de verrugas con plasma y mesoterapia capilar contra caída de cabello."},
+        {"id": "cuello-manos", "name": "Rejuvenecimiento de Cuello, Manos y Cabello", "badge": "Cuidado Integral", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Bioestimulacion-manos.png", "desc": "Enzimas Specific Hands, tensado y bioestimulación de cuello, y mesoterapia capilar médica contra la caída de cabello."},
     ],
     video_embed="https://player.vimeo.com/video/1027023903?color=C9A46A&title=0&byline=0&portrait=0",
     video_caption="Video clínico real en Nara Med Spa sobre remodelación corporal, relleno de glúteos sin cirugía y protocolo anticelulitis."
@@ -2578,15 +2618,24 @@ build_service_subpage(
 build_service_subpage(
     "servicio-cosmetologia.html",
     "Cosmetología Clínica: Limpiezas Faciales, Masajes y Moldeo Corporal en Tijuana | Nara Med Spa",
-    "Tratamientos cosmetológicos en Zona Río, Tijuana por cosmetóloga y nutrióloga certificada: limpiezas faciales profundas, masajes terapéuticos y tratamientos corporales reductivos.",
+    "Tratamientos cosmetológicos en Zona Río, Tijuana por Cosmetóloga Cosmiatra certificada: limpiezas faciales profundas, microdermoabrasión, cavitación, masajes reductivos y moldeo corporal.",
     "Cosmetología Clínica: Limpiezas Faciales, Masajes y Tratamientos Corporales",
-    "Cosmetología Terapéutica · Lic. Leticia Calleja",
+    "Cosmetología Terapéutica · Cosmetóloga Cosmiatra Sherline González",
     "En Nara Med Spa la cosmetología clínica potencia y mantiene los resultados de la medicina estética. Todos nuestros faciales y terapias manuales inician con una valoración profesional de tu piel.",
     "piel_corporal",
     [
         {"id": "faciales", "name": "Limpiezas Faciales Personalizadas", "badge": "Con Valoración Previa", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Fondo-faciales.png", "desc": "Extracción profunda de impurezas, exfoliación, alta frecuencia, mascarillas específicas e hidratación según tu biotipo cutáneo."},
-        {"id": "masajes", "name": "Masajes Manuales Terapéuticos y Relajantes", "badge": "Bienestar Físico", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Masaje descontracturante, craneofacial, terapéutico, circulatorio y deportivo realizados por cosmetóloga licenciada."},
-        {"id": "corporales", "name": "Tratamientos Corporales No Invasivos", "badge": "Sin Agujas ni Cirugía", "img": "https://naramedspa.com/wp-content/uploads/2024/09/IMG_7870.png", "desc": "Protocolos moldeadores, drenaje linfático y reafirmación corporal para estilizar tu figura."},
+        {"id": "microdermoabrasion", "name": "Microdermoabrasión", "badge": "Renovación Cutánea", "img": "assets/img/cabina-cosmetologia.webp", "img_pos": "center 42%", "desc": "Exfoliación mecánica controlada con punta de diamante que retira células muertas, afina poros, suaviza textura y deja la piel luminosa y receptiva a activos."},
+        {"id": "tratamiento-despigmentante", "name": "Tratamiento Despigmentante", "badge": "Tono Uniforme", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Super-despigmentante.png", "desc": "Protocolo cosmiátrico con activos despigmentantes y renovación suave orientado a aclarar manchas superficiales, marcas solares y unificar el tono cutáneo."},
+        {"id": "desintoxicacion-ionica", "name": "Desintoxicación Iónica de Pies", "badge": "Detox y Bienestar", "img": "assets/img/sala-espera-confort.webp", "img_pos": "center 55%", "desc": "Terapia relajante de pediluvio iónico que favorece la sensación de ligereza, estimula el bienestar circulatorio y complementa tus protocolos de cuidado integral."},
+        {"id": "masajes", "name": "Masajes Manuales Terapéuticos y Relajantes", "badge": "Bienestar Físico", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Masaje descontracturante, craneofacial, terapéutico, circulatorio y deportivo realizados por especialista en masoterapia y estética corporal."},
+        {"id": "masaje-reductivo", "name": "Masaje Reductivo", "badge": "Moldeo Manual", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Técnicas manuales vigorosas y drenaje moldeador diseñadas para movilizar tejido adiposo localizado, favorecer la circulación y estilizar medidas corporales."},
+        {"id": "cavitacion", "name": "Cavitación", "badge": "Reducción sin Agujas", "img": "assets/img/cabina-cosmetologia.webp", "img_pos": "center 42%", "desc": "Ultrasonido estético de baja frecuencia no invasivo enfocado en reducir medidas y grasa localizada en abdomen, cintura, brazos y muslos sin dolor."},
+        {"id": "radiofrecuencia-corporal", "name": "Radiofrecuencia Corporal", "badge": "Reafirmación Corporal", "img": "assets/img/cabina-masajes.webp", "img_pos": "center 40%", "desc": "Calor terapéutico controlado que estimula colágeno y elastina en zonas con flacidez corporal, mejorando la firmeza y calidad de la piel en abdomen, brazos y piernas."},
+        {"id": "levantamiento-gluteos", "name": "Levantamiento de Glúteos", "badge": "Tonificación No Invasiva", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteosss.png", "desc": "Protocolo combinado con aparatología estética y maniobras moldeadoras que ayuda a elevar, tonificar y proyectar de forma natural el contorno glúteo sin cirugía."},
+        {"id": "cintura-perfecta", "name": "Cintura Perfecta", "badge": "Definición de Silueta", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png", "desc": "Sesiones personalizadas de moldeo manual y aparatología estética enfocadas en afinar y definir la línea de la cintura armonizando tu silueta."},
+        {"id": "anti-celulitico", "name": "Anti Celulítico", "badge": "Piel Más Lisa", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Celulitis.png", "desc": "Tratamiento corporal drenante y reafirmante que mejora la microcirculación y atenúa visiblemente el aspecto de piel de naranja en muslos y glúteos."},
+        {"id": "corporales", "name": "Tratamientos Corporales No Invasivos", "badge": "Sin Agujas ni Cirugía", "img": "assets/img/cabina-masajes.webp", "img_pos": "center 40%", "desc": "Protocolos moldeadores, drenaje linfático y reafirmación corporal personalizados para estilizar tu figura y potenciar tus resultados médicos."},
     ],
     video_embed="https://www.youtube.com/embed/Fb8hdIoyv0k",
     video_caption="Conoce cómo combinamos protocolos manuales y aparatología cosmetológica para mejorar la textura y firmeza de la piel."
@@ -2599,10 +2648,10 @@ CONTACTO_BODY = """
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> <span>Ubicación y Contacto</span></div>
-      <span class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Torre Norte · Consultorio 505 · Zona Urbana Río Tijuana</span>
+      <span class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Torre Norte · Piso 1, Consultorio 101 · Zona Urbana Río Tijuana</span>
       <h1 style="font-size:clamp(2.4rem,4.3vw,3.8rem);margin-bottom:14px;">Ubicación en Zona Río, Mapa Interactivo y Citas</h1>
       <p style="color:#d8cacc;max-width:760px;font-size:1.05rem;">
-        Ubicados en Torre Norte (Av. Diego Rivera 2351, Consultorio 505), en la zona médica más segura y accesible de Tijuana, a solo 8 minutos de la garita internacional de San Ysidro.
+        Ubicados en Torre Norte (Av. Diego Rivera 2351, Piso 1, Consultorio 101), en la zona médica más segura y accesible de Tijuana, a solo 8 minutos de la garita internacional de San Ysidro.
       </p>
     </div>
   </section>
@@ -2623,9 +2672,10 @@ CONTACTO_BODY = """
             </iframe>
           </div>
           <div class="card-body">
-            <span class="eyebrow" style="width:fit-content;">📍 Mapa Interactivo · Torre Norte Piso 5</span>
-            <h3>Torre Norte · Consultorio 505, Zona Río</h3>
-            <p style="margin-bottom:14px;">Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río, C.P. 22010, Tijuana, B.C.</p>
+            <span class="eyebrow" style="width:fit-content;">📍 Mapa Interactivo · Torre Norte Piso 1</span>
+            <h3>Torre Norte · Consultorio 101, Piso 1, Zona Río</h3>
+            <p style="margin-bottom:8px;">Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, C.P. 22010, Tijuana, B.C.</p>
+            <p style="margin-bottom:14px;font-size:0.88rem;color:var(--rose-deep);font-weight:600;">🕘 Horario: Lunes a Viernes de 9:00 A.M. a 7:00 P.M. · Sábados de 9:00 A.M. a 6:00 P.M.</p>
 
             <!-- Selector Interactivo de Punto de Partida -->
             <div style="background:var(--bg-blush);border:1px solid var(--border-gold);border-radius:14px;padding:14px 16px;margin-bottom:16px;">
@@ -2679,10 +2729,10 @@ CONTACTO_BODY = """
             <option value="Armonización Facial / Contorno Mandibular / Mentón / Pómulos">Armonización Facial / Contorno Mandibular / Mentón / Pómulos</option>
             <option value="ADN de Salmón (PDRN) / Skinbooster / Ojeras">ADN de Salmón (PDRN) / Skinbooster / Ojeras</option>
             <option value="Hilos Tensores PDO / Bioestimulación de Colágeno">Hilos Tensores PDO / Bioestimulación de Colágeno</option>
-            <option value="Aparatología: Ultraformer HIFU / Láser CO2 / Zeus / Soprano">Aparatología: Ultraformer HIFU / Láser CO2 / Zeus / Soprano</option>
+            <option value="Aparatología: Ultraformer HIFU / Láser CO2 / Picoláser / Endoláser / Cámara Hiperbárica / Soprano">Aparatología: Ultraformer HIFU / Láser CO2 / Picoláser / Endoláser / Cámara Hiperbárica / Soprano</option>
             <option value="Control de Acné / Despigmentante de Melasma / Enzimas">Control de Acné / Despigmentante de Melasma / Enzimas</option>
             <option value="Relleno de Glúteos / Control de Peso (Tirzepatida) / Várices">Relleno de Glúteos / Control de Peso (Tirzepatida) / Várices</option>
-            <option value="Sueroterapia Intravenosa (NAD+, Glutatión, Biodefense)">Sueroterapia Intravenosa (NAD+, Glutatión, Biodefense)</option>
+            <option value="Sueroterapia Intravenosa (NAD+, Glutatión, Power Boost, Vitamina C)">Sueroterapia Intravenosa (NAD+, Glutatión, Power Boost, Vitamina C)</option>
             <option value="Cosmetología: Limpieza Facial / Masajes">Cosmetología: Limpieza Facial / Masajes</option>
           </select>
         </div>
@@ -2700,7 +2750,7 @@ CONTACTO_BODY = """
             <label style="display:block;font-size:0.8rem;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Horario</label>
             <select id="cTime" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #e0d3d0;font-family:inherit;font-size:0.95rem;">
               <option value="Mañana (9:00 AM - 1:00 PM)">Mañana (9:00 AM - 1:00 PM)</option>
-              <option value="Tarde (1:00 PM - 5:00 PM)">Tarde (1:00 PM - 5:00 PM)</option>
+              <option value="Tarde (1:00 PM - 7:00 PM Lun-Vie / 6:00 PM Sáb)">Tarde (1:00 PM - 7:00 PM Lun-Vie / 6:00 PM Sáb)</option>
             </select>
           </div>
         </div>
@@ -2739,8 +2789,8 @@ CONTACTO_BODY = """
 
 write_page(
     "contacto.html",
-    "Ubicación en Zona Río Tijuana, Mapa Interactivo y Contacto | Torre Norte 505 — Nara Med Spa",
-    "Mapa interactivo y rutas a Nara Med Spa Tijuana: Torre Norte, Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río. Teléfono y WhatsApp +52 663 206 1157.",
+    "Ubicación en Zona Río Tijuana, Mapa Interactivo y Contacto | Torre Norte Piso 1, Consultorio 101 — Nara Med Spa",
+    "Mapa interactivo y rutas a Nara Med Spa Tijuana: Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río. Teléfono y WhatsApp +52 663 206 1157.",
     "contacto",
     CONTACTO_BODY,
 )
@@ -2766,12 +2816,12 @@ SUERO_BODY = """
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">✦ 7 Fórmulas Intravenosas Personalizadas</div>
+        <div class="eyebrow">✦ 4 Fórmulas Intravenosas Personalizadas</div>
         <h2>Catálogo Completo de Sueros Intravenosos</h2>
-        <p>Cada fórmula es preparada y administrada bajo supervisión médica en nuestras cabinas de Torre Norte, Zona Río.</p>
+        <p>Cada fórmula es preparada y administrada bajo supervisión médica y de enfermería especializada en nuestras cabinas de Torre Norte, Piso 1, Zona Río.</p>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-4">
         <article class="card reveal-up" id="nad">
           <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana-Nara.jpg" alt="Suero NAD+ en Tijuana Nara Med Spa" /><span class="card-badge">Longevidad y Cerebro</span></div>
           <div class="card-body">
@@ -2790,39 +2840,21 @@ SUERO_BODY = """
           </div>
         </article>
 
-        <article class="card reveal-up" id="biodefense">
-          <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana.jpg" alt="Suero Biodefense Inmunidad en Tijuana" /><span class="card-badge">Sistema Inmune</span></div>
-          <div class="card-body">
-            <h3>3. Sueroterapia Biodefense</h3>
-            <p>Multivitamínico de alta concentración formulado específicamente para fortalecer tus defensas, prevenir infecciones respiratorias y acelerar la recuperación física.</p>
-            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20Biodefense" target="_blank" rel="noopener" class="btn btn-primary">Agendar Suero Biodefense →</a>
-          </div>
-        </article>
-
-        <article class="card reveal-up" id="stress-relief">
-          <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Stress-relief-scaled.jpg" alt="Suero Stress Relief en Tijuana" /><span class="card-badge">Adiós Estrés y Fatiga</span></div>
-          <div class="card-body">
-            <h3>4. Sueroterapia Stress Relief</h3>
-            <p>Potencia tu energía vital, relaja el sistema nervioso, mejora la calidad del sueño y reduce la fatiga física y mental provocada por el estrés diario.</p>
-            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20Stress%20Relief" target="_blank" rel="noopener" class="btn btn-primary">Agendar Stress Relief →</a>
-          </div>
-        </article>
-
         <article class="card reveal-up" id="power-boost">
           <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/girl-doing-exercise-park-scaled.jpg" alt="Suero Power Boost Energía Tijuana" /><span class="card-badge">Energía y Rendimiento</span></div>
           <div class="card-body">
-            <h3>5. Sueroterapia Power Boost</h3>
+            <h3>3. Sueroterapia Power Boost</h3>
             <p>Multivitamínico energético que impulsa tu rendimiento deportivo y laboral, favorece la regeneración neuronal y ayuda a aliviar síntomas de alergias estacionales.</p>
             <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20Power%20Boost" target="_blank" rel="noopener" class="btn btn-primary">Agendar Power Boost →</a>
           </div>
         </article>
 
-        <article class="card reveal-up" id="anti-aging">
-          <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana-1.jpg" alt="Suero Anti Aging y Vitamina C en Tijuana" /><span class="card-badge">Antiedad + Vitamina C</span></div>
+        <article class="card reveal-up" id="vitamina-c">
+          <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana-1.jpg" alt="Megadosis Vitamina C Intravenosa en Tijuana Nara Med Spa" /><span class="card-badge">Inmunidad y Colágeno</span></div>
           <div class="card-body">
-            <h3>6. Anti Aging & 7. Megadosis Vitamina C</h3>
-            <p>Promueve la regeneración celular de diversos órganos, mejora la microcirculación, estimula la síntesis de colágeno y reduce el estrés oxidativo.</p>
-            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20Anti%20Aging%20o%20Vitamina%20C" target="_blank" rel="noopener" class="btn btn-primary">Agendar Anti Aging / Vit C →</a>
+            <h3>4. Megadosis Vitamina C</h3>
+            <p>Infusión antioxidante de alta concentración que fortalece el sistema inmunológico, estimula la síntesis natural de colágeno, combate el estrés oxidativo y aporta luminosidad a la piel.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Megadosis%20Vitamina%20C" target="_blank" rel="noopener" class="btn btn-primary">Agendar Vitamina C →</a>
           </div>
         </article>
       </div>
@@ -2845,7 +2877,7 @@ CONOCENOS_BODY = """
         </p>
       </div>
       <div style="border-radius:24px;overflow:hidden;border:3px solid var(--border-gold);">
-        <img src="https://naramedspa.com/wp-content/uploads/2024/10/GRUPAL2.png" alt="Equipo de especialistas de Nara Med Spa Tijuana" style="width:100%;height:400px;object-fit:cover;object-position:top;display:block;" />
+        <img src="assets/img/recepcion-consultorio-101.webp" alt="Recepción Principal de Nara Med Spa en Consultorio 101, Zona Río Tijuana" style="width:100%;height:400px;object-fit:cover;object-position:center 22%;display:block;" />
       </div>
     </div>
   </section>
@@ -2858,9 +2890,9 @@ CONOCENOS_BODY = """
         <p>Profesionales apasionadas por la restauración estética, la salud de la piel y el trato cálido en cada visita.</p>
       </div>
 
-      <div class="grid-4">
+      <div class="grid-3">
         <article class="card reveal-up">
-          <div class="card-img" style="height:320px;background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
+          <div class="card-img portrait-team" style="background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
             <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0010_Foto-Dra.-Steph-1.png" alt="Dra. Stephanie Flores Médico Estético" style="object-position:top;" />
           </div>
           <div class="card-body">
@@ -2871,18 +2903,40 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img" style="height:320px;background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
-            <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0006_Foto-Cosme-Leti.png" alt="Leticia Calleja Cosmetóloga y Nutrióloga" style="object-position:top;" />
+          <div class="card-img portrait-team" style="background:#ffffff;">
+            <img src="assets/img/equipo-sherline-gonzalez.webp" alt="Sherline González Cosmetóloga Cosmiatra en Nara Med Spa" />
           </div>
           <div class="card-body">
-            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Cosmetóloga y Nutrióloga</span>
-            <h3>Leticia Calleja</h3>
-            <p>Experta en el cuidado clínico de la piel y aplicación de cosmetología con fines terapéuticos, uniendo la nutrición y la estética integral.</p>
+            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Cosmetóloga Cosmiatra</span>
+            <h3>Sherline González</h3>
+            <p>Soy Cosmetóloga Cosmiatra, apasionada por la estética, el cuidado de la piel y el bienestar integral. Me distingo por mi compromiso, profesionalismo y atención al detalle. Cuento con conocimientos en tratamientos faciales, corporales y aparatología estética, enfocados en mejorar la salud y apariencia de la piel mediante protocolos personalizados. Mi objetivo es brindar una atención ética, segura y de calidad, destacando la belleza natural de cada paciente y ofreciendo resultados que reflejen confianza, bienestar y armonía.</p>
           </div>
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img" style="height:320px;background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
+          <div class="card-img portrait-team" style="background:#f5f0ee;">
+            <img src="assets/img/equipo-sherlyn-carballo.webp" alt="Sherlyn Carballo Especialista en Masoterapia y Estética Corporal en Nara Med Spa" />
+          </div>
+          <div class="card-body">
+            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Especialista en Masoterapia y Estética Corporal</span>
+            <h3>Sherlyn Carballo</h3>
+            <p>Experta en técnicas de masaje terapéutico, relajante y estético, enfocada en el bienestar integral del cuerpo. Brindando tratamientos personalizados que ayudan a liberar tensiones musculares, favorecer la relajación, estimular la circulación y mejorar la sensación de bienestar, combinando técnicas manuales y aparatología estética para ofrecer una experiencia de cuidado y armonía.</p>
+          </div>
+        </article>
+
+        <article class="card reveal-up">
+          <div class="card-img portrait-team" style="background:#2a2220;">
+            <img src="assets/img/equipo-karen-rangel.webp" alt="Karen Rangel Enfermera Cuidados Clínicos y Sueroterapia IV en Nara Med Spa" />
+          </div>
+          <div class="card-body">
+            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Enfermera · Cuidados Clínicos y Sueroterapia IV</span>
+            <h3>Karen Rangel</h3>
+            <p>Enfermera especialista en cuidados clínicos y sueroterapia intravenosa. Atención médica personalizada, procedimientos estéticos y de salud, brindando calidez, seguridad y bienestar integral.</p>
+          </div>
+        </article>
+
+        <article class="card reveal-up">
+          <div class="card-img portrait-team" style="background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
             <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0014_Foto-Moni.png" alt="Lic. Mónica Casillas Asesora" style="object-position:top;" />
           </div>
           <div class="card-body">
@@ -2893,7 +2947,7 @@ CONOCENOS_BODY = """
         </article>
 
         <article class="card reveal-up">
-          <div class="card-img" style="height:320px;background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
+          <div class="card-img portrait-team" style="background:linear-gradient(180deg,#ead7d4,#bf8a8e);">
             <img src="https://naramedspa.com/wp-content/uploads/2024/10/Sin-titulo-1_0002_Foto-Saris.png" alt="Sara Aguirre Recepcionista" style="object-position:top;" />
           </div>
           <div class="card-body">
@@ -2910,18 +2964,37 @@ CONOCENOS_BODY = """
   <section class="section" style="background: var(--bg-blush);">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">✦ Torre Norte · Av. Diego Rivera 2351, Consultorio 505</div>
+        <div class="eyebrow">✦ Torre Norte · Av. Diego Rivera 2351, Piso 1, Consultorio 101</div>
         <h2>Nuestras Instalaciones en Zona Río, Tijuana</h2>
         <p>Espacios clínicos diseñados para brindarte privacidad, higiene hospitalaria y relajación total.</p>
       </div>
 
+      <article class="card reveal-up" style="display:grid;grid-template-columns:0.9fr 1.1fr;align-items:stretch;margin-bottom:26px;">
+        <div class="card-img portrait-logo" style="height:100%;min-height:380px;max-height:460px;">
+          <img src="assets/img/recepcion-consultorio-101.webp" alt="Recepción Principal Consultorio 101 Nara Med Spa" />
+        </div>
+        <div class="card-body" style="padding:32px;justify-content:center;">
+          <span class="eyebrow" style="width:fit-content;">✦ Torre Norte · Piso 1, Consultorio 101</span>
+          <h3 style="font-size:2rem;margin-bottom:12px;">Recepción Principal · Consultorio 101</h3>
+          <p style="font-size:0.96rem;margin-bottom:14px;flex:0;">
+            Te recibimos en nuestra nueva ubicación con acceso directo y cómodo en <strong>Piso 1, Consultorio 101</strong> de Torre Norte, Zona Urbana Río. Un ambiente cálido, moderno y armonioso pensado para que desde el primer instante te sientas en total confianza.
+          </p>
+          <p style="font-size:0.88rem;color:var(--rose-deep);font-weight:600;margin-bottom:20px;flex:0;">
+            🕘 Lunes a Viernes: 9:00 A.M. – 7:00 P.M. · Sábados: 9:00 A.M. – 6:00 P.M.
+          </p>
+          <div>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20quiero%20agendar%20una%20visita%20al%20Consultorio%20101" target="_blank" rel="noopener" class="btn btn-gold">Agendar Visita por WhatsApp →</a>
+          </div>
+        </div>
+      </article>
+
       <div class="grid-3">
-        <div class="card reveal-up"><div class="card-img" style="height:260px;"><img src="https://naramedspa.com/wp-content/uploads/2024/10/MG_7529-1.png" alt="Recepción Nara Med Spa Tijuana" /></div><div class="card-body" style="padding:14px 18px;"><strong>Recepción Principal · Consultorio 505</strong></div></div>
-        <div class="card reveal-up"><div class="card-img" style="height:260px;"><img src="https://naramedspa.com/wp-content/uploads/2024/10/IMG_7869-scaled.jpg" alt="Cabina médica Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Cabina de Medicina Estética y Láser</strong></div></div>
-        <div class="card reveal-up"><div class="card-img" style="height:260px;"><img src="https://naramedspa.com/wp-content/uploads/2024/10/MG_7474.png" alt="Consultorio Dra. Stephanie Flores" /></div><div class="card-body" style="padding:14px 18px;"><strong>Consultorio de Valoración Médica</strong></div></div>
-        <div class="card reveal-up"><div class="card-img" style="height:260px;"><img src="https://naramedspa.com/wp-content/uploads/2024/10/IMG_7872.png" alt="Cabina de cosmetología" /></div><div class="card-body" style="padding:14px 18px;"><strong>Cabina de Cosmetología y Faciales</strong></div></div>
-        <div class="card reveal-up"><div class="card-img" style="height:260px;"><img src="https://naramedspa.com/wp-content/uploads/2024/10/IMG_7873.png" alt="Equipamiento médico Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Área de Aparatología y Sueroterapia</strong></div></div>
-        <div class="card reveal-up"><div class="card-img" style="height:260px;"><img src="https://naramedspa.com/wp-content/uploads/2024/10/Instalaciones-3-rotated.jpeg" alt="Sala de espera Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Sala de Espera y Confort</strong></div></div>
+        <div class="card reveal-up"><div class="card-img portrait-facility"><img src="assets/img/cabina-medicina-estetica.webp" alt="Cabina de Medicina Estética y Láser Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Cabina de Medicina Estética y Láser</strong></div></div>
+        <div class="card reveal-up"><div class="card-img portrait-facility"><img src="assets/img/consultorio-valoracion.webp" alt="Consultorio de Valoración Médica Dra. Stephanie Flores" /></div><div class="card-body" style="padding:14px 18px;"><strong>Consultorio de Valoración Médica</strong></div></div>
+        <div class="card reveal-up"><div class="card-img portrait-facility"><img src="assets/img/cabina-cosmetologia.webp" alt="Cabina de Cosmetología y Faciales Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Cabina de Cosmetología y Faciales</strong></div></div>
+        <div class="card reveal-up"><div class="card-img portrait-facility"><img src="assets/img/area-sueroterapia.webp" alt="Área de Sueroterapia IV Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Área de Sueroterapia IV</strong></div></div>
+        <div class="card reveal-up"><div class="card-img portrait-facility"><img src="assets/img/sala-espera-confort.webp" alt="Sala de Espera y Confort Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Sala de Espera y Confort</strong></div></div>
+        <div class="card reveal-up"><div class="card-img portrait-facility"><img src="assets/img/cabina-masajes.webp" alt="Cabina de Masajes y Estética Corporal Nara Med Spa" /></div><div class="card-body" style="padding:14px 18px;"><strong>Cabina de Masajes y Estética Corporal</strong></div></div>
       </div>
     </div>
   </section>
@@ -3015,7 +3088,7 @@ BLOG_BODY = """
 """
 
 # Regenerar también Sueroterapia, Conócenos y Blog con el nuevo header anti-cierre y barra de progreso
-write_page("sueroterapia.html", "Sueroterapia Intravenosa en Tijuana (NAD+, Glutatión, Vitamina C) | Nara Med Spa", "Sueroterapia IV en Zona Río, Tijuana: sueros intravenosos de NAD+, Glutatión, Biodefense, Stress Relief, Power Boost, Anti Aging y Vitamina C en Nara Med Spa.", "sueroterapia", SUERO_BODY)
+write_page("sueroterapia.html", "Sueroterapia Intravenosa en Tijuana (NAD+, Glutatión, Power Boost, Vitamina C) | Nara Med Spa", "Sueroterapia IV en Zona Río, Tijuana: sueros intravenosos de NAD+, Glutatión, Power Boost y Megadosis de Vitamina C en Nara Med Spa.", "sueroterapia", SUERO_BODY)
 write_page("conocenos.html", "Quiénes Somos | Dra. Stephanie Flores y Equipo Médico — Nara Med Spa Tijuana", "Conoce la historia de Nara Med Spa en Zona Río, Tijuana, a la Dra. Stephanie Flores (Céd. Prof. 11777648), nuestro equipo de cosmetología y nuestras instalaciones en Torre Norte.", "conocenos", CONOCENOS_BODY)
 write_page("blog.html", "Blog de Medicina Estética en Tijuana | PDRN, Labios, Rinomodelación y Botox — Nara Med Spa", "Artículos y guías médicas de Nara Med Spa Tijuana sobre ADN de salmón (PDRN), relleno de labios con ácido hialurónico, rinomodelación sin cirugía y toxina botulínica.", "blog", BLOG_BODY)
 

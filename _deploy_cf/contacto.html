@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Ubicación en Zona Río Tijuana, Mapa Interactivo y Contacto | Torre Norte 505 — Nara Med Spa</title>
-  <meta name="description" content="Mapa interactivo y rutas a Nara Med Spa Tijuana: Torre Norte, Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río. Teléfono y WhatsApp +52 663 206 1157." />
+  <title>Ubicación en Zona Río Tijuana, Mapa Interactivo y Contacto | Torre Norte Piso 1, Consultorio 101 — Nara Med Spa</title>
+  <meta name="description" content="Mapa interactivo y rutas a Nara Med Spa Tijuana: Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río. Teléfono y WhatsApp +52 663 206 1157." />
   <link rel="icon" href="https://naramedspa.com/wp-content/uploads/2024/10/Diseno-sin-titulo-16.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -154,12 +154,15 @@
       right: 24px;
       width: auto;
       max-width: 1292px;
+      max-height: calc(100vh - 185px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       margin: 0 auto;
       transform: translateY(8px);
       background: var(--bg-dark-card);
       border: 1.5px solid var(--border-gold);
       border-radius: 0 0 22px 22px;
-      padding: 26px;
+      padding: 18px 22px;
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88);
       opacity: 0;
       visibility: hidden;
@@ -186,13 +189,13 @@
     .mega-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      gap: 14px;
     }
     .mega-col {
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 12px 13px;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
     .mega-col:hover {
@@ -201,10 +204,10 @@
     }
     .mega-col-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--gold-light);
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(201, 164, 106, 0.25);
       display: flex;
       align-items: center;
@@ -213,25 +216,26 @@
     }
     .mega-col-title:hover { color: #fff; }
     .mega-subhead {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--rose-primary);
       font-weight: 800;
-      margin: 10px 0 6px;
+      margin: 7px 0 4px;
       display: block;
     }
     .mega-list { list-style: none; }
-    .mega-list li { margin-bottom: 5px; }
+    .mega-list li { margin-bottom: 2px; }
     .mega-list a {
       color: #dfd4d6;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      line-height: 1.35;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 6px;
-      border-radius: 8px;
+      gap: 5px;
+      padding: 2px 6px;
+      border-radius: 7px;
       transition: all 0.18s ease;
     }
     .mega-list a:hover {
@@ -240,14 +244,14 @@
       transform: translateX(4px);
     }
     .mega-footer {
-      margin-top: 18px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* DROPDOWN SIMPLE PARA ANTES Y DESPUÉS CON PUENTE INVISIBLE */
@@ -432,6 +436,11 @@
       transition: transform 0.65s ease;
     }
     .card:hover .card-img img { transform: scale(1.07); }
+    .card-img.portrait-team { height: 350px; }
+    .card-img.portrait-team img { object-position: 50% 16%; }
+    .card-img.portrait-facility { height: 330px; }
+    .card-img.portrait-facility img { object-position: center 32%; }
+    .card-img.portrait-logo img { object-position: center 22%; }
     .card-badge {
       position: absolute;
       top: 14px;
@@ -822,7 +831,7 @@
       .nav-link { width: 100%; justify-content: space-between; padding: 15px 2px; font-size: 1rem; text-align: left; }
       .mega-menu, .dropdown-menu {
         display: none; position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
-        min-width: 0; max-width: none; margin: 0 0 12px; padding: 14px; box-shadow: none; border-radius: 14px;
+        min-width: 0; max-width: none; max-height: none; overflow-y: visible; margin: 0 0 12px; padding: 14px; box-shadow: none; border-radius: 14px;
       }
       .mega-menu::before, .dropdown-menu::before { display: none; }
       .has-mega.open .mega-menu, .nav-item.dropdown-open .dropdown-menu { display: block; }
@@ -838,12 +847,12 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="topbar-badges">
-        <span><i class="gold-dot"></i> Torre Norte, Consultorio 505 · Zona Río, Tijuana, B.C.</span>
+        <span><i class="gold-dot"></i> Torre Norte, Piso 1, Consultorio 101 · Zona Río, Tijuana, B.C.</span>
         <span><i class="gold-dot"></i> Dra. Stephanie Flores · Céd. Prof. 11777648</span>
         <span><i class="gold-dot"></i> Productos Certificados por COFEPRIS</span>
       </div>
       <div class="topbar-links">
-        <span>Lun – Sáb: 9:00 A.M. – 5:00 P.M.</span>
+        <span>Lun – Vie: 9:00 A.M. – 7:00 P.M. | Sáb: 9:00 A.M. – 6:00 P.M.</span>
         <a href="tel:+526632061157">📞 +52 663 206 1157</a>
         <a href="auditoria.html" style="background: rgba(255,77,94,0.2); color: #ff9aa3; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(255,77,94,0.4);">Ver Diagnóstico Web Actual</a>
       </div>
@@ -879,6 +888,7 @@
                     <li><a href="servicio-toxina-botulinica.html#baby-botox">✦ Baby Botox Preventivo</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html">✦ Bioestimulación de Colágeno</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#hilos-pdo">✦ Hilos Tensores PDO (Lifting)</a></li>
+                    <li><a href="servicio-pdrn-rejuvenecimiento.html#hilos-lisos">✦ Revitalizante con Hilos Lisos</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn">✦ ADN de Salmón Facial (PDRN)</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#colageno">✦ Nutrición Facial (Skinbooster)</a></li>
                   </ul>
@@ -905,6 +915,7 @@
                   <span class="mega-subhead">Contorno de Ojos</span>
                   <ul class="mega-list">
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#ojeras">✦ Corrección de Ojeras</a></li>
+                    <li><a href="servicio-pdrn-rejuvenecimiento.html#bolsas-subpalpebrales">✦ Bolsas Subpalpebrales</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn-ojos">✦ Líneas Finas Periocular</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn-ojos">✦ ADN de Salmón en Ojos</a></li>
                   </ul>
@@ -919,13 +930,13 @@
                     <li><a href="servicio-piel-corporal.html#melasma">✦ Despigmentante / Melasma</a></li>
                     <li><a href="servicio-piel-corporal.html#acne">✦ Control de Piel Grasa y Poros</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Enzimas Reafirmantes</a></li>
-                    <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Eliminación de Verrugas</a></li>
+                    <li><a href="servicio-piel-corporal.html#verrugas">✦ Verrugas (Plasma Pen)</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Control de Caída de Cabello</a></li>
                   </ul>
                   <span class="mega-subhead">Médico Corporal</span>
                   <ul class="mega-list">
                     <li><a href="servicio-piel-corporal.html#gluteos">✦ Relleno de Glúteos sin Cirugía</a></li>
-                    <li><a href="servicio-piel-corporal.html#tirzepatida">✦ Quemador de Grasa (Enzimas)</a></li>
+                    <li><a href="servicio-piel-corporal.html#peptidos-otesaly">✦ Péptidos (Quemador Otesaly)</a></li>
                     <li><a href="servicio-piel-corporal.html#tirzepatida">✦ Control de Peso (Tirzepatida)</a></li>
                     <li><a href="servicio-piel-corporal.html#varices">✦ Eliminación de Várices</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Rejuvenecimiento Cuello y Manos</a></li>
@@ -937,16 +948,21 @@
                   <a href="servicio-aparatologia.html" class="mega-col-title">Aparatología <span>→</span></a>
                   <span class="mega-subhead">Tecnología Médica</span>
                   <ul class="mega-list">
-                    <li><a href="servicio-aparatologia.html#hifu">✦ Ultraformer (HIFU Lifting)</a></li>
+                    <li><a href="servicio-aparatologia.html#hifu">✦ Ultraformer HIFU</a></li>
                     <li><a href="servicio-aparatologia.html#co2">✦ Láser CO2 Fraccionado</a></li>
-                    <li><a href="servicio-aparatologia.html#zeus">✦ Zeus (Microagujas + RF)</a></li>
+                    <li><a href="servicio-aparatologia.html#picolaser">✦ Picoláser y Hollywood Peel</a></li>
+                    <li><a href="servicio-aparatologia.html#endolaser">✦ Endoláser · Perfilado Láser</a></li>
+                    <li><a href="servicio-aparatologia.html#rf-fraccionada">✦ RF Facial y Fraccionada</a></li>
+                    <li><a href="servicio-aparatologia.html#ipl">✦ IPL y Microneedling PDRN</a></li>
+                    <li><a href="servicio-aparatologia.html#camara-hiperbarica">✦ Cámara Hiperbárica</a></li>
                     <li><a href="servicio-aparatologia.html#soprano">✦ Depilación Soprano Titanium</a></li>
                   </ul>
                   <span class="mega-subhead">Cosmetología Clínica</span>
                   <ul class="mega-list">
-                    <li><a href="servicio-cosmetologia.html#faciales">✦ Limpiezas Faciales Profundas</a></li>
-                    <li><a href="servicio-cosmetologia.html#masajes">✦ Masajes Manuales Terapéuticos</a></li>
-                    <li><a href="servicio-cosmetologia.html#corporales">✦ Tratamientos Corporales Moldeo</a></li>
+                    <li><a href="servicio-cosmetologia.html#microdermoabrasion">✦ Faciales, Microdermo y Despigmentante</a></li>
+                    <li><a href="servicio-cosmetologia.html#cavitacion">✦ Cavitación, RF Corporal y Anticelulítico</a></li>
+                    <li><a href="servicio-cosmetologia.html#levantamiento-gluteos">✦ Levantamiento Glúteos y Cintura Perfecta</a></li>
+                    <li><a href="servicio-cosmetologia.html#masaje-reductivo">✦ Masaje Reductivo y Detox Iónico</a></li>
                   </ul>
                 </div>
 
@@ -957,13 +973,10 @@
                   <ul class="mega-list">
                     <li><a href="sueroterapia.html#nad">💧 Suero NAD+ (Longevidad)</a></li>
                     <li><a href="sueroterapia.html#glutation">💧 Glutatión (Detox y Piel)</a></li>
-                    <li><a href="sueroterapia.html#biodefense">💧 Biodefense (Inmunidad)</a></li>
-                    <li><a href="sueroterapia.html#stress-relief">💧 Stress Relief (Antifatiga)</a></li>
                     <li><a href="sueroterapia.html#power-boost">💧 Power Boost (Energía)</a></li>
-                    <li><a href="sueroterapia.html#anti-aging">💧 Anti Aging (Regenerador)</a></li>
-                    <li><a href="sueroterapia.html#anti-aging">💧 Megadosis Vitamina C</a></li>
+                    <li><a href="sueroterapia.html#vitamina-c">💧 Megadosis Vitamina C</a></li>
                   </ul>
-                  <a href="sueroterapia.html" class="btn btn-gold" style="width: 100%; margin-top: 12px; padding: 9px 14px; font-size: 0.78rem;">Ver Lounge de Sueros →</a>
+                  <a href="sueroterapia.html" class="btn btn-gold" style="width: 100%; margin-top: 12px; padding: 9px 14px; font-size: 0.78rem;">Ver Lounge de Sueros (4 Fórmulas) →</a>
                 </div>
               </div>
 
@@ -1019,10 +1032,10 @@
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> <span>Ubicación y Contacto</span></div>
-      <span class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Torre Norte · Consultorio 505 · Zona Urbana Río Tijuana</span>
+      <span class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Torre Norte · Piso 1, Consultorio 101 · Zona Urbana Río Tijuana</span>
       <h1 style="font-size:clamp(2.4rem,4.3vw,3.8rem);margin-bottom:14px;">Ubicación en Zona Río, Mapa Interactivo y Citas</h1>
       <p style="color:#d8cacc;max-width:760px;font-size:1.05rem;">
-        Ubicados en Torre Norte (Av. Diego Rivera 2351, Consultorio 505), en la zona médica más segura y accesible de Tijuana, a solo 8 minutos de la garita internacional de San Ysidro.
+        Ubicados en Torre Norte (Av. Diego Rivera 2351, Piso 1, Consultorio 101), en la zona médica más segura y accesible de Tijuana, a solo 8 minutos de la garita internacional de San Ysidro.
       </p>
     </div>
   </section>
@@ -1043,9 +1056,10 @@
             </iframe>
           </div>
           <div class="card-body">
-            <span class="eyebrow" style="width:fit-content;">📍 Mapa Interactivo · Torre Norte Piso 5</span>
-            <h3>Torre Norte · Consultorio 505, Zona Río</h3>
-            <p style="margin-bottom:14px;">Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río, C.P. 22010, Tijuana, B.C.</p>
+            <span class="eyebrow" style="width:fit-content;">📍 Mapa Interactivo · Torre Norte Piso 1</span>
+            <h3>Torre Norte · Consultorio 101, Piso 1, Zona Río</h3>
+            <p style="margin-bottom:8px;">Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, C.P. 22010, Tijuana, B.C.</p>
+            <p style="margin-bottom:14px;font-size:0.88rem;color:var(--rose-deep);font-weight:600;">🕘 Horario: Lunes a Viernes de 9:00 A.M. a 7:00 P.M. · Sábados de 9:00 A.M. a 6:00 P.M.</p>
 
             <!-- Selector Interactivo de Punto de Partida -->
             <div style="background:var(--bg-blush);border:1px solid var(--border-gold);border-radius:14px;padding:14px 16px;margin-bottom:16px;">
@@ -1099,10 +1113,10 @@
             <option value="Armonización Facial / Contorno Mandibular / Mentón / Pómulos">Armonización Facial / Contorno Mandibular / Mentón / Pómulos</option>
             <option value="ADN de Salmón (PDRN) / Skinbooster / Ojeras">ADN de Salmón (PDRN) / Skinbooster / Ojeras</option>
             <option value="Hilos Tensores PDO / Bioestimulación de Colágeno">Hilos Tensores PDO / Bioestimulación de Colágeno</option>
-            <option value="Aparatología: Ultraformer HIFU / Láser CO2 / Zeus / Soprano">Aparatología: Ultraformer HIFU / Láser CO2 / Zeus / Soprano</option>
+            <option value="Aparatología: Ultraformer HIFU / Láser CO2 / Picoláser / Endoláser / Cámara Hiperbárica / Soprano">Aparatología: Ultraformer HIFU / Láser CO2 / Picoláser / Endoláser / Cámara Hiperbárica / Soprano</option>
             <option value="Control de Acné / Despigmentante de Melasma / Enzimas">Control de Acné / Despigmentante de Melasma / Enzimas</option>
             <option value="Relleno de Glúteos / Control de Peso (Tirzepatida) / Várices">Relleno de Glúteos / Control de Peso (Tirzepatida) / Várices</option>
-            <option value="Sueroterapia Intravenosa (NAD+, Glutatión, Biodefense)">Sueroterapia Intravenosa (NAD+, Glutatión, Biodefense)</option>
+            <option value="Sueroterapia Intravenosa (NAD+, Glutatión, Power Boost, Vitamina C)">Sueroterapia Intravenosa (NAD+, Glutatión, Power Boost, Vitamina C)</option>
             <option value="Cosmetología: Limpieza Facial / Masajes">Cosmetología: Limpieza Facial / Masajes</option>
           </select>
         </div>
@@ -1120,7 +1134,7 @@
             <label style="display:block;font-size:0.8rem;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Horario</label>
             <select id="cTime" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #e0d3d0;font-family:inherit;font-size:0.95rem;">
               <option value="Mañana (9:00 AM - 1:00 PM)">Mañana (9:00 AM - 1:00 PM)</option>
-              <option value="Tarde (1:00 PM - 5:00 PM)">Tarde (1:00 PM - 5:00 PM)</option>
+              <option value="Tarde (1:00 PM - 7:00 PM Lun-Vie / 6:00 PM Sáb)">Tarde (1:00 PM - 7:00 PM Lun-Vie / 6:00 PM Sáb)</option>
             </select>
           </div>
         </div>
@@ -1175,7 +1189,7 @@
           <li><a href="servicio-toxina-botulinica.html">Toxina Botulínica, Bruxismo y Sudoración</a></li>
           <li><a href="servicio-armonizacion-facial.html">Armonización, Mandíbula y Mentón</a></li>
           <li><a href="servicio-pdrn-rejuvenecimiento.html">ADN de Salmón (PDRN), Ojeras e Hilos PDO</a></li>
-          <li><a href="servicio-aparatologia.html">Ultraformer HIFU, Láser CO2 y Soprano</a></li>
+          <li><a href="servicio-aparatologia.html">Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Cámara Hiperbárica</a></li>
           <li><a href="servicio-piel-corporal.html">Acné, Melasma, Glúteos y Control de Peso</a></li>
           <li><a href="servicio-cosmetologia.html">Cosmetología, Faciales y Masajes</a></li>
         </ul>
@@ -1197,9 +1211,9 @@
       <div class="footer-col">
         <h4>Ubicación y Contacto</h4>
         <ul>
-          <li>📍 Torre Norte, Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río, 22010 Tijuana, B.C.</li>
+          <li>📍 Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, 22010 Tijuana, B.C.</li>
           <li>📞 <a href="tel:+526632061157">+52 663 206 1157</a></li>
-          <li>🕘 Lunes a Sábado: 9:00 A.M. – 5:00 P.M.</li>
+          <li>🕘 Lunes a Viernes: 9:00 A.M. – 7:00 P.M. · Sábados: 9:00 A.M. – 6:00 P.M.</li>
           <li style="margin-top: 10px;">
             <a href="https://www.instagram.com/naramedspa/" target="_blank" rel="noopener">Instagram @naramedspa</a> ·
             <a href="https://www.facebook.com/Naramedspa" target="_blank" rel="noopener">Facebook</a>

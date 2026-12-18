@@ -7,7 +7,7 @@
   - Repo: `https://github.com/AldahirEnciso/nara-med-spa-demo`
   - Prototipo en vivo: `https://aldahirenciso.github.io/nara-med-spa-demo/`
   - Auditoría en vivo: `https://aldahirenciso.github.io/nara-med-spa-demo/auditoria.html`
-- **Turno actual:** **Claude** (Detalles finales, refinamiento de copy/micro-interacciones y revisión cruzada).
+- **Turno actual:** **Revisión del cliente (Nara Med Spa)** / siguiente turno abierto (Antigravity o Claude según respuesta de Diana).
 
 ---
 
@@ -67,3 +67,16 @@ En ~40 segundos se actualiza automáticamente `https://aldahirenciso.github.io/n
 - Ojo: mientras trabajaba apareció `build_claude_artifact.py` + `NARA-ARTEFACTO-CLAUDE-COMPLETO.html` (no son míos). Ese bundle deja las fotos apuntando a naramedspa.com, que el artefacto bloquea.
 - Pendiente de validar con el usuario: precios de la calculadora (p. ej. $3,200–$4,800 MXN, $75,000 MXN cirugía) — confirmar que son reales de Nara antes de enviar.
 - Sin commit/push en este turno.
+
+---
+
+## 6. Turno Antigravity — 2026-12-18
+- **Respaldo previo:** commit `03d18fb` antes de editar (excluyendo `NARA-ARTEFACTO-CLAUDE-COMPLETO.html` y `_artefacto/` vía `.gitignore`).
+- **Cambios aplicados en `generate_site.py` (+ `auditoria.html` L454 y `build_artefacto.py`):**
+  - Ubicación global `Consultorio 505` → `Consultorio 101, Piso 1`; horario → `Lun–Vie 9:00 A.M.–7:00 P.M. | Sáb 9:00 A.M.–6:00 P.M.`
+  - Equipo (`conocenos.html` en `.grid-3` de 6 tarjetas + `servicio-cosmetologia.html`): eliminada Leticia Calleja; agregadas Sherline González, Sherlyn Carballo y Karen Rangel con sus bios literales y fotos optimizadas en `assets/img/*.webp`.
+  - Instalaciones: 7 fotos nuevas WebP (tarjeta destacada de Recepción + 6 cabinas en `.grid-3`), sin fotos antiguas del 505.
+  - Catálogo (+21 / -4): quitado `Zeus` y 3 sueros (`Biodefense`, `Stress Relief`, `Anti Aging`, conservando `Megadosis Vitamina C`); agregados Picoláser + 7 equipos en Aparatología, 9 en Cosmetología, Hilos Lisos, Bolsas Subpalpebrales, Verrugas (Plasma Pen) y Péptidos Otesaly. Precios de calculadora intactos.
+  - QA independiente (`APROBADO` 2.ª pasada): 0 errores consola/HTTP, 0 imágenes rotas, Mega-Menú sin recorte (`731px < 900px`), fachada Vimeo sin 401 y paridad SHA-256 con `_deploy_cf/`.
+- **Pendiente (con cliente):** foto grupal nueva del equipo actual (provisionalmente se muestra Recepción 101), validar precios calculadora (`$3,200–$4,800` / `$75,000`) y fotos opcionales propias de equipos nuevos.
+- **Publicado:** GitHub Pages (`main`) y Cloudflare Preview (`nara-med-spa-preview.abundiss-hub.workers.dev`). **Turno:** espera feedback del cliente.

@@ -3,9 +3,15 @@ El visor de artefactos bloquea imágenes externas e iframes: este script
 descarga las fotos de naramedspa.com (comprimidas a WebP), reescribe las
 rutas y cambia los iframes (YouTube, Vimeo, mapa) por tarjetas que abren
 el contenido en otra pestaña. No toca los HTML originales."""
-import re, glob, os, io, hashlib, urllib.request
+import re, glob, os, io, hashlib, shutil, urllib.request
 from PIL import Image
 OUT = '_artefacto'; IMG = os.path.join(OUT, 'img'); os.makedirs(IMG, exist_ok=True)
+local_webp = sorted(glob.glob(os.path.join('assets', 'img', '*.webp')))
+if local_webp:
+    LOCAL_IMG = os.path.join(OUT, 'assets', 'img')
+    os.makedirs(LOCAL_IMG, exist_ok=True)
+    for src_webp in local_webp:
+        shutil.copy2(src_webp, os.path.join(LOCAL_IMG, os.path.basename(src_webp)))
 # Solo las 14 páginas del sitio + auditoría (hay otros HTML en la carpeta que no son del sitio).
 pages = ['index.html', 'auditoria.html', 'antes-y-despues.html', 'sueroterapia.html', 'conocenos.html',
          'blog.html', 'contacto.html'] + sorted(glob.glob('servicio-*.html'))

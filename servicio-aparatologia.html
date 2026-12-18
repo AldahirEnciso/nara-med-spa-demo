@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Ultraformer HIFU, Láser CO2, Zeus RF y Depilación Soprano Titanium en Tijuana | Nara Med Spa</title>
-  <meta name="description" content="Aparatología médica avanzada en Zona Río, Tijuana: lifting con Ultraformer HIFU, Láser CO2 Fraccionado, microagujas con radiofrecuencia Zeus y depilación láser tridiodo Soprano Titanium." />
+  <title>Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium en Tijuana | Nara Med Spa</title>
+  <meta name="description" content="Aparatología médica avanzada en Zona Río, Tijuana: Ultraformer HIFU, Láser CO2 Fraccionado, Picoláser, Endoláser, Cámara Hiperbárica, Radiofrecuencia Facial y Fraccionada, Hollywood Peel, IPL, Microneedling con PDRN y depilación Soprano Titanium." />
   <link rel="icon" href="https://naramedspa.com/wp-content/uploads/2024/10/Diseno-sin-titulo-16.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -154,12 +154,15 @@
       right: 24px;
       width: auto;
       max-width: 1292px;
+      max-height: calc(100vh - 185px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       margin: 0 auto;
       transform: translateY(8px);
       background: var(--bg-dark-card);
       border: 1.5px solid var(--border-gold);
       border-radius: 0 0 22px 22px;
-      padding: 26px;
+      padding: 18px 22px;
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88);
       opacity: 0;
       visibility: hidden;
@@ -186,13 +189,13 @@
     .mega-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      gap: 14px;
     }
     .mega-col {
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 12px 13px;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
     .mega-col:hover {
@@ -201,10 +204,10 @@
     }
     .mega-col-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--gold-light);
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(201, 164, 106, 0.25);
       display: flex;
       align-items: center;
@@ -213,25 +216,26 @@
     }
     .mega-col-title:hover { color: #fff; }
     .mega-subhead {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--rose-primary);
       font-weight: 800;
-      margin: 10px 0 6px;
+      margin: 7px 0 4px;
       display: block;
     }
     .mega-list { list-style: none; }
-    .mega-list li { margin-bottom: 5px; }
+    .mega-list li { margin-bottom: 2px; }
     .mega-list a {
       color: #dfd4d6;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      line-height: 1.35;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 6px;
-      border-radius: 8px;
+      gap: 5px;
+      padding: 2px 6px;
+      border-radius: 7px;
       transition: all 0.18s ease;
     }
     .mega-list a:hover {
@@ -240,14 +244,14 @@
       transform: translateX(4px);
     }
     .mega-footer {
-      margin-top: 18px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* DROPDOWN SIMPLE PARA ANTES Y DESPUÉS CON PUENTE INVISIBLE */
@@ -432,6 +436,11 @@
       transition: transform 0.65s ease;
     }
     .card:hover .card-img img { transform: scale(1.07); }
+    .card-img.portrait-team { height: 350px; }
+    .card-img.portrait-team img { object-position: 50% 16%; }
+    .card-img.portrait-facility { height: 330px; }
+    .card-img.portrait-facility img { object-position: center 32%; }
+    .card-img.portrait-logo img { object-position: center 22%; }
     .card-badge {
       position: absolute;
       top: 14px;
@@ -822,7 +831,7 @@
       .nav-link { width: 100%; justify-content: space-between; padding: 15px 2px; font-size: 1rem; text-align: left; }
       .mega-menu, .dropdown-menu {
         display: none; position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
-        min-width: 0; max-width: none; margin: 0 0 12px; padding: 14px; box-shadow: none; border-radius: 14px;
+        min-width: 0; max-width: none; max-height: none; overflow-y: visible; margin: 0 0 12px; padding: 14px; box-shadow: none; border-radius: 14px;
       }
       .mega-menu::before, .dropdown-menu::before { display: none; }
       .has-mega.open .mega-menu, .nav-item.dropdown-open .dropdown-menu { display: block; }
@@ -838,12 +847,12 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="topbar-badges">
-        <span><i class="gold-dot"></i> Torre Norte, Consultorio 505 · Zona Río, Tijuana, B.C.</span>
+        <span><i class="gold-dot"></i> Torre Norte, Piso 1, Consultorio 101 · Zona Río, Tijuana, B.C.</span>
         <span><i class="gold-dot"></i> Dra. Stephanie Flores · Céd. Prof. 11777648</span>
         <span><i class="gold-dot"></i> Productos Certificados por COFEPRIS</span>
       </div>
       <div class="topbar-links">
-        <span>Lun – Sáb: 9:00 A.M. – 5:00 P.M.</span>
+        <span>Lun – Vie: 9:00 A.M. – 7:00 P.M. | Sáb: 9:00 A.M. – 6:00 P.M.</span>
         <a href="tel:+526632061157">📞 +52 663 206 1157</a>
         <a href="auditoria.html" style="background: rgba(255,77,94,0.2); color: #ff9aa3; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(255,77,94,0.4);">Ver Diagnóstico Web Actual</a>
       </div>
@@ -879,6 +888,7 @@
                     <li><a href="servicio-toxina-botulinica.html#baby-botox">✦ Baby Botox Preventivo</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html">✦ Bioestimulación de Colágeno</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#hilos-pdo">✦ Hilos Tensores PDO (Lifting)</a></li>
+                    <li><a href="servicio-pdrn-rejuvenecimiento.html#hilos-lisos">✦ Revitalizante con Hilos Lisos</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn">✦ ADN de Salmón Facial (PDRN)</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#colageno">✦ Nutrición Facial (Skinbooster)</a></li>
                   </ul>
@@ -905,6 +915,7 @@
                   <span class="mega-subhead">Contorno de Ojos</span>
                   <ul class="mega-list">
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#ojeras">✦ Corrección de Ojeras</a></li>
+                    <li><a href="servicio-pdrn-rejuvenecimiento.html#bolsas-subpalpebrales">✦ Bolsas Subpalpebrales</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn-ojos">✦ Líneas Finas Periocular</a></li>
                     <li><a href="servicio-pdrn-rejuvenecimiento.html#pdrn-ojos">✦ ADN de Salmón en Ojos</a></li>
                   </ul>
@@ -919,13 +930,13 @@
                     <li><a href="servicio-piel-corporal.html#melasma">✦ Despigmentante / Melasma</a></li>
                     <li><a href="servicio-piel-corporal.html#acne">✦ Control de Piel Grasa y Poros</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Enzimas Reafirmantes</a></li>
-                    <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Eliminación de Verrugas</a></li>
+                    <li><a href="servicio-piel-corporal.html#verrugas">✦ Verrugas (Plasma Pen)</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Control de Caída de Cabello</a></li>
                   </ul>
                   <span class="mega-subhead">Médico Corporal</span>
                   <ul class="mega-list">
                     <li><a href="servicio-piel-corporal.html#gluteos">✦ Relleno de Glúteos sin Cirugía</a></li>
-                    <li><a href="servicio-piel-corporal.html#tirzepatida">✦ Quemador de Grasa (Enzimas)</a></li>
+                    <li><a href="servicio-piel-corporal.html#peptidos-otesaly">✦ Péptidos (Quemador Otesaly)</a></li>
                     <li><a href="servicio-piel-corporal.html#tirzepatida">✦ Control de Peso (Tirzepatida)</a></li>
                     <li><a href="servicio-piel-corporal.html#varices">✦ Eliminación de Várices</a></li>
                     <li><a href="servicio-piel-corporal.html#cuello-manos">✦ Rejuvenecimiento Cuello y Manos</a></li>
@@ -937,16 +948,21 @@
                   <a href="servicio-aparatologia.html" class="mega-col-title">Aparatología <span>→</span></a>
                   <span class="mega-subhead">Tecnología Médica</span>
                   <ul class="mega-list">
-                    <li><a href="servicio-aparatologia.html#hifu">✦ Ultraformer (HIFU Lifting)</a></li>
+                    <li><a href="servicio-aparatologia.html#hifu">✦ Ultraformer HIFU</a></li>
                     <li><a href="servicio-aparatologia.html#co2">✦ Láser CO2 Fraccionado</a></li>
-                    <li><a href="servicio-aparatologia.html#zeus">✦ Zeus (Microagujas + RF)</a></li>
+                    <li><a href="servicio-aparatologia.html#picolaser">✦ Picoláser y Hollywood Peel</a></li>
+                    <li><a href="servicio-aparatologia.html#endolaser">✦ Endoláser · Perfilado Láser</a></li>
+                    <li><a href="servicio-aparatologia.html#rf-fraccionada">✦ RF Facial y Fraccionada</a></li>
+                    <li><a href="servicio-aparatologia.html#ipl">✦ IPL y Microneedling PDRN</a></li>
+                    <li><a href="servicio-aparatologia.html#camara-hiperbarica">✦ Cámara Hiperbárica</a></li>
                     <li><a href="servicio-aparatologia.html#soprano">✦ Depilación Soprano Titanium</a></li>
                   </ul>
                   <span class="mega-subhead">Cosmetología Clínica</span>
                   <ul class="mega-list">
-                    <li><a href="servicio-cosmetologia.html#faciales">✦ Limpiezas Faciales Profundas</a></li>
-                    <li><a href="servicio-cosmetologia.html#masajes">✦ Masajes Manuales Terapéuticos</a></li>
-                    <li><a href="servicio-cosmetologia.html#corporales">✦ Tratamientos Corporales Moldeo</a></li>
+                    <li><a href="servicio-cosmetologia.html#microdermoabrasion">✦ Faciales, Microdermo y Despigmentante</a></li>
+                    <li><a href="servicio-cosmetologia.html#cavitacion">✦ Cavitación, RF Corporal y Anticelulítico</a></li>
+                    <li><a href="servicio-cosmetologia.html#levantamiento-gluteos">✦ Levantamiento Glúteos y Cintura Perfecta</a></li>
+                    <li><a href="servicio-cosmetologia.html#masaje-reductivo">✦ Masaje Reductivo y Detox Iónico</a></li>
                   </ul>
                 </div>
 
@@ -957,13 +973,10 @@
                   <ul class="mega-list">
                     <li><a href="sueroterapia.html#nad">💧 Suero NAD+ (Longevidad)</a></li>
                     <li><a href="sueroterapia.html#glutation">💧 Glutatión (Detox y Piel)</a></li>
-                    <li><a href="sueroterapia.html#biodefense">💧 Biodefense (Inmunidad)</a></li>
-                    <li><a href="sueroterapia.html#stress-relief">💧 Stress Relief (Antifatiga)</a></li>
                     <li><a href="sueroterapia.html#power-boost">💧 Power Boost (Energía)</a></li>
-                    <li><a href="sueroterapia.html#anti-aging">💧 Anti Aging (Regenerador)</a></li>
-                    <li><a href="sueroterapia.html#anti-aging">💧 Megadosis Vitamina C</a></li>
+                    <li><a href="sueroterapia.html#vitamina-c">💧 Megadosis Vitamina C</a></li>
                   </ul>
-                  <a href="sueroterapia.html" class="btn btn-gold" style="width: 100%; margin-top: 12px; padding: 9px 14px; font-size: 0.78rem;">Ver Lounge de Sueros →</a>
+                  <a href="sueroterapia.html" class="btn btn-gold" style="width: 100%; margin-top: 12px; padding: 9px 14px; font-size: 0.78rem;">Ver Lounge de Sueros (4 Fórmulas) →</a>
                 </div>
               </div>
 
@@ -1019,17 +1032,17 @@
   <section class="page-hero">
     <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;">
       <div>
-        <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> <a href="index.html#especialidades">Servicios</a> <span>/</span> <span>Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium</span></div>
+        <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> <a href="index.html#especialidades">Servicios</a> <span>/</span> <span>Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium</span></div>
         <span class="eyebrow" style="background:rgba(201,164,106,0.16);color:var(--gold-light);border-color:rgba(201,164,106,0.4);">✦ Tecnología Médica No Invasiva · Zona Río, Tijuana</span>
-        <h1 style="font-size:clamp(2.4rem,4.2vw,3.7rem);line-height:1.08;margin-bottom:16px;">Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium</h1>
-        <p style="color:#d8cacc;font-size:1.05rem;margin-bottom:26px;">Contamos con la tecnología más avanzada en Tijuana para tensado facial y corporal, renovación de cicatrices y arrugas, y depilación láser definitiva para todo tipo de piel.</p>
+        <h1 style="font-size:clamp(2.4rem,4.2vw,3.7rem);line-height:1.08;margin-bottom:16px;">Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium</h1>
+        <p style="color:#d8cacc;font-size:1.05rem;margin-bottom:26px;">Contamos con la tecnología médica más avanzada en Tijuana para tensado facial y corporal, renovación de cicatrices y manchas, oxigenación celular, perfilado láser y depilación definitiva para todo tipo de piel.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20quiero%20agendar%20cita%20para%20Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium" target="_blank" rel="noopener" class="btn btn-gold">Agendar por WhatsApp →</a>
+          <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20quiero%20agendar%20cita%20para%20Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium" target="_blank" rel="noopener" class="btn btn-gold">Agendar por WhatsApp →</a>
           <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="openAlbumModal('bioestimulacion', 0)">Ver Álbum de Antes y Después (7 fotos)</button>
         </div>
       </div>
       <div style="border-radius:24px;overflow:hidden;border:3px solid rgba(201,164,106,0.5);box-shadow:0 24px 60px rgba(0,0,0,0.45);">
-        <img src="https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO.png" alt="Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium en Nara Med Spa Tijuana" style="width:100%;height:390px;object-fit:cover;display:block;" />
+        <img src="https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO.png" alt="Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium en Nara Med Spa Tijuana" style="width:100%;height:390px;object-fit:cover;display:block;" />
       </div>
     </div>
   </section>
@@ -1039,7 +1052,7 @@
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">✦ Protocolos Médicos Certificados por COFEPRIS</div>
-        <h2>Tratamientos y Variantes de Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium</h2>
+        <h2>Tratamientos y Variantes de Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium</h2>
         <p>Selecciona el procedimiento específico que deseas consultar o cotizar directamente con nuestras especialistas.</p>
       </div>
       <div class="grid-3">
@@ -1068,15 +1081,99 @@
           </div>
         </article>
         
-        <article class="card reveal-up" id="zeus">
+        <article class="card reveal-up" id="picolaser">
           <div class="card-img" style="height:220px;">
-            <img src="https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-aPARATOLOGIA.png" alt="Zeus (Microagujas + Radiofrecuencia) en Nara Med Spa Tijuana" loading="lazy" />
-            <span class="card-badge">Firmeza y Poros</span>
+            <img src="https://naramedspa.com/wp-content/uploads/2025/08/Resultados3.png" alt="Picoláser en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Manchas y Tatuajes</span>
           </div>
           <div class="card-body">
-            <h3>Zeus (Microagujas + Radiofrecuencia)</h3>
-            <p>Combina microagujas con energía de radiofrecuencia para rejuvenecer, reafirmar y reducir flacidez y poros dilatados.</p>
-            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Zeus (Microagujas + Radiofrecuencia)" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Zeus (Microagujas + Radiofrecuencia) por WhatsApp →</a>
+            <h3>Picoláser</h3>
+            <p>Pulsos ultracortos en picosegundos que fragmentan pigmentos de melasma, manchas solares, marcas post-acné y tatuajes con máxima precisión y mínima recuperación.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Picoláser" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Picoláser por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="endolaser">
+          <div class="card-img" style="height:220px;">
+            <img src="https://naramedspa.com/wp-content/uploads/2024/10/HIFU2.png" alt="Endoláser (Perfilado Láser) en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Tensado Subdérmico</span>
+          </div>
+          <div class="card-body">
+            <h3>Endoláser (Perfilado Láser)</h3>
+            <p>Fibra óptica láser mínimamente invasiva que reduce grasa localizada en papada y tercio inferior mientras retrae la piel y estimula colágeno profundo sin cirugía.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Endoláser (Perfilado Láser)" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Endoláser (Perfilado Láser) por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="camara-hiperbarica">
+          <div class="card-img" style="height:220px;">
+            <img src="assets/img/cabina-medicina-estetica.webp" alt="Cámara Hiperbárica en Nara Med Spa Tijuana" style="object-position: center 40%;" loading="lazy" />
+            <span class="card-badge">Oxigenación Celular</span>
+          </div>
+          <div class="card-body">
+            <h3>Cámara Hiperbárica</h3>
+            <p>Terapia de oxígeno hiperbárico que potencia la regeneración celular, reduce inflamación, acelera la recuperación post-tratamiento y eleva tu energía y luminosidad.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Cámara Hiperbárica" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Cámara Hiperbárica por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="rf-facial">
+          <div class="card-img" style="height:220px;">
+            <img src="https://naramedspa.com/wp-content/uploads/2024/10/HIFU1.png" alt="Radiofrecuencia Facial en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Firmeza y Luminosidad</span>
+          </div>
+          <div class="card-body">
+            <h3>Radiofrecuencia Facial</h3>
+            <p>Energía térmica dérmica no invasiva que estimula colágeno y elastina para reafirmar el óvalo facial, suavizar líneas finas y lograr un efecto buena cara inmediato.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Radiofrecuencia Facial" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Radiofrecuencia Facial por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="rf-fraccionada">
+          <div class="card-img" style="height:220px;">
+            <img src="https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-aPARATOLOGIA.png" alt="Radiofrecuencia Fraccionada en Rostro y Papada en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Tensado Profundo</span>
+          </div>
+          <div class="card-body">
+            <h3>Radiofrecuencia Fraccionada en Rostro y Papada</h3>
+            <p>Remodelación térmica fraccionada que combate flacidez en mejillas, línea mandibular y papada, afina poros dilatados y mejora textura y cicatrices.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Radiofrecuencia Fraccionada en Rostro y Papada" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Radiofrecuencia Fraccionada en Rostro y Papada por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="hollywood-peel">
+          <div class="card-img" style="height:220px;">
+            <img src="https://naramedspa.com/wp-content/uploads/2025/08/Resultados2.png" alt="Hollywood Peel en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Efecto Glass Skin</span>
+          </div>
+          <div class="card-body">
+            <h3>Hollywood Peel</h3>
+            <p>Peeling láser con carbón activado que limpia poros a profundidad, regula la grasa, ilumina al instante y deja la piel suave y lista para eventos sin tiempo de reposo.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Hollywood Peel" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Hollywood Peel por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="ipl">
+          <div class="card-img" style="height:220px;">
+            <img src="https://naramedspa.com/wp-content/uploads/2025/08/Resultados4.png" alt="IPL (Luz Pulsada Intensa) en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Fotorrejuvenecimiento</span>
+          </div>
+          <div class="card-body">
+            <h3>IPL (Luz Pulsada Intensa)</h3>
+            <p>Fotorrejuvenecimiento médico que atenúa manchas solares, rojeces, rosácea leve y daño solar para recuperar un tono facial uniforme y radiante.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20IPL (Luz Pulsada Intensa)" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar IPL (Luz Pulsada Intensa) por WhatsApp →</a>
+          </div>
+        </article>
+        
+        <article class="card reveal-up" id="microneedling-pdrn">
+          <div class="card-img" style="height:220px;">
+            <img src="https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon-1.png" alt="Microneedling con PDRN de Salmón en Nara Med Spa Tijuana" loading="lazy" />
+            <span class="card-badge">Regeneración Avanzada</span>
+          </div>
+          <div class="card-body">
+            <h3>Microneedling con PDRN de Salmón</h3>
+            <p>Microcanales dérmicos controlados combinados con polinucleótidos de ADN de salmón (PDRN) para multiplicar la absorción celular, cerrar poros y revitalizar la piel.</p>
+            <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20Microneedling con PDRN de Salmón" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar Microneedling con PDRN de Salmón por WhatsApp →</a>
           </div>
         </article>
         
@@ -1251,7 +1348,7 @@
     <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:38px;align-items:center;">
       <div style="border-radius:22px;overflow:hidden;border:2px solid var(--border-gold);background:#0c090a;">
         <div style="position:relative;padding-top:56.25%;">
-          <iframe src="https://www.youtube.com/embed/DPYDIvv0yNA" title="Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Zeus y Soprano Titanium Video Clínico" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/DPYDIvv0yNA" title="Aparatología Avanzada: Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Soprano Titanium Video Clínico" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
       </div>
       <div>
@@ -1284,7 +1381,7 @@
           <li><a href="servicio-toxina-botulinica.html">Toxina Botulínica, Bruxismo y Sudoración</a></li>
           <li><a href="servicio-armonizacion-facial.html">Armonización, Mandíbula y Mentón</a></li>
           <li><a href="servicio-pdrn-rejuvenecimiento.html">ADN de Salmón (PDRN), Ojeras e Hilos PDO</a></li>
-          <li><a href="servicio-aparatologia.html">Ultraformer HIFU, Láser CO2 y Soprano</a></li>
+          <li><a href="servicio-aparatologia.html">Ultraformer HIFU, Láser CO2, Picoláser, Endoláser y Cámara Hiperbárica</a></li>
           <li><a href="servicio-piel-corporal.html">Acné, Melasma, Glúteos y Control de Peso</a></li>
           <li><a href="servicio-cosmetologia.html">Cosmetología, Faciales y Masajes</a></li>
         </ul>
@@ -1306,9 +1403,9 @@
       <div class="footer-col">
         <h4>Ubicación y Contacto</h4>
         <ul>
-          <li>📍 Torre Norte, Av. Diego Rivera 2351, Consultorio 505, Zona Urbana Río, 22010 Tijuana, B.C.</li>
+          <li>📍 Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Zona Urbana Río, 22010 Tijuana, B.C.</li>
           <li>📞 <a href="tel:+526632061157">+52 663 206 1157</a></li>
-          <li>🕘 Lunes a Sábado: 9:00 A.M. – 5:00 P.M.</li>
+          <li>🕘 Lunes a Viernes: 9:00 A.M. – 7:00 P.M. · Sábados: 9:00 A.M. – 6:00 P.M.</li>
           <li style="margin-top: 10px;">
             <a href="https://www.instagram.com/naramedspa/" target="_blank" rel="noopener">Instagram @naramedspa</a> ·
             <a href="https://www.facebook.com/Naramedspa" target="_blank" rel="noopener">Facebook</a>
