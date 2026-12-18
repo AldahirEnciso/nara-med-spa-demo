@@ -90,3 +90,15 @@ En ~40 segundos se actualiza automáticamente `https://aldahirenciso.github.io/n
   - Cambiado el enlace externo de Vimeo en `servicio-piel-corporal.html` por contenedor clic-para-incrustar (clic, `Enter` y `Espacio`) con póster `RellenoGluteos2-1.png`, botón `▶ Reproducir Aquí` e iframe `1027023903?color=C9A46A&title=0&byline=0&portrait=0&autoplay=1` (`allow="autoplay; fullscreen; picture-in-picture; clipboard-write"`).
 - **QA independiente (`APROBADO` en escritorio 1440×900 y móvil 390×844 en vivo):** 0 errores consola/HTTP al cargar, 0 imágenes rotas, 0 URLs/fondos rosas obsoletos. Nota: tras inyectar el iframe en Chromium headless, `player.vimeo.com` devuelve HTTP 401/Cloudflare Turnstile (mismo caso que `1009728451` en `index.html`); validar reproducción real en navegador humano.
 - **Publicado:** Cloudflare Preview (`49300e01-e093-4654-8ff6-a6bceed6483d`) y GitHub Pages (`main`). **Turno:** validación final de Diana/Nara.
+
+---
+
+## 8. Turno Antigravity — 2026-12-18 (Galería vertical 2:3, `servicios.html` y buscador global)
+- **Respaldo previo:** commit `4211431` con las 7 fotos WebP verticales 2:3 (`832x1248`) retocadas de instalaciones.
+- **Cambios exclusivamente en `generate_site.py` (+ 15 HTML regenerados y sincronizados a `_deploy_cf/` con paridad SHA-256):**
+  - `conocenos.html`: `.card-img.portrait-facility`, `.facility-featured-card` y hero de recepción en vertical real `aspect-ratio: 2 / 3` (`object-fit: cover; object-position: center;`), conservando los 6 retratos del equipo con degradado rosa uniforme.
+  - Navegación y Mega-Menú: **«Servicios y Tratamientos ▾»** ahora enlaza directo a `servicios.html` (hover en escritorio; primer toque abre acordeón y segundo navega en móvil); **Cosmetología Clínica →** clicable en Columna 4; botón principal **Ver Todos los Servicios →** en `.mega-footer` y enlace en footer.
+  - Nueva página **`servicios.html`**: catálogo maestro de **57 tratamientos vigentes** (0 Zeus, 0 sueros eliminados) con buscador instantáneo, 7 chips de categoría + `Todos` y cotización directa por WhatsApp.
+  - Buscador inteligente global (`NARA_SEARCH_INDEX`, 57 tratamientos + 12 páginas/equipo con sinónimos reales, normalizando acentos/mayúsculas) en `<dialog>` nativo (`Ctrl+K` / `Esc` único / botón lupa en las 15 páginas) y barra visible en `index.html` bajo el Hero.
+- **QA independiente Playwright (`APROBADO`, 2.ª pasada tras corregir acordeón móvil B1, `Esc` con texto, margen simétrico `54px/54px` en `1440px` y ocultar doble `×` azul):** 0 errores consola/HTTP, 0 imágenes rotas, 0 overflow, 0 anclas rotas (69 URLs).
+- **Publicado:** Cloudflare Preview (`8e3cf96e-86ea-4ecd-acca-7f0cf86340fd`) y GitHub Pages (`main`). **Turno:** revisión final de Diana/Nara.

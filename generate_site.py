@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 import os
+import json
+import html as html_lib
+from urllib.parse import quote
 
 OUT_DIR = r"E:\PROYECTOS-ANTIGRAVITY\nara-med-spa"
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -220,14 +223,14 @@ SHARED_CSS = """
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
     }
     .nav-container {
-      max-width: 1340px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 0 24px;
       min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
       position: relative;
     }
     .brand-logo { display: flex; align-items: center; text-decoration: none; padding: 10px 0; }
@@ -236,7 +239,7 @@ SHARED_CSS = """
     .nav-links {
       display: flex;
       align-items: stretch;
-      gap: 20px;
+      gap: 12px;
       list-style: none;
       min-height: 76px;
     }
@@ -249,17 +252,69 @@ SHARED_CSS = """
     .nav-link {
       text-decoration: none;
       color: #f6efec;
-      font-size: 0.9rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      padding: 24px 6px;
+      padding: 24px 3px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       transition: color 0.2s;
       background: none;
       border: none;
       font-family: inherit;
+      white-space: nowrap;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-actions .btn {
+      padding: 11px 18px;
+      font-size: 0.83rem;
+      white-space: nowrap;
+    }
+    .nav-search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 164, 106, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6efec;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .nav-search-btn:hover {
+      background: rgba(201, 164, 106, 0.2);
+      border-color: var(--gold-light);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .nav-search-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .nav-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 1280px) {
+      .nav-kbd { display: none; }
+      .nav-links { gap: 10px; }
+      .nav-link { font-size: 0.81rem; }
     }
     .nav-link:hover, .nav-link.active { color: var(--gold-light); }
     .nav-caret { font-size: 0.7rem; transition: transform 0.25s ease; color: var(--gold); }
@@ -342,6 +397,21 @@ SHARED_CSS = """
       font-weight: 800;
       margin: 7px 0 4px;
       display: block;
+    }
+    a.mega-subhead-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #f0b8bc;
+      border-bottom: 1px solid rgba(201, 164, 106, 0.35);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    a.mega-subhead-link:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateX(3px);
     }
     .mega-list { list-style: none; }
     .mega-list li { margin-bottom: 2px; }
@@ -557,8 +627,54 @@ SHARED_CSS = """
     .card:hover .card-img img { transform: scale(1.07); }
     .card-img.portrait-team { height: 350px; background: #F7F6FA; }
     .card-img.portrait-team img { object-fit: cover; object-position: 50% 16%; }
-    .card-img.portrait-facility { height: 330px; }
-    .card-img.portrait-facility img { object-position: center 32%; }
+    .card-img.portrait-facility {
+      aspect-ratio: 2 / 3;
+      height: auto;
+      background: var(--bg-blush);
+    }
+    .card-img.portrait-facility img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .facility-featured-card {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+    .card-img.portrait-facility-featured {
+      aspect-ratio: 2 / 3;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      background: var(--bg-blush);
+    }
+    .card-img.portrait-facility-featured img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .conocenos-hero-photo {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 2 / 3;
+      margin-left: auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid var(--border-gold);
+      background: var(--bg-blush);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .conocenos-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
     .card-img.portrait-logo img { object-position: center 22%; }
     .card-badge {
       position: absolute;
@@ -909,12 +1025,486 @@ SHARED_CSS = """
     }
     .wa-float:hover { transform: translateY(-4px); }
 
+    /* =======================================================================
+       BUSCADOR INTELIGENTE GLOBAL (<dialog> nativo + barra en portada)
+       ======================================================================= */
+    .nara-search-dialog {
+      width: min(760px, calc(100vw - 24px));
+      max-height: min(82vh, 720px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(201, 164, 106, 0.55);
+      border-radius: 24px;
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      box-shadow: 0 28px 80px rgba(32, 16, 18, 0.45);
+      overflow: hidden;
+    }
+    .nara-search-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .nara-search-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    .nara-search-dialog::backdrop {
+      background: rgba(42, 22, 25, 0.62);
+      backdrop-filter: blur(5px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .nara-search-head {
+      background: linear-gradient(135deg, #6B4346 0%, #85565A 100%);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(201, 164, 106, 0.35);
+    }
+    .nara-search-title-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .nara-search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(201, 164, 106, 0.6);
+      border-radius: 999px;
+      padding: 0 16px;
+      min-height: 46px;
+    }
+    .nara-search-input-wrap svg { width: 18px; height: 18px; color: var(--rose-deep); flex-shrink: 0; }
+    .nara-search-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      outline: none;
+      padding: 10px 0;
+    }
+    .nara-search-input::placeholder { color: #8c7b77; }
+    .nara-search-input::-webkit-search-cancel-button,
+    .home-search-box input::-webkit-search-cancel-button,
+    .catalog-search-bar input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    .nara-search-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 164, 106, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nara-search-close:hover { background: var(--gold); color: #241819; }
+    .nara-search-body {
+      padding: 16px 20px 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+    }
+    .nara-search-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .nara-search-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nara-sugg-chip {
+      border: 1px solid rgba(156, 104, 104, 0.3);
+      background: #fff;
+      color: var(--rose-deep);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nara-sugg-chip:hover {
+      background: var(--rose-deep);
+      border-color: var(--rose-deep);
+      color: #fff;
+    }
+    .nara-search-group { margin-bottom: 16px; }
+    .nara-search-group:last-child { margin-bottom: 0; }
+    .nara-search-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rose-deep);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nara-search-list { list-style: none; display: grid; gap: 6px; }
+    .nara-search-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .nara-search-item:hover, .nara-search-item.is-active {
+      border-color: var(--gold);
+      background: var(--bg-blush);
+      transform: translateX(3px);
+    }
+    .nara-search-item-main { min-width: 0; }
+    .nara-search-item-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .nara-search-item-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .nara-search-item-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: rgba(191, 138, 142, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nara-search-empty {
+      text-align: center;
+      padding: 26px 14px;
+      background: #fff;
+      border: 1px dashed rgba(156, 104, 104, 0.35);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+    .nara-search-foot {
+      padding: 11px 20px;
+      background: #f3e9e6;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .nara-search-foot a { color: var(--rose-deep); font-weight: 700; text-decoration: none; }
+    .nara-search-foot a:hover { color: var(--terracotta); text-decoration: underline; }
+
+    /* BARRA DE BÚSQUEDA VISIBLE EN PORTADA */
+    .home-search-strip {
+      padding: 28px 24px;
+      background: linear-gradient(180deg, #6B4346 0%, #5b373a 100%);
+      border-top: 1px solid rgba(201, 164, 106, 0.38);
+      border-bottom: 1px solid rgba(201, 164, 106, 0.38);
+      position: relative;
+      z-index: 20;
+    }
+    .home-search-card {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .home-search-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .home-search-box {
+      flex: 1 1 360px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid rgba(201, 164, 106, 0.7);
+      border-radius: 999px;
+      padding: 4px 8px 4px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+    .home-search-box svg { width: 19px; height: 19px; color: var(--rose-deep); flex-shrink: 0; }
+    .home-search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      padding: 11px 0;
+      outline: none;
+      min-width: 0;
+    }
+    .home-search-box input::placeholder { color: #8c7b77; }
+    .home-search-clear {
+      border: none;
+      background: var(--bg-blush);
+      color: var(--rose-deep);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-search-clear.visible { display: inline-flex; }
+    .home-search-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .home-search-chips-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .home-search-chips .nara-sugg-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(201, 164, 106, 0.42);
+      color: #f8efec;
+      padding: 5px 12px;
+      font-size: 0.77rem;
+    }
+    .home-search-chips .nara-sugg-chip:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #241819;
+    }
+    .home-search-results {
+      display: none;
+      margin-top: 16px;
+      background: var(--bg-ivory);
+      border: 1px solid rgba(201, 164, 106, 0.55);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .home-search-results.open { display: block; }
+
+    /* =======================================================================
+       CATÁLOGO COMPLETO DE SERVICIOS (servicios.html)
+       ======================================================================= */
+    .catalog-search-bar {
+      max-width: 720px;
+      margin: 22px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 10px 5px 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    }
+    .catalog-search-bar svg { width: 20px; height: 20px; color: var(--rose-deep); flex-shrink: 0; }
+    .catalog-search-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 11px 0;
+      outline: none;
+      min-width: 0;
+    }
+    .catalog-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .catalog-chip {
+      border: 1px solid rgba(230, 201, 148, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8efec;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .catalog-chip:hover {
+      background: rgba(201, 164, 106, 0.28);
+      border-color: var(--gold-light);
+      color: #fff;
+    }
+    .catalog-chip[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #241819;
+      font-weight: 700;
+    }
+    .catalog-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding: 12px 18px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .catalog-group { margin-bottom: 44px; }
+    .catalog-group:last-child { margin-bottom: 0; }
+    .catalog-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(191, 138, 142, 0.35);
+    }
+    .catalog-group-head h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); color: var(--text-main); margin: 2px 0 0; }
+    .catalog-group-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      text-decoration: none;
+    }
+    .catalog-group-link:hover { color: var(--terracotta); text-decoration: underline; }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .catalog-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .catalog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold);
+    }
+    .catalog-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .catalog-cat-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rose-deep);
+      background: var(--bg-blush);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .catalog-card h3 { font-size: 1.08rem; line-height: 1.3; color: var(--text-main); margin: 0; }
+    .catalog-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; flex: 1; margin: 0; }
+    .catalog-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .catalog-card-actions .btn-wa-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #e9f8ef;
+      border: 1px solid #25D366;
+      color: #156e38;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .catalog-card-actions .btn-wa-sm:hover { background: #25D366; color: #fff; }
+    .catalog-card-actions .btn-link-sm {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      text-decoration: none;
+    }
+    .catalog-card-actions .btn-link-sm:hover { color: var(--terracotta); text-decoration: underline; }
+
     @media (max-width: 1040px) {
       .mega-grid, .ba-stage-grid, .face-simulator-grid, .calc-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid, .catalog-grid { grid-template-columns: 1fr 1fr; }
+      .conocenos-hero-photo { margin: 0 auto; }
     }
     @media (max-width: 760px) {
-      .mega-grid, .footer-grid { grid-template-columns: 1fr; }
+      .mega-grid, .footer-grid, .catalog-grid { grid-template-columns: 1fr; }
+      .facility-featured-card { grid-template-columns: 1fr; }
       /* En celular, las rejillas de varias columnas pasan a una sola */
       [style*="grid-template-columns"]:not([style*="minmax(96px"]) { grid-template-columns: 1fr !important; }
       [style*="grid-template-columns"] > * { min-width: 0; }
@@ -936,8 +1526,11 @@ SHARED_CSS = """
       .navbar.menu-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
       .navbar.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
       .navbar.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-      .nav-actions { margin-left: auto; }
-      .nav-actions .btn { padding: 10px 16px; font-size: 0.82rem; white-space: nowrap; }
+      .nav-actions { margin-left: auto; gap: 6px; }
+      .nav-actions .btn { padding: 9px 12px; font-size: 0.78rem; white-space: nowrap; }
+      .nav-search-btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
+      .nav-search-label, .nav-kbd { display: none; }
+      .nav-toggle { width: 40px; height: 40px; padding: 9px; margin-left: 0; }
       .navbar nav {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
         max-height: calc(100vh - 64px); overflow-y: auto;
@@ -993,9 +1586,9 @@ def render_header(active_page="inicio"):
 
           <!-- MEGA-MENÚ DESPLEGABLE DE TODOS LOS SERVICIOS -->
           <li class="nav-item has-mega" id="megaTrigger">
-            <button type="button" class="nav-link {'active' if active_page=='servicios' else ''}" id="megaBtn" aria-expanded="false">
+            <a href="servicios.html" class="nav-link {'active' if active_page=='servicios' else ''}" id="megaBtn" aria-expanded="false">
               Servicios y Tratamientos <span class="nav-caret">▼</span>
-            </button>
+            </a>
             <div class="mega-menu" id="megaPanel" role="region" aria-label="Todos los servicios de Nara Med Spa">
               <div class="mega-grid">
                 <!-- Columna 1: Rejuvenecimiento y Toxina -->
@@ -1076,7 +1669,7 @@ def render_header(active_page="inicio"):
                     <li><a href="servicio-aparatologia.html#camara-hiperbarica">✦ Cámara Hiperbárica</a></li>
                     <li><a href="servicio-aparatologia.html#soprano">✦ Depilación Soprano Titanium</a></li>
                   </ul>
-                  <span class="mega-subhead">Cosmetología Clínica</span>
+                  <a href="servicio-cosmetologia.html" class="mega-subhead mega-subhead-link">Cosmetología Clínica <span>→</span></a>
                   <ul class="mega-list">
                     <li><a href="servicio-cosmetologia.html#microdermoabrasion">✦ Faciales, Microdermo y Despigmentante</a></li>
                     <li><a href="servicio-cosmetologia.html#cavitacion">✦ Cavitación, RF Corporal y Anticelulítico</a></li>
@@ -1100,10 +1693,11 @@ def render_header(active_page="inicio"):
               </div>
 
               <div class="mega-footer">
-                <span style="font-size: 0.84rem; color: #F1E4E2;">✨ Prueba nuestro <strong>Simulador Facial Interactivo</strong> y la <strong>Calculadora de Paquetes</strong> en la página de inicio.</span>
-                <div style="display: flex; gap: 12px;">
-                  <a href="index.html#simulador-facial" class="btn btn-outline" style="padding: 8px 18px; font-size: 0.8rem;">Abrir Simulador Facial</a>
-                  <a href="index.html#calculadora-paquetes" class="btn btn-gold" style="padding: 8px 18px; font-size: 0.8rem;">Cotizar Paquete y Ahorro →</a>
+                <span style="font-size: 0.84rem; color: #F1E4E2;">✨ Explora nuestro <strong>catálogo completo</strong>, el <strong>Simulador Facial</strong> o cotiza con la <strong>Calculadora</strong>.</span>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a href="servicios.html" class="btn btn-gold" style="padding: 8px 18px; font-size: 0.8rem;">Ver Todos los Servicios →</a>
+                  <a href="index.html#simulador-facial" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.78rem;">Abrir Simulador Facial</a>
+                  <a href="index.html#calculadora-paquetes" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.78rem;">Cotizar Paquete →</a>
                 </div>
               </div>
             </div>
@@ -1141,6 +1735,11 @@ def render_header(active_page="inicio"):
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="nav-search-btn" id="openSearchBtn" aria-label="Buscar tratamientos, doctores o secciones" aria-haspopup="dialog" aria-controls="naraSearchDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span class="nav-search-label">Buscar</span>
+          <kbd class="nav-kbd">Ctrl+K</kbd>
+        </button>
         <a href="contacto.html#agendar" class="btn btn-gold">Agendar Cita</a>
       </div>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -1251,6 +1850,7 @@ def render_footer():
       <div class="footer-col">
         <h4>Páginas de Tratamientos</h4>
         <ul>
+          <li><a href="servicios.html" style="color:var(--gold-light);font-weight:700;">Ver Todos los Servicios (57) →</a></li>
           <li><a href="servicio-labios.html">Aumento y Diseño de Labios</a></li>
           <li><a href="servicio-rinomodelacion.html">Rinomodelación sin Cirugía</a></li>
           <li><a href="servicio-toxina-botulinica.html">Toxina Botulínica, Bruxismo y Sudoración</a></li>
@@ -1306,6 +1906,25 @@ def render_footer():
       <div id="globalModalBody"></div>
     </div>
   </div>
+
+  <!-- MODAL NATIVO DE BUSCADOR INTELIGENTE GLOBAL -->
+  <dialog id="naraSearchDialog" class="nara-search-dialog" closedby="any" aria-labelledby="naraSearchTitle">
+    <div class="nara-search-head">
+      <h1 id="naraSearchTitle" class="nara-search-title-sr">Buscador inteligente de Nara Med Spa</h1>
+      <div class="nara-search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="naraSearchInput" class="nara-search-input" placeholder="Busca un tratamiento, doctor o duda (ej. verrugas, botox, doctores, precios)…" autocomplete="off" autofocus aria-label="Buscar en Nara Med Spa" />
+      </div>
+      <form method="dialog" style="margin:0;">
+        <button type="submit" class="nara-search-close" aria-label="Cerrar buscador">✕</button>
+      </form>
+    </div>
+    <div class="nara-search-body" id="naraSearchBody" aria-live="polite"></div>
+    <div class="nara-search-foot">
+      <span>Usa <strong>↑ ↓</strong> para elegir · <strong>Enter</strong> para abrir · <strong>Esc</strong> para cerrar</span>
+      <a href="servicios.html">Ver Catálogo Completo (57 Tratamientos) →</a>
+    </div>
+  </dialog>
 """
 
 ALBUMS_JS = "const NARA_ALBUMS = {\n"
@@ -1335,7 +1954,14 @@ SHARED_SCRIPT = f"""  <script>
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
       }});
-      navbar.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => navbar.classList.remove('menu-open')));
+      navbar.querySelectorAll('nav a').forEach(a => a.addEventListener('click', (e) => {{
+        const isMobile = window.matchMedia('(max-width: 1040px)').matches;
+        const isMegaToggle = a.id === 'megaBtn' && !document.getElementById('megaTrigger')?.classList.contains('open');
+        const baParent = a.closest('#baDropdownTrigger');
+        const isBaToggle = baParent && a.classList.contains('nav-link') && !baParent.classList.contains('dropdown-open');
+        if (isMobile && (isMegaToggle || isBaToggle)) return;
+        if (!e.defaultPrevented) navbar.classList.remove('menu-open');
+      }}));
     }})();
 
     (function initStableMenus() {{
@@ -1360,11 +1986,11 @@ SHARED_SCRIPT = f"""  <script>
 
         megaTrigger.addEventListener('mouseenter', () => {{ if (!isMobileNav()) openMega(); }});
         megaTrigger.addEventListener('mouseleave', () => {{ if (!isMobileNav()) scheduleCloseMega(); }});
+        // En escritorio navega directo a servicios.html; en móvil el primer toque expande el acordeón y el segundo navega.
         megaBtn.addEventListener('click', (e) => {{
-          e.stopPropagation();
-          if (megaTrigger.classList.contains('open')) {{
-            megaTrigger.classList.remove('open');
-          }} else {{
+          if (isMobileNav() && !megaTrigger.classList.contains('open')) {{
+            e.preventDefault();
+            e.stopPropagation();
             openMega();
           }}
         }});
@@ -1533,6 +2159,437 @@ SHARED_SCRIPT = f"""  <script>
   </script>
 """
 
+# ===========================================================================
+# CATÁLOGO MAESTRO DE SERVICIOS (57 TRATAMIENTOS) + ÍNDICE GLOBAL DE BÚSQUEDA
+# ===========================================================================
+SERVICE_CATEGORIES = [
+    ("rejuvenecimiento", "Rejuvenecimiento y Toxina", "servicio-toxina-botulinica.html", "Ver Toxina y Rejuvenecimiento →"),
+    ("rellenos", "Rellenos y Armonización", "servicio-armonizacion-facial.html", "Ver Armonización y Rellenos →"),
+    ("ojos-pdrn", "Contorno de Ojos y PDRN", "servicio-pdrn-rejuvenecimiento.html", "Ver PDRN y Ojos →"),
+    ("dermatologia", "Dermatología y Corporal", "servicio-piel-corporal.html", "Ver Piel y Corporal →"),
+    ("aparatologia", "Aparatología Avanzada", "servicio-aparatologia.html", "Ver Aparatología →"),
+    ("cosmetologia", "Cosmetología Clínica", "servicio-cosmetologia.html", "Ver Cosmetología Clínica →"),
+    ("sueroterapia", "Sueroterapia IV", "sueroterapia.html", "Ver Lounge de Sueros IV →"),
+]
+
+CAT_LABEL_MAP = {k: label for k, label, _, _ in SERVICE_CATEGORIES}
+
+SERVICE_CATALOG = [
+    # --- Rejuvenecimiento y Toxina (8) ---
+    {"title": "Líneas de Expresión (Frente, Entrecejo y Patas de Gallo)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#lineas", "badge": "Toxina Botulínica", "desc": "Relaja suavemente músculos faciales para evitar pliegues logrando un rostro descansado y natural.", "keywords": "botox toxina botulinica arrugas frente entrecejo patas de gallo lineas de expresion envejecimiento rejuvenecimiento"},
+    {"title": "Baby Botox Preventivo", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#baby-botox", "badge": "Preventivo", "desc": "Micro-dosis desde los 23–30 años para prevenir surcos permanentes conservando naturalidad en tu gesto.", "keywords": "baby botox preventivo microdosis toxina arrugas finas jovenes rejuvenecimiento"},
+    {"title": "Tratamiento de Bruxismo (Músculo Masetero)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#bruxismo", "badge": "Terapéutico", "desc": "Libera tensión mandibular, protege el desgaste dental y afina un rostro de contorno cuadrado.", "keywords": "bruxismo masetero apretar dientes mandibula afinamiento facial dolor quijada botox terapeutico"},
+    {"title": "Corrección de Sonrisa Gingival", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#sonrisa-gingival", "badge": "Toxina Terapéutica", "desc": "Disminuye la exposición excesiva de encía superior al sonreír de forma sutil y armónica.", "keywords": "sonrisa gingival encia botox sonrisa alta labios"},
+    {"title": "Sudoración Excesiva (Hiperhidrosis)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#hiperhidrosis", "badge": "Control Médico", "desc": "Bloquea temporalmente las glándulas sudoríparas hiperactivas en axilas, palmas o plantas.", "keywords": "sudoracion excesiva hiperhidrosis sudor axilas manos pies botox"},
+    {"title": "Levantamiento Facial con Hilos Tensores PDO", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#hilos-pdo", "badge": "Lifting sin Cirugía", "desc": "Hilos espiculados reabsorbibles que reposicionan tejidos para lograr un efecto lifting inmediato sin quirófano.", "keywords": "hilos tensores pdo espiculados lifting facial sin cirugia flacidez jowls mejillas"},
+    {"title": "Revitalizante Facial con Hilos Lisos PDO", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#hilos-lisos", "badge": "Redensificación", "desc": "Red de hilos monofilamento que estimula la síntesis progresiva de colágeno sin aportar volumen extra.", "keywords": "hilos lisos pdo monofilamento revitalizante colageno flacidez firmeza textura nuevo"},
+    {"title": "Bioestimulación de Colágeno y Skinbooster", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#colageno", "badge": "Firmeza y Elasticidad", "desc": "Combate flacidez y nutre la piel en profundidad con ácido hialurónico e hidroxiapatita de calcio.", "keywords": "bioestimulacion colageno skinbooster radiesse sculptra hidroxiapatita hidratacion profunda flacidez firmeza"},
+
+    # --- Rellenos y Armonización (10) ---
+    {"title": "Perfilado e Hidratación Labial Natural", "category": "rellenos", "url": "servicio-labios.html#perfilado", "badge": "Ácido Hialurónico", "desc": "Define bordes, corrige resequedad y aporta jugosidad sutil respetando la anatomía de tus labios.", "keywords": "labios boca perfilado hidratacion acido hialuronico relleno labios natural"},
+    {"title": "Técnica Labios Rusos (Russian Lips)", "category": "rellenos", "url": "servicio-labios.html#russian-lips", "badge": "Volumen Definido", "desc": "Eleva verticalmente el labio y realza el arco de Cupido logrando proyección definida sin efecto pato.", "keywords": "labios rusos russian lips volumen arco de cupido aumento labios relleno boca acido hialuronico"},
+    {"title": "Corrección de Asimetrías y Rejuvenecimiento Labial", "category": "rellenos", "url": "servicio-labios.html#correccion", "badge": "Diseño Labial", "desc": "Restaura soporte en comisuras y equilibra la proporción entre el labio superior e inferior.", "keywords": "asimetria labios comisuras rejuvenecimiento labial relleno labios correccion codigo de barras"},
+    {"title": "Rectificación de Dorso y Giba Nasal", "category": "rellenos", "url": "servicio-rinomodelacion.html#dorso", "badge": "Sin Cirugía", "desc": "Suaviza el caballete o giba dorsal alineando el puente nasal al instante con ácido hialurónico.", "keywords": "rinomodelacion nariz giba caballete dorso nasal sin cirugia rino acido hialuronico"},
+    {"title": "Elevación y Proyección de Punta Nasal", "category": "rellenos", "url": "servicio-rinomodelacion.html#punta", "badge": "Perfil Armónico", "desc": "Soporte preciso en columela y punta para corregir caída al sonreír y afinar el perfil.", "keywords": "rinomodelacion punta nasal caida elevar nariz respingada nariz sin cirugia"},
+    {"title": "Perfiloplastia (Nariz + Mentón + Labios)", "category": "rellenos", "url": "servicio-rinomodelacion.html#rino-armonizacion", "badge": "Tres Tercios", "desc": "Combina rinomodelación con mentón o labios para equilibrar los tres tercios faciales.", "keywords": "perfiloplastia nariz menton labios perfil facial armonizacion sin cirugia"},
+    {"title": "Contorno y Marcaje Mandibular", "category": "rellenos", "url": "servicio-armonizacion-facial.html#mandibula", "badge": "Definición Facial", "desc": "Define borde mandibular y ángulo gonial con AH o hidroxiapatita disimulando la papada.", "keywords": "mandibula marcaje mandibular contorno jawline papada angulo gonial acido hialuronico hombre mujer"},
+    {"title": "Relleno y Proyección de Mentón", "category": "rellenos", "url": "servicio-armonizacion-facial.html#menton", "badge": "Tercio Inferior", "desc": "Corrige mentón retraído y estiliza el perfil del tercio inferior al instante sin incapacidad.", "keywords": "menton barbilla proyeccion relleno menton retraido perfil papada"},
+    {"title": "Relleno de Pómulos (Efecto Lifting)", "category": "rellenos", "url": "servicio-armonizacion-facial.html#pomulos", "badge": "Tercio Medio", "desc": "Restaura soporte del tercio medio y suaviza surcos nasogenianos logrando efecto lifting sutil.", "keywords": "pomulos mejillas lifting surcos nasogenianos relleno pomulos soporte facial"},
+    {"title": "Armonización Facial Full Face", "category": "rellenos", "url": "servicio-armonizacion-facial.html#armonizacion-total", "badge": "Plan Integral", "desc": "Protocolo integral personalizado que alinea nariz, labios, pómulos, mentón y mandíbula.", "keywords": "armonizacion facial full face equilibrio facial rellenos acido hialuronico perfil"},
+
+    # --- Contorno de Ojos y PDRN (4) ---
+    {"title": "ADN de Salmón Facial (PDRN)", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#pdrn", "badge": "Regenerativo", "desc": "Polinucleótidos regenerativos que devuelven firmeza, luminosidad, elasticidad e hidratación celular.", "keywords": "adn de salmon pdrn polinucleotidos regeneracion facial luminosidad piel glow"},
+    {"title": "Corrección y Relleno de Ojeras", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#ojeras", "badge": "Mirada Descansada", "desc": "Trata hundimientos profundos o pigmentación en párpado inferior devolviendo frescura a la mirada.", "keywords": "ojeras hundidas relleno ojeras ojos cansados acido hialuronico pigmentacion mirada"},
+    {"title": "Tratamiento de Bolsas Subpalpebrales", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#bolsas-subpalpebrales", "badge": "Contorno de Ojos", "desc": "Enzimas específicas y bioestimulación periocular para desinflamar bolsas y tensar piel fina.", "keywords": "bolsas subpalpebrales bolsas en los ojos parpados inflamados ojeras enzimas periocular"},
+    {"title": "ADN de Salmón y Enzimas en Contorno de Ojos", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#pdrn-ojos", "badge": "Periocular", "desc": "Enzimas Specific Periocular y PDRN para suavizar líneas finas y mejorar tono del párpado.", "keywords": "adn salmon ojos pdrn ojos contorno de ojos lineas finas periocular enzimas"},
+
+    # --- Dermatología y Corporal (8) ---
+    {"title": "Relleno y Proyección de Glúteos sin Cirugía", "category": "dermatologia", "url": "servicio-piel-corporal.html#gluteos", "badge": "AH Corporal", "desc": "Aumenta volumen, mejora proyección y corrige depresiones ('hip dips') sin pasar por quirófano.", "keywords": "relleno gluteos aumento gluteos sin cirugia hip dips pompis caderas acido hialuronico corporal"},
+    {"title": "Control Médico de Peso (Tirzepatida) y Quemador", "category": "dermatologia", "url": "servicio-piel-corporal.html#tirzepatida", "badge": "Reducción de Tallas", "desc": "Programa supervisado con Tirzepatida para regular apetito y glucosa con enzimas lipo-reductoras.", "keywords": "bajar de peso tirzepatida mounjaro adelgazar control de peso grasa obesidad apetito quemador"},
+    {"title": "Péptidos (Quemador de Grasa Otesaly)", "category": "dermatologia", "url": "servicio-piel-corporal.html#peptidos-otesaly", "badge": "Grasa Localizada", "desc": "Péptidos biomiméticos y quemador Otesaly para disolver adiposidad en papada, abdomen, flancos o brazos.", "keywords": "peptidos otesaly quemador de grasa lipo sin cirugia grasa localizada papada abdomen brazos"},
+    {"title": "Control Clínico de Acné y Piel Grasa", "category": "dermatologia", "url": "servicio-piel-corporal.html#acne", "badge": "Equilibrium & Multivit", "desc": "Renueva la capa superficial, controla brotes activos, cierra poros dilatados y atenúa marcas post-acné.", "keywords": "acne espinillas barros piel grasa poros dilatados marcas cicatrices enzimas"},
+    {"title": "Súper Despigmentante de Melasma y Manchas", "category": "dermatologia", "url": "servicio-piel-corporal.html#melasma", "badge": "Enzimas Radiant", "desc": "Trata melasma, lentigo solar, manchas hormonales y pigmentación postinflamatoria en rostro y cuerpo.", "keywords": "melasma manchas paño despigmentante manchas solares hiperpigmentacion cara"},
+    {"title": "Verrugas (Plasma Pen)", "category": "dermatologia", "url": "servicio-piel-corporal.html#verrugas", "badge": "Remoción Precisa", "desc": "Eliminación controlada de verrugas, acrocordones y lesiones benignas sin bisturí ni puntos.", "keywords": "verrugas verruga mezquinos mezquino plasma plasma pen lunares fibromas fibroma acrocordones quitar verrugas dermatologia"},
+    {"title": "Eliminación de Várices y Anti-Celulitis", "category": "dermatologia", "url": "servicio-piel-corporal.html#varices", "badge": "Piernas Impecables", "desc": "Trata arañitas vasculares (telangiectasias) y mejora la apariencia de piel de naranja.", "keywords": "varices aranitas vasculares piernas celulitis piel de naranja anti celulitis"},
+    {"title": "Rejuvenecimiento de Cuello, Manos y Cabello", "category": "dermatologia", "url": "servicio-piel-corporal.html#cuello-manos", "badge": "Cuidado Integral", "desc": "Enzimas Specific Hands, tensado de cuello y mesoterapia capilar médica contra caída de cabello.", "keywords": "cuello manos cabello caida de cabello alopecia mesoterapia capilar enzimas reafirmantes"},
+
+    # --- Aparatología Avanzada (11) ---
+    {"title": "Ultraformer (HIFU Facial y Corporal)", "category": "aparatologia", "url": "servicio-aparatologia.html#hifu", "badge": "Lifting sin Agujas", "desc": "Ultrasonido micro y macrofocalizado de alta frecuencia para tensar y elevar rostro o cuerpo.", "keywords": "ultraformer hifu ultrasonido lifting sin agujas flacidez papada reafirmar aparatologia"},
+    {"title": "Láser CO2 Fraccionado", "category": "aparatologia", "url": "servicio-aparatologia.html#co2", "badge": "Renovación Dérmica", "desc": "Activa colágeno, suaviza arrugas profundas, cicatrices de acné y renueva la textura cutánea.", "keywords": "laser co2 fraccionado cicatrices acne arrugas profundas marcas textura piel"},
+    {"title": "Picoláser", "category": "aparatologia", "url": "servicio-aparatologia.html#picolaser", "badge": "Manchas y Tatuajes", "desc": "Pulsos en picosegundos para fragmentar melasma, manchas solares, marcas post-acné y tatuajes.", "keywords": "picolaser pico laser manchas melasma tatuajes borrar tatuaje cicatrices pigmento"},
+    {"title": "Endoláser (Perfilado Láser)", "category": "aparatologia", "url": "servicio-aparatologia.html#endolaser", "badge": "Tensado Subdérmico", "desc": "Fibra óptica láser que reduce grasa localizada en papada y tercio inferior y retrae la piel.", "keywords": "endolaser endolift perfilado laser papada grasa subdermica tensado flacidez mandibula"},
+    {"title": "Cámara Hiperbárica", "category": "aparatologia", "url": "servicio-aparatologia.html#camara-hiperbarica", "badge": "Oxigenación Celular", "desc": "Terapia de oxígeno hiperbárico para regeneración celular, desinflamación y recuperación rápida.", "keywords": "camara hiperbarica oxigeno hiperbarico recuperacion desinflamacion energia regeneracion celular"},
+    {"title": "Radiofrecuencia Facial", "category": "aparatologia", "url": "servicio-aparatologia.html#rf-facial", "badge": "Firmeza Inmediata", "desc": "Energía térmica dérmica no invasiva para reafirmar óvalo facial y aportar luminosidad inmediata.", "keywords": "radiofrecuencia facial rf firmeza colageno flacidez luminosidad lifting suave"},
+    {"title": "Radiofrecuencia Fraccionada en Rostro y Papada", "category": "aparatologia", "url": "servicio-aparatologia.html#rf-fraccionada", "badge": "Tensado Profundo", "desc": "Remodelación térmica fraccionada para flacidez en mejillas, línea mandibular, papada y poros.", "keywords": "radiofrecuencia fraccionada morpheus papada flacidez poros cicatrices mandibula rostro"},
+    {"title": "Hollywood Peel", "category": "aparatologia", "url": "servicio-aparatologia.html#hollywood-peel", "badge": "Glass Skin", "desc": "Peeling láser con carbón activado para limpiar poros, regular grasa e iluminar sin tiempo de reposo.", "keywords": "hollywood peel carbon activado laser poros grasa luminosidad evento peeling"},
+    {"title": "IPL (Luz Pulsada Intensa)", "category": "aparatologia", "url": "servicio-aparatologia.html#ipl", "badge": "Fotorrejuvenecimiento", "desc": "Atenúa manchas solares, rojeces, rosácea leve y daño solar para lograr un tono uniforme.", "keywords": "ipl luz pulsada intensa manchas solares rojeces rosacea fotorrejuvenecimiento"},
+    {"title": "Microneedling con PDRN de Salmón", "category": "aparatologia", "url": "servicio-aparatologia.html#microneedling-pdrn", "badge": "Regeneración", "desc": "Microcanales dérmicos controlados combinados con ADN de salmón para cerrar poros y revitalizar.", "keywords": "microneedling dermapen pdrn adn de salmon microagujas poros cicatrices regeneracion"},
+    {"title": "Depilación Láser Tridiodo (Soprano Titanium)", "category": "aparatologia", "url": "servicio-aparatologia.html#soprano", "badge": "Hasta 90% Menos Vello", "desc": "Depilación rápida, cómoda y segura para todo tipo de piel y vello; previene la foliculitis.", "keywords": "depilacion laser soprano titanium tridiodo vello definitiva foliculitis axilas bikini piernas"},
+
+    # --- Cosmetología Clínica (12) ---
+    {"title": "Limpiezas Faciales Personalizadas", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Valoración Previa", "desc": "Extracción profunda, alta frecuencia, mascarillas e hidratación adaptadas a tu biotipo de piel.", "keywords": "limpieza facial profunda faciales extraccion puntos negros hidratacion cosmetologia cosmiatra"},
+    {"title": "Microdermoabrasión", "category": "cosmetologia", "url": "servicio-cosmetologia.html#microdermoabrasion", "badge": "Punta de Diamante", "desc": "Exfoliación mecánica controlada que retira células muertas, afina poros y suaviza textura.", "keywords": "microdermoabrasion punta de diamante exfoliacion poros textura piel suave facial cosmetologia"},
+    {"title": "Tratamiento Despigmentante (Cosmetología)", "category": "cosmetologia", "url": "servicio-cosmetologia.html#tratamiento-despigmentante", "badge": "Tono Uniforme", "desc": "Protocolo cosmiátrico para aclarar manchas superficiales, marcas solares y unificar el tono.", "keywords": "tratamiento despigmentante manchas superficiales tono uniforme cosmetologia aclarante facial"},
+    {"title": "Desintoxicación Iónica de Pies", "category": "cosmetologia", "url": "servicio-cosmetologia.html#desintoxicacion-ionica", "badge": "Detox y Bienestar", "desc": "Pediluvio iónico relajante para sensación de ligereza y bienestar circulatorio integral.", "keywords": "desintoxicacion ionica pies detox ionico pediluvio circulacion bienestar spa"},
+    {"title": "Masajes Manuales Terapéuticos y Relajantes", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Bienestar Físico", "desc": "Masaje descontracturante, craneofacial, terapéutico, circulatorio y deportivo con especialista.", "keywords": "masajes relajante descontracturante terapeutico craneofacial deportivo espalda estres masoterapia"},
+    {"title": "Masaje Reductivo", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masaje-reductivo", "badge": "Moldeo Manual", "desc": "Técnicas manuales y drenaje moldeador para movilizar grasa localizada y estilizar medidas.", "keywords": "masaje reductivo moldeador medidas abdomen cintura drenaje grasa"},
+    {"title": "Cavitación", "category": "cosmetologia", "url": "servicio-cosmetologia.html#cavitacion", "badge": "Reducción sin Agujas", "desc": "Ultrasonido estético de baja frecuencia para reducir grasa localizada en abdomen, cintura o muslos.", "keywords": "cavitacion ultrasonido grasa localizada medidas abdomen piernas brazos sin agujas"},
+    {"title": "Radiofrecuencia Corporal", "category": "cosmetologia", "url": "servicio-cosmetologia.html#radiofrecuencia-corporal", "badge": "Reafirmación", "desc": "Calor terapéutico que estimula colágeno y firmeza en abdomen, brazos y piernas con flacidez.", "keywords": "radiofrecuencia corporal rf flacidez firmeza abdomen brazos piernas reafirmante"},
+    {"title": "Levantamiento de Glúteos (No Invasivo)", "category": "cosmetologia", "url": "servicio-cosmetologia.html#levantamiento-gluteos", "badge": "Tonificación", "desc": "Aparatología estética y maniobras moldeadoras para elevar y tonificar el contorno glúteo sin cirugía.", "keywords": "levantamiento de gluteos tonificar gluteos copa vacum pompis sin cirugia cosmetologia"},
+    {"title": "Cintura Perfecta", "category": "cosmetologia", "url": "servicio-cosmetologia.html#cintura-perfecta", "badge": "Definición Silueta", "desc": "Sesiones personalizadas de moldeo manual y aparatología para afinar y definir la cintura.", "keywords": "cintura perfecta moldeo silueta abdomen afinar cintura corporal"},
+    {"title": "Anti Celulítico", "category": "cosmetologia", "url": "servicio-cosmetologia.html#anti-celulitico", "badge": "Piel Más Lisa", "desc": "Tratamiento drenante y reafirmante para atenuar visiblemente el aspecto de piel de naranja.", "keywords": "anti celulitico celulitis piel de naranja muslos gluteos drenaje reafirmante"},
+    {"title": "Tratamientos Corporales No Invasivos", "category": "cosmetologia", "url": "servicio-cosmetologia.html#corporales", "badge": "Sin Cirugía", "desc": "Drenaje linfático, protocolos moldeadores y reafirmación corporal personalizada sin bisturí.", "keywords": "tratamientos corporales drenaje linfatico moldeadores reafirmacion retencion liquidos"},
+
+    # --- Sueroterapia IV (4) ---
+    {"title": "Sueroterapia NAD+", "category": "sueroterapia", "url": "sueroterapia.html#nad", "badge": "Longevidad Celular", "desc": "Coenzima intravenosa para energía mitocondrial, claridad mental y reparación celular/ADN.", "keywords": "suero nad nad+ sueroterapia iv longevidad energia antiedad claridad mental vitaminas"},
+    {"title": "Sueroterapia Glutatión", "category": "sueroterapia", "url": "sueroterapia.html#glutation", "badge": "Detox y Piel", "desc": "Antioxidante maestro para detox hepático y luminosidad uniforme de la piel desde adentro.", "keywords": "suero glutation sueroterapia iv antioxidante detox higado piel luminosa manchas"},
+    {"title": "Sueroterapia Power Boost", "category": "sueroterapia", "url": "sueroterapia.html#power-boost", "badge": "Energía y Defensas", "desc": "Multivitamínico energético ideal para rendimiento deportivo, laboral y alergias estacionales.", "keywords": "suero power boost energia vitaminas cansancio deporte alergias defensas sueroterapia iv"},
+    {"title": "Megadosis Vitamina C", "category": "sueroterapia", "url": "sueroterapia.html#vitamina-c", "badge": "Inmunidad y Colágeno", "desc": "Infusión antioxidante de alta concentración para sistema inmune y síntesis natural de colágeno.", "keywords": "megadosis vitamina c suero vitamina c inmunidad defensas colageno antioxidante sueroterapia iv"},
+]
+
+SITE_PAGES_INDEX = [
+    {"title": "Quiénes Somos y Equipo Médico", "url": "conocenos.html", "tag": "Equipo · Clínica", "desc": "Conoce a la Dra. Stephanie Flores (Céd. Prof. 11777648), Sherline González, Sherlyn Carballo, Karen Rangel, Lic. Mónica Casillas y Sara Aguirre.", "keywords": "doctores doctora doctoras medico medicos especialistas equipo quienes somos conocenos stephanie flores sherline gonzalez sherlyn carballo karen rangel monica casillas sara aguirre cosmetologa cosmiatra enfermera masajista masoterapeuta asesora cedula 11777648 cofepris historia"},
+    {"title": "Nuestras Instalaciones (Consultorio 101)", "url": "conocenos.html#instalaciones", "tag": "Clínica · 7 Fotos", "desc": "Recorrido fotográfico por recepción, sala de espera, consultorio de valoración y nuestras cabinas en Torre Norte, Piso 1.", "keywords": "instalaciones cabinas recepcion consultorio 101 sala de espera fotos clinica torre norte piso 1 sueroterapia masajes cosmetologia"},
+    {"title": "Ubicación, Horarios y Contacto", "url": "contacto.html", "tag": "Zona Río · Mapa", "desc": "Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Tijuana. Lun–Vie 9–7, Sáb 9–6. Tel. +52 663 206 1157.", "keywords": "ubicacion direccion consultorio 101 torre norte piso 1 zona rio tijuana horario horarios mapa garita san ysidro otay aeropuerto telefono whatsapp cita agendar contacto como llegar estacionamiento"},
+    {"title": "Calculadora de Paquetes y Ahorro", "url": "index.html#calculadora-paquetes", "tag": "Precios · Paquetes", "desc": "Cotiza tu paquete combinado en segundos, revisa descuentos y compara ahorro frente a San Diego y cirugía.", "keywords": "precios precio costo costos cuanto cuesta paquetes paquete descuento descuentos promociones ahorro calculadora cotizar presupuesto san diego"},
+    {"title": "Simulador Facial Interactivo", "url": "index.html#simulador-facial", "tag": "Interactivo", "desc": "Haz clic en 7 zonas del rostro para descubrir qué tratamiento te conviene y qué pasa si lo postergas.", "keywords": "simulador rostro cara zonas diagnostico interactivo mapa facial que necesito"},
+    {"title": "Galería de Antes y Después (55+ Casos)", "url": "antes-y-despues.html", "tag": "Resultados Reales", "desc": "Comparador interactivo deslizable y 7 álbumes completos de casos reales realizados en Nara Med Spa.", "keywords": "antes despues resultados fotos casos galeria albumes evidencia comparador reales"},
+    {"title": "Catálogo Completo de Servicios (57)", "url": "servicios.html", "tag": "Todos los Servicios", "desc": "Buscador y filtros por categoría para explorar los 57 tratamientos vigentes de Medicina Estética, Aparatología, Cosmetología y Sueroterapia.", "keywords": "servicios servicio tratamientos tratamiento catalogo lista completa todos menu"},
+    {"title": "Cosmetología Clínica (Subpágina)", "url": "servicio-cosmetologia.html", "tag": "Categoría", "desc": "Faciales personalizados, microdermoabrasión, cavitación, radiofrecuencia corporal, masajes y moldeo con Sherline González.", "keywords": "cosmetologia cosmiatria faciales limpieza facial masajes reductivo cavitacion gluteos cintura celulitis sherline"},
+    {"title": "Aparatología Médica Avanzada (Subpágina)", "url": "servicio-aparatologia.html", "tag": "Categoría", "desc": "Ultraformer HIFU, Láser CO2, Picoláser, Endoláser, Cámara Hiperbárica, RF, Hollywood Peel, IPL, Microneedling y Soprano Titanium.", "keywords": "aparatologia tecnologia medica equipos laser hifu co2 picolaser endolaser hiperbarica soprano ipl"},
+    {"title": "Sueroterapia IV Destacada (4 Fórmulas)", "url": "sueroterapia.html", "tag": "Servicio Estrella", "desc": "Infusiones intravenosas personalizadas de NAD+, Glutatión, Power Boost y Megadosis de Vitamina C.", "keywords": "sueroterapia sueros suero iv intravenosa vitaminoterapia nad glutation power boost vitamina c karen"},
+    {"title": "Blog de Medicina Estética", "url": "blog.html", "tag": "Guías Médicas", "desc": "Artículos educativos sobre ADN de salmón (PDRN), labios con ácido hialurónico, rinomodelación y toxina botulínica.", "keywords": "blog articulos guias informacion aprender preguntas dudas pdrn labios rinomodelacion botox"},
+    {"title": "Diagnóstico Técnico y SEO del Sitio Actual", "url": "auditoria.html", "tag": "Auditoría", "desc": "Reporte técnico y de oportunidades de mejora sobre naramedspa.com.", "keywords": "auditoria diagnostico reporte seo tecnico mejoras"},
+]
+
+SEARCH_INDEX_PAYLOAD = {
+    "treatments": [
+        {
+            "title": s["title"],
+            "url": s["url"],
+            "tag": CAT_LABEL_MAP[s["category"]],
+            "desc": s["desc"],
+            "keywords": f"{s['keywords']} {s['badge']} {CAT_LABEL_MAP[s['category']]}",
+        }
+        for s in SERVICE_CATALOG
+    ],
+    "pages": SITE_PAGES_INDEX,
+}
+
+SEARCH_SCRIPT_TEMPLATE = r"""  <script>
+    // -----------------------------------------------------------------------
+    // BUSCADOR INTELIGENTE GLOBAL (NARA_SEARCH_INDEX + <dialog> + portada)
+    // -----------------------------------------------------------------------
+    window.NARA_SEARCH_INDEX = __NARA_SEARCH_INDEX__;
+
+    (function initNaraGlobalSearch() {
+      const INDEX = window.NARA_SEARCH_INDEX || { treatments: [], pages: [] };
+      const QUICK_CHIPS = [
+        { label: 'Doctores', q: 'doctores' },
+        { label: 'Verrugas', q: 'verrugas' },
+        { label: 'Botox', q: 'botox' },
+        { label: 'Labios', q: 'labios' },
+        { label: 'Cosmetología', q: 'cosmetologia' },
+        { label: 'Picoláser', q: 'picolaser' },
+        { label: 'Sueroterapia', q: 'sueroterapia' },
+        { label: 'Precios', q: 'precios' },
+        { label: 'Ubicación', q: 'ubicacion' }
+      ];
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function norm(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9+]+/g, ' ')
+          .trim();
+      }
+
+      function prepare(items) {
+        return items.map((item) => ({
+          ...item,
+          _title: norm(item.title),
+          _tag: norm(item.tag),
+          _desc: norm(item.desc),
+          _kw: norm(item.keywords)
+        }));
+      }
+
+      const TREATMENTS = prepare(INDEX.treatments || []);
+      const PAGES = prepare(INDEX.pages || []);
+
+      function scoreItem(item, qNorm, tokens) {
+        let score = 0;
+        if (item._title === qNorm) score += 140;
+        else if (item._title.includes(qNorm)) score += 90;
+        if (item._kw.split(' ').includes(qNorm)) score += 80;
+        else if (item._kw.includes(qNorm)) score += 55;
+        if (item._tag.includes(qNorm)) score += 45;
+        if (item._desc.includes(qNorm)) score += 25;
+
+        let matchedTokens = 0;
+        for (const tok of tokens) {
+          if (!tok) continue;
+          let hit = false;
+          if (item._title.includes(tok)) { score += 30; hit = true; }
+          if (item._kw.split(' ').some((w) => w === tok)) { score += 28; hit = true; }
+          else if (item._kw.split(' ').some((w) => w.startsWith(tok))) { score += 18; hit = true; }
+          else if (item._kw.includes(tok)) { score += 12; hit = true; }
+          if (item._tag.includes(tok)) { score += 14; hit = true; }
+          if (item._desc.includes(tok)) { score += 8; hit = true; }
+          if (hit) matchedTokens++;
+        }
+
+        if (tokens.length > 0 && matchedTokens < tokens.length) return 0;
+        return score;
+      }
+
+      function search(query) {
+        const qNorm = norm(query);
+        if (!qNorm) return { treatments: [], pages: [], empty: true };
+        const tokens = qNorm.split(' ').filter(Boolean);
+        const rank = (arr, limit) => arr
+          .map((item) => ({ item, score: scoreItem(item, qNorm, tokens) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title, 'es'))
+          .slice(0, limit)
+          .map((x) => x.item);
+        return {
+          pages: rank(PAGES, 6),
+          treatments: rank(TREATMENTS, 10),
+          empty: false
+        };
+      }
+
+      function renderGroupHtml(title, items) {
+        if (!items.length) return '';
+        const list = items.map((it) => `
+          <li>
+            <a class="nara-search-item" href="${esc(it.url)}">
+              <div class="nara-search-item-main">
+                <span class="nara-search-item-title">${esc(it.title)}</span>
+                <span class="nara-search-item-desc">${esc(it.desc)}</span>
+              </div>
+              <span class="nara-search-item-tag">${esc(it.tag)}</span>
+            </a>
+          </li>
+        `).join('');
+        return `
+          <div class="nara-search-group">
+            <div class="nara-search-group-title">
+              <span>${esc(title)}</span>
+              <span>${items.length}</span>
+            </div>
+            <ul class="nara-search-list">${list}</ul>
+          </div>
+        `;
+      }
+
+      function renderResultsHtml(query, showSuggestionsWhenEmpty) {
+        const res = search(query);
+        if (res.empty) {
+          if (!showSuggestionsWhenEmpty) return '';
+          const chips = QUICK_CHIPS.map((c) => `<button type="button" class="nara-sugg-chip" data-dialog-q="${esc(c.q)}">${esc(c.label)}</button>`).join('');
+          return `
+            <p class="nara-search-hint">Búsquedas frecuentes</p>
+            <div class="nara-search-chips">${chips}</div>
+            <div class="nara-search-group">
+              <div class="nara-search-group-title"><span>Accesos rápidos</span><span>4</span></div>
+              <ul class="nara-search-list">
+                <li><a class="nara-search-item" href="servicios.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Catálogo Completo de Servicios (57)</span><span class="nara-search-item-desc">Explora y filtra todos los tratamientos vigentes en un solo lugar.</span></div><span class="nara-search-item-tag">Catálogo</span></a></li>
+                <li><a class="nara-search-item" href="conocenos.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Quiénes Somos y Equipo Médico</span><span class="nara-search-item-desc">Dra. Stephanie Flores, especialistas certificadas y nuestras 7 instalaciones.</span></div><span class="nara-search-item-tag">Equipo</span></a></li>
+                <li><a class="nara-search-item" href="index.html#calculadora-paquetes"><div class="nara-search-item-main"><span class="nara-search-item-title">Calculadora de Paquetes y Ahorro</span><span class="nara-search-item-desc">Combina procedimientos y calcula tu ahorro estimado.</span></div><span class="nara-search-item-tag">Precios</span></a></li>
+                <li><a class="nara-search-item" href="contacto.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Ubicación, Horarios y Contacto</span><span class="nara-search-item-desc">Torre Norte, Piso 1, Consultorio 101 · Zona Río, Tijuana.</span></div><span class="nara-search-item-tag">Mapa</span></a></li>
+              </ul>
+            </div>
+          `;
+        }
+
+        const total = res.treatments.length + res.pages.length;
+        if (!total) {
+          const wa = 'https://api.whatsapp.com/send?phone=526632061157&text=' + encodeURIComponent('Hola Nara Med Spa, busqué "' + query + '" en su sitio web y me gustaría recibir orientación.');
+          return `
+            <div class="nara-search-empty">
+              <strong style="display:block;color:#2A2220;margin-bottom:6px;">No encontramos coincidencias exactas para «${esc(query)}»</strong>
+              <p style="font-size:0.84rem;margin-bottom:14px;">Prueba con términos como <em>botox, verrugas, doctores, cosmetología, picoláser, labios</em> o <em>precios</em>.</p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <a href="servicios.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.8rem;">Explorar los 57 Servicios</a>
+                <a href="${esc(wa)}" target="_blank" rel="noopener" class="btn btn-gold" style="padding:8px 16px;font-size:0.8rem;">Preguntar por WhatsApp →</a>
+              </div>
+            </div>
+          `;
+        }
+
+        // Priorizar Páginas / Equipo cuando la búsqueda es claramente de navegación/equipo; si no, Tratamientos primero.
+        const qNorm = norm(query);
+        const pageFirst = /\b(doctor|doctores|doctora|doctoras|medico|medicos|especialista|especialistas|equipo|quienes|conocenos|stephanie|sherline|sherlyn|karen|monica|sara|instalaciones|cabinas|recepcion|ubicacion|direccion|horario|mapa|garita|telefono|cita|agendar|precios|costo|paquetes|calculadora|simulador|antes|despues|resultados|fotos|catalogo|servicios)\b/.test(qNorm);
+        const gPages = renderGroupHtml('Páginas / Equipo', res.pages);
+        const gTreats = renderGroupHtml('Tratamientos', res.treatments);
+        return pageFirst ? (gPages + gTreats) : (gTreats + gPages);
+      }
+
+      // --- 1. Modal nativo <dialog id="naraSearchDialog"> ---
+      const dialog = document.getElementById('naraSearchDialog');
+      const openBtn = document.getElementById('openSearchBtn');
+      const modalInput = document.getElementById('naraSearchInput');
+      const modalBody = document.getElementById('naraSearchBody');
+      let activeIdx = -1;
+
+      function updateModalResults() {
+        if (!modalBody || !modalInput) return;
+        activeIdx = -1;
+        modalBody.innerHTML = renderResultsHtml(modalInput.value, true);
+        modalBody.querySelectorAll('[data-dialog-q]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            modalInput.value = chip.getAttribute('data-dialog-q') || '';
+            updateModalResults();
+            modalInput.focus();
+          });
+        });
+      }
+
+      function openSearchModal(initialQuery) {
+        if (!dialog) return;
+        const navbar = document.getElementById('navbar');
+        if (navbar) navbar.classList.remove('menu-open');
+        if (typeof initialQuery === 'string' && modalInput) modalInput.value = initialQuery;
+        updateModalResults();
+        if (!dialog.open) dialog.showModal();
+        setTimeout(() => { if (modalInput) modalInput.focus(); }, 20);
+      }
+
+      window.openNaraSearch = openSearchModal;
+
+      if (openBtn) openBtn.addEventListener('click', () => openSearchModal());
+      if (modalInput) {
+        modalInput.addEventListener('input', updateModalResults);
+        modalInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && dialog && dialog.open) {
+            e.preventDefault();
+            dialog.close();
+            return;
+          }
+          if (!modalBody) return;
+          const items = Array.from(modalBody.querySelectorAll('a.nara-search-item'));
+          if (!items.length) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeIdx = (activeIdx + 1) % items.length;
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeIdx = (activeIdx - 1 + items.length) % items.length;
+          } else if (e.key === 'Enter' && activeIdx >= 0 && items[activeIdx]) {
+            e.preventDefault();
+            items[activeIdx].click();
+            return;
+          } else {
+            return;
+          }
+          items.forEach((el, idx) => el.classList.toggle('is-active', idx === activeIdx));
+          items[activeIdx].scrollIntoView({ block: 'nearest' });
+        });
+      }
+
+      if (dialog) {
+        // Fallback para navegadores sin closedby="any" (ej. Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+                           rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+            if (!inside) dialog.close();
+          });
+        }
+        dialog.addEventListener('close', () => { dialog.returnValue = ''; });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (dialog && dialog.open) dialog.close();
+          else openSearchModal();
+        } else if (e.key === '/' && !(dialog && dialog.open)) {
+          const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+          if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !document.activeElement.isContentEditable) {
+            e.preventDefault();
+            openSearchModal();
+          }
+        }
+      });
+
+      // --- 2. Barra de búsqueda visible en portada (index.html) ---
+      const homeInput = document.getElementById('homeSearchInput');
+      const homeClear = document.getElementById('homeSearchClear');
+      const homeResults = document.getElementById('homeSearchResults');
+      const homeStrip = document.getElementById('nara-quick-search');
+
+      function updateHomeResults() {
+        if (!homeInput || !homeResults) return;
+        const val = homeInput.value.trim();
+        if (homeClear) homeClear.classList.toggle('visible', val.length > 0);
+        if (!val) {
+          homeResults.classList.remove('open');
+          homeResults.innerHTML = '';
+          return;
+        }
+        homeResults.innerHTML = renderResultsHtml(val, false);
+        homeResults.classList.add('open');
+      }
+
+      if (homeInput) {
+        homeInput.addEventListener('input', updateHomeResults);
+        homeInput.addEventListener('focus', () => { if (homeInput.value.trim()) updateHomeResults(); });
+        homeInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            homeInput.value = '';
+            updateHomeResults();
+            homeInput.blur();
+          } else if (e.key === 'Enter') {
+            const first = homeResults && homeResults.querySelector('a.nara-search-item');
+            if (first) { e.preventDefault(); first.click(); }
+          }
+        });
+      }
+      if (homeClear && homeInput) {
+        homeClear.addEventListener('click', () => {
+          homeInput.value = '';
+          updateHomeResults();
+          homeInput.focus();
+        });
+      }
+      document.querySelectorAll('[data-home-q]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (!homeInput) return;
+          homeInput.value = chip.getAttribute('data-home-q') || '';
+          updateHomeResults();
+          homeInput.focus();
+        });
+      });
+      if (homeStrip && homeResults) {
+        document.addEventListener('click', (e) => {
+          if (!homeStrip.contains(e.target)) homeResults.classList.remove('open');
+        });
+      }
+
+      // Exponer helper de normalización para servicios.html
+      window.naraNormText = norm;
+      window.naraEscHtml = esc;
+    })();
+  </script>
+"""
+
+SEARCH_SCRIPT = SEARCH_SCRIPT_TEMPLATE.replace(
+    "__NARA_SEARCH_INDEX__",
+    json.dumps(SEARCH_INDEX_PAYLOAD, ensure_ascii=False, separators=(",", ":")),
+)
+
 def write_page(filename, title, meta_desc, active_nav, body_html):
     html = f"""<!DOCTYPE html>
 <html lang="es-MX">
@@ -1553,6 +2610,7 @@ def write_page(filename, title, meta_desc, active_nav, body_html):
 {body_html}
 {render_footer()}
 {SHARED_SCRIPT}
+{SEARCH_SCRIPT}
 </body>
 </html>
 """
@@ -1637,6 +2695,32 @@ HOME_BODY = f"""
           <a href="conocenos.html" style="color:var(--gold-light);font-size:0.84rem;font-weight:700;text-decoration:none;">Conocer al Equipo →</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR INTELIGENTE VISIBLE EN PORTADA -->
+  <section class="home-search-strip" id="nara-quick-search" aria-label="Buscador rápido de tratamientos y equipo">
+    <div class="home-search-card">
+      <div class="home-search-top">
+        <div class="home-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="homeSearchInput" placeholder="¿Qué buscas hoy? Ej.: verrugas, botox, labios, doctores, cosmetología, picoláser, precios…" autocomplete="off" aria-label="Buscar tratamientos, doctores o información en Nara Med Spa" />
+          <button type="button" id="homeSearchClear" class="home-search-clear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+        <a href="servicios.html" class="btn btn-gold" style="padding: 13px 22px; font-size: 0.86rem; white-space: nowrap;">Ver Catálogo Completo (57) →</a>
+      </div>
+      <div class="home-search-chips">
+        <span class="home-search-chips-label">Búsquedas rápidas:</span>
+        <button type="button" class="nara-sugg-chip" data-home-q="doctores">Doctores y Equipo</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="verrugas">Verrugas</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="botox">Botox</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="labios">Labios</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="picolaser">Picoláser</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="cosmetologia">Cosmetología</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="sueroterapia">Sueroterapia</button>
+        <button type="button" class="nara-sugg-chip" data-home-q="precios">Precios y Paquetes</button>
+      </div>
+      <div class="home-search-results" id="homeSearchResults" aria-live="polite"></div>
     </div>
   </section>
 
@@ -2876,13 +3960,13 @@ CONOCENOS_BODY = """
           “Nara Medical Spa se encarga de brindarte un servicio con calidez, calidad y, sobre todo, un excelente precio.”
         </p>
       </div>
-      <div style="border-radius:24px;overflow:hidden;border:3px solid var(--border-gold);">
-        <img src="assets/img/recepcion-consultorio-101.webp" alt="Recepción Principal de Nara Med Spa en Consultorio 101, Zona Río Tijuana" style="width:100%;height:400px;object-fit:cover;object-position:center 22%;display:block;" />
+      <div class="conocenos-hero-photo">
+        <img src="assets/img/recepcion-consultorio-101.webp" alt="Recepción Principal de Nara Med Spa en Consultorio 101, Zona Río Tijuana" />
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="equipo">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">✦ Especialistas con Cédula Profesional</div>
@@ -2961,7 +4045,7 @@ CONOCENOS_BODY = """
   </section>
 
   <!-- RECORRIDO FOTOGRÁFICO COMPLETO POR LAS INSTALACIONES -->
-  <section class="section" style="background: var(--bg-blush);">
+  <section class="section" id="instalaciones" style="background: var(--bg-blush);">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">✦ Torre Norte · Av. Diego Rivera 2351, Piso 1, Consultorio 101</div>
@@ -2969,8 +4053,8 @@ CONOCENOS_BODY = """
         <p>Espacios clínicos diseñados para brindarte privacidad, higiene hospitalaria y relajación total.</p>
       </div>
 
-      <article class="card reveal-up" style="display:grid;grid-template-columns:0.9fr 1.1fr;align-items:stretch;margin-bottom:26px;">
-        <div class="card-img portrait-logo" style="height:100%;min-height:380px;max-height:460px;">
+      <article class="card reveal-up facility-featured-card">
+        <div class="card-img portrait-facility-featured">
           <img src="assets/img/recepcion-consultorio-101.webp" alt="Recepción Principal Consultorio 101 Nara Med Spa" />
         </div>
         <div class="card-body" style="padding:32px;justify-content:center;">
@@ -3087,9 +4171,205 @@ BLOG_BODY = """
   </section>
 """
 
-# Regenerar también Sueroterapia, Conócenos y Blog con el nuevo header anti-cierre y barra de progreso
+# ===========================================================================
+# 10. CATÁLOGO COMPLETO DE SERVICIOS (servicios.html) — 57 TRATAMIENTOS
+# ===========================================================================
+def build_servicios_body():
+    total = len(SERVICE_CATALOG)
+    cat_counts = {}
+    for s in SERVICE_CATALOG:
+        cat_counts[s["category"]] = cat_counts.get(s["category"], 0) + 1
+
+    chips_html = f'<button type="button" class="catalog-chip" data-cat="todos" aria-pressed="true">Todos ({total})</button>'
+    for key, label, _, _ in SERVICE_CATEGORIES:
+        chips_html += f'\n          <button type="button" class="catalog-chip" data-cat="{key}" aria-pressed="false">{html_lib.escape(label)} ({cat_counts.get(key, 0)})</button>'
+
+    groups_html = ""
+    for key, label, cat_url, cat_cta in SERVICE_CATEGORIES:
+        items = [s for s in SERVICE_CATALOG if s["category"] == key]
+        cards_html = ""
+        for s in items:
+            wa_msg = quote(f"Hola Nara Med Spa, me interesa información y cotización de: {s['title']}")
+            search_blob = html_lib.escape(f"{s['title']} {label} {s['badge']} {s['desc']} {s['keywords']}")
+            cards_html += f"""
+            <article class="catalog-card" data-cat="{key}" data-search="{search_blob}">
+              <div class="catalog-card-top">
+                <span class="catalog-cat-tag">{html_lib.escape(label)}</span>
+                <span style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">{html_lib.escape(s['badge'])}</span>
+              </div>
+              <h3>{html_lib.escape(s['title'])}</h3>
+              <p>{html_lib.escape(s['desc'])}</p>
+              <div class="catalog-card-actions">
+                <a href="{html_lib.escape(s['url'])}" class="btn-link-sm">Ver Tratamiento →</a>
+                <a href="https://api.whatsapp.com/send?phone=526632061157&text={wa_msg}" target="_blank" rel="noopener" class="btn-wa-sm">💬 Cotizar</a>
+              </div>
+            </article>"""
+
+        groups_html += f"""
+      <section class="catalog-group" id="cat-{key}" data-group-cat="{key}">
+        <div class="catalog-group-head">
+          <div>
+            <span class="eyebrow" style="margin-bottom:4px;">✦ {len(items)} Tratamientos</span>
+            <h2>{html_lib.escape(label)}</h2>
+          </div>
+          <a href="{html_lib.escape(cat_url)}" class="catalog-group-link">{html_lib.escape(cat_cta)}</a>
+        </div>
+        <div class="catalog-grid">
+          {cards_html}
+        </div>
+      </section>"""
+
+    return f"""
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Inicio</a> / Catálogo de Servicios</div>
+      <div class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.45);">✦ {total} Tratamientos Vigentes · Zona Río, Tijuana</div>
+      <h1 style="max-width:860px;">Catálogo Completo de Servicios y Tratamientos</h1>
+      <p style="max-width:740px;">
+        Explora todos nuestros procedimientos de Medicina Estética, Rellenos y Armonización, Contorno de Ojos y PDRN, Dermatología y Corporal, Aparatología Avanzada, Cosmetología Clínica y Sueroterapia IV. Busca por nombre o síntoma y filtra por categoría al instante.
+      </p>
+
+      <div class="catalog-search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="catalogSearchInput" placeholder="Buscar tratamiento o síntoma (ej. verrugas, botox, picoláser, cavitación, suero NAD+)…" autocomplete="off" aria-label="Filtrar catálogo de servicios" />
+        <button type="button" id="catalogSearchClear" class="home-search-clear" aria-label="Limpiar filtro">✕</button>
+      </div>
+
+      <div class="catalog-chips" role="group" aria-label="Filtrar por categoría">
+        {chips_html}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="catalog-status-bar">
+        <span id="catalogCount" aria-live="polite">Mostrando <strong>{total}</strong> de {total} tratamientos</span>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <button type="button" id="catalogResetBtn" style="background:none;border:none;color:var(--rose-deep);font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;text-decoration:underline;">Restablecer filtros</button>
+          <a href="index.html#calculadora-paquetes" class="btn btn-gold" style="padding:8px 16px;font-size:0.78rem;">Calculadora de Paquetes →</a>
+        </div>
+      </div>
+
+      <div id="catalogGroupsWrap">
+        {groups_html}
+      </div>
+
+      <div id="catalogEmptyState" style="display:none;" class="nara-search-empty">
+        <strong style="display:block;color:#2A2220;font-size:1.05rem;margin-bottom:8px;">No encontramos tratamientos que coincidan con tu búsqueda</strong>
+        <p style="margin-bottom:16px;font-size:0.9rem;">Intenta con palabras clave como <em>verrugas, botox, labios, melasma, picoláser, microdermoabrasión</em> o <em>glutatión</em>.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" id="catalogEmptyReset" class="btn btn-outline" style="padding:10px 20px;font-size:0.84rem;">Ver Todos los {total} Servicios</button>
+          <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20necesito%20asesor%C3%ADa%20para%20elegir%20el%20tratamiento%20ideal" target="_blank" rel="noopener" class="btn btn-gold" style="padding:10px 20px;font-size:0.84rem;">Consultar por WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: linear-gradient(135deg, #6B4346 0%, #85565A 100%); color:#fff; padding:64px 24px;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;">
+      <div style="max-width:680px;">
+        <div class="eyebrow" style="background:rgba(201,164,106,0.2);color:var(--gold-light);border-color:rgba(201,164,106,0.45);">✦ Atención Personalizada en Zona Río</div>
+        <h2 style="color:#fff;margin-bottom:10px;">¿No sabes cuál tratamiento es ideal para ti?</h2>
+        <p style="color:#F1E4E2;">Usa nuestro Simulador Facial Interactivo, estima tu paquete en la calculadora o agenda una valoración médica en Torre Norte, Piso 1, Consultorio 101.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="index.html#simulador-facial" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.45);background:transparent;">Abrir Simulador Facial</a>
+        <a href="contacto.html#agendar" class="btn btn-gold">Agendar Valoración →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function initCatalogFilters() {{
+      const input = document.getElementById('catalogSearchInput');
+      const clearBtn = document.getElementById('catalogSearchClear');
+      const countEl = document.getElementById('catalogCount');
+      const resetBtn = document.getElementById('catalogResetBtn');
+      const emptyState = document.getElementById('catalogEmptyState');
+      const emptyReset = document.getElementById('catalogEmptyReset');
+      const chips = Array.from(document.querySelectorAll('.catalog-chip'));
+      const cards = Array.from(document.querySelectorAll('.catalog-card'));
+      const groups = Array.from(document.querySelectorAll('.catalog-group'));
+      const total = cards.length;
+      let activeCat = 'todos';
+
+      const norm = (s) => (window.naraNormText ? window.naraNormText(s) : String(s || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''));
+
+      const preparedCards = cards.map((card) => ({{
+        el: card,
+        cat: card.getAttribute('data-cat') || '',
+        blob: norm(card.getAttribute('data-search') || card.textContent)
+      }}));
+
+      function applyFilters() {{
+        const qNorm = norm(input ? input.value : '');
+        const tokens = qNorm.split(/\\s+/).filter(Boolean);
+        if (clearBtn) clearBtn.classList.toggle('visible', qNorm.length > 0);
+
+        let shown = 0;
+        const groupCounts = {{}};
+
+        preparedCards.forEach((c) => {{
+          const catOk = activeCat === 'todos' || c.cat === activeCat;
+          const qOk = tokens.length === 0 || tokens.every((t) => c.blob.includes(t));
+          const visible = catOk && qOk;
+          c.el.style.display = visible ? '' : 'none';
+          if (visible) {{
+            shown++;
+            groupCounts[c.cat] = (groupCounts[c.cat] || 0) + 1;
+          }}
+        }});
+
+        groups.forEach((g) => {{
+          const gCat = g.getAttribute('data-group-cat') || '';
+          g.style.display = (groupCounts[gCat] || 0) > 0 ? '' : 'none';
+        }});
+
+        if (countEl) {{
+          countEl.innerHTML = 'Mostrando <strong>' + shown + '</strong> de ' + total + ' tratamientos';
+        }}
+        if (emptyState) emptyState.style.display = shown === 0 ? 'block' : 'none';
+      }}
+
+      chips.forEach((chip) => {{
+        chip.addEventListener('click', () => {{
+          activeCat = chip.getAttribute('data-cat') || 'todos';
+          chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+          applyFilters();
+        }});
+      }});
+
+      function resetAll() {{
+        activeCat = 'todos';
+        if (input) input.value = '';
+        chips.forEach((c) => c.setAttribute('aria-pressed', c.getAttribute('data-cat') === 'todos' ? 'true' : 'false'));
+        applyFilters();
+      }}
+
+      if (input) input.addEventListener('input', applyFilters);
+      if (clearBtn) clearBtn.addEventListener('click', () => {{ if (input) {{ input.value = ''; input.focus(); }} applyFilters(); }});
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+      if (emptyReset) emptyReset.addEventListener('click', resetAll);
+
+      // Soportar ?q=... y ?cat=... en URL
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get('q');
+      const catParam = params.get('cat');
+      if (qParam && input) input.value = qParam;
+      if (catParam && chips.some((c) => c.getAttribute('data-cat') === catParam)) {{
+        activeCat = catParam;
+        chips.forEach((c) => c.setAttribute('aria-pressed', c.getAttribute('data-cat') === activeCat ? 'true' : 'false'));
+      }}
+      applyFilters();
+    }})();
+  </script>
+"""
+
+# Regenerar también Sueroterapia, Conócenos, Blog y el nuevo Catálogo Completo de Servicios
 write_page("sueroterapia.html", "Sueroterapia Intravenosa en Tijuana (NAD+, Glutatión, Power Boost, Vitamina C) | Nara Med Spa", "Sueroterapia IV en Zona Río, Tijuana: sueros intravenosos de NAD+, Glutatión, Power Boost y Megadosis de Vitamina C en Nara Med Spa.", "sueroterapia", SUERO_BODY)
 write_page("conocenos.html", "Quiénes Somos | Dra. Stephanie Flores y Equipo Médico — Nara Med Spa Tijuana", "Conoce la historia de Nara Med Spa en Zona Río, Tijuana, a la Dra. Stephanie Flores (Céd. Prof. 11777648), nuestro equipo de cosmetología y nuestras instalaciones en Torre Norte.", "conocenos", CONOCENOS_BODY)
 write_page("blog.html", "Blog de Medicina Estética en Tijuana | PDRN, Labios, Rinomodelación y Botox — Nara Med Spa", "Artículos y guías médicas de Nara Med Spa Tijuana sobre ADN de salmón (PDRN), relleno de labios con ácido hialurónico, rinomodelación sin cirugía y toxina botulínica.", "blog", BLOG_BODY)
+write_page("servicios.html", "Catálogo Completo de Servicios y Tratamientos (57) | Nara Med Spa Tijuana", "Explora los 57 tratamientos vigentes de Nara Med Spa en Zona Río, Tijuana: toxina botulínica, rellenos, armonización, PDRN, dermatología, aparatología avanzada, cosmetología clínica y sueroterapia IV.", "servicios", build_servicios_body())
 
-print("Actualizadas exitosamente todas las paginas con simuladores interactivos en:", OUT_DIR)
+print("Actualizadas exitosamente las 15 paginas (incluyendo servicios.html) en:", OUT_DIR)
