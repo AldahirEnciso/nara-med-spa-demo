@@ -6,6 +6,7 @@
 !.env.example
 
 # artefactos generados pesados (no necesarios en git)
+__pycache__/
 NARA-ARTEFACTO-CLAUDE-COMPLETO.html
 build_claude_artifact.py
 _artefacto/
