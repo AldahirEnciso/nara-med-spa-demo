@@ -756,6 +756,29 @@ SHARED_CSS = """
       display: block;
       pointer-events: none;
     }
+    /* Modo vertical real para collages lado-a-lado (Izquierda = ANTES, Derecha = DESPUÉS, ej. Hilos PDO y Glúteos) */
+    .ba-drag-viewport.is-vertical {
+      aspect-ratio: 4 / 7;
+      max-width: 318px;
+      max-height: 556px;
+      margin: 0 auto;
+    }
+    .ba-drag-viewport.is-vertical .ba-layer-before img {
+      top: 0;
+      left: 0;
+      width: 210%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .ba-drag-viewport.is-vertical .ba-layer-after img {
+      top: 0;
+      left: -110%;
+      width: 210%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
     .ba-divider-line {
       position: absolute;
       top: 0;
@@ -1496,14 +1519,119 @@ SHARED_CSS = """
       text-decoration: none;
     }
     .catalog-card-actions .btn-link-sm:hover { color: var(--terracotta); text-decoration: underline; }
+    .catalog-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #fdfaf7 0%, #f6ece9 100%);
+      border: 1px solid rgba(201, 164, 106, 0.35);
+      border-radius: 12px;
+    }
+    .catalog-price-main {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--rose-deep);
+      letter-spacing: -0.01em;
+    }
+    .catalog-price-pack {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #6b4346;
+      background: rgba(201, 164, 106, 0.24);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .subpage-price-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 12px;
+      padding: 7px 12px;
+      background: #faf4f1;
+      border: 1px solid rgba(201, 164, 106, 0.48);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--rose-deep);
+      width: fit-content;
+    }
+    .subpage-price-pill small {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #6b4346;
+      background: rgba(201, 164, 106, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nara-search-item-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .nara-search-item-price {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #6b4346;
+      background: #f5ebe6;
+      border: 1px solid rgba(201, 164, 106, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .org-chart-strip {
+      background: linear-gradient(135deg, #6b4346 0%, #85565a 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 34px;
+      border: 1.5px solid rgba(201, 164, 106, 0.45);
+      box-shadow: 0 16px 38px rgba(42, 34, 32, 0.12);
+    }
+    .org-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .org-node {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(230, 201, 148, 0.32);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .org-node.is-director {
+      background: rgba(201, 164, 106, 0.22);
+      border-color: var(--gold-light);
+    }
+    .org-node span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+    .org-node strong {
+      font-size: 0.92rem;
+      color: #fff;
+    }
 
     @media (max-width: 1040px) {
       .mega-grid, .ba-stage-grid, .face-simulator-grid, .calc-grid { grid-template-columns: 1fr; }
       .footer-grid, .catalog-grid { grid-template-columns: 1fr 1fr; }
+      .org-chart-grid { grid-template-columns: 1fr 1fr; }
       .conocenos-hero-photo { margin: 0 auto; }
     }
     @media (max-width: 760px) {
-      .mega-grid, .footer-grid, .catalog-grid { grid-template-columns: 1fr; }
+      .mega-grid, .footer-grid, .catalog-grid, .org-chart-grid { grid-template-columns: 1fr; }
+      .ba-drag-viewport.is-vertical { max-width: 300px; max-height: 525px; }
       .facility-featured-card { grid-template-columns: 1fr; }
       /* En celular, las rejillas de varias columnas pasan a una sola */
       [style*="grid-template-columns"]:not([style*="minmax(96px"]) { grid-template-columns: 1fr !important; }
@@ -1747,6 +1875,14 @@ def render_header(active_page="inicio"):
   </header>
 """
 
+SIDE_BY_SIDE_BA_TOKENS = (
+    "Hilos-PDO.png",
+    "Hilos-PDO2.png",
+    "HIFU1.png",
+    "RellenoGluteos2-1.png",
+    "RellenoGluteosss.png",
+)
+
 def render_interactive_slider_widget(default_album="labios"):
     meta_defaults = {
         "labios": ("30 – 40 min", "Inmediata (Sin reposo)", "8 a 12 Meses"),
@@ -1768,6 +1904,12 @@ def render_interactive_slider_widget(default_album="labios"):
         ("bioestimulacion", 0, "⚡ Hilos PDO / HIFU"),
         ("piel_corporal", 6, "🍑 Glúteos sin Cirugía"),
     ]
+    default_idx_map = {k: idx for k, idx, _ in pills_cfg}
+    init_idx = default_idx_map.get(default_album, 0)
+    init_url = ALBUMS[default_album]["photos"][init_idx][0]
+    is_vertical = any(tok in init_url for tok in SIDE_BY_SIDE_BA_TOKENS)
+    viewport_cls = "ba-drag-viewport is-vertical" if is_vertical else "ba-drag-viewport"
+
     pills_html = ""
     for p_key, p_idx, p_label in pills_cfg:
         if p_key == default_album:
@@ -1782,14 +1924,14 @@ def render_interactive_slider_widget(default_album="labios"):
   <div class="ba-interactive-wrap reveal-up" style="margin-bottom: 48px;">
     <div class="ba-stage-grid">
       <div>
-        <div class="ba-drag-viewport" id="baDragViewport">
+        <div class="{viewport_cls}" id="baDragViewport">
           <!-- Imagen Resultado Final / Zoom Comparativo -->
           <div class="ba-layer-after">
-            <img id="baSliderImgAfter" src="{ALBUMS[default_album]['photos'][0][0]}" alt="Después del tratamiento en Nara Med Spa" />
+            <img id="baSliderImgAfter" src="{init_url}" alt="Después del tratamiento en Nara Med Spa" />
           </div>
-          <!-- Capa Deslizable Interactiva (Mitad Superior = ANTES REAL) -->
+          <!-- Capa Deslizable Interactiva (ANTES REAL) -->
           <div class="ba-layer-before" id="baLayerBefore">
-            <img id="baSliderImgBefore" src="{ALBUMS[default_album]['photos'][0][0]}" alt="Antes del tratamiento en Nara Med Spa" />
+            <img id="baSliderImgBefore" src="{init_url}" alt="Antes del tratamiento en Nara Med Spa" />
           </div>
           <span class="ba-tag-pill ba-tag-left">◀ ANTES REAL</span>
           <span class="ba-tag-pill ba-tag-right">DESPUÉS REAL ▶</span>
@@ -1827,7 +1969,7 @@ def render_interactive_slider_widget(default_album="labios"):
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold" id="baOpenFullAlbumBtn" onclick="openAlbumModal('{default_album}', 0)">Abrir las {photo_count} Fotos de Este Álbum →</button>
+          <button type="button" class="btn btn-gold" id="baOpenFullAlbumBtn" onclick="openAlbumModal('{default_album}', {init_idx})">Abrir las {photo_count} Fotos de Este Álbum →</button>
           <a href="contacto.html#agendar" class="btn btn-primary">Quiero Este Resultado</a>
         </div>
       </div>
@@ -1850,7 +1992,7 @@ def render_footer():
       <div class="footer-col">
         <h4>Páginas de Tratamientos</h4>
         <ul>
-          <li><a href="servicios.html" style="color:var(--gold-light);font-weight:700;">Ver Todos los Servicios (57) →</a></li>
+          <li><a href="servicios.html" style="color:var(--gold-light);font-weight:700;">Ver Todos los Servicios y Precios (82) →</a></li>
           <li><a href="servicio-labios.html">Aumento y Diseño de Labios</a></li>
           <li><a href="servicio-rinomodelacion.html">Rinomodelación sin Cirugía</a></li>
           <li><a href="servicio-toxina-botulinica.html">Toxina Botulínica, Bruxismo y Sudoración</a></li>
@@ -1922,7 +2064,7 @@ def render_footer():
     <div class="nara-search-body" id="naraSearchBody" aria-live="polite"></div>
     <div class="nara-search-foot">
       <span>Usa <strong>↑ ↓</strong> para elegir · <strong>Enter</strong> para abrir · <strong>Esc</strong> para cerrar</span>
-      <a href="servicios.html">Ver Catálogo Completo (57 Tratamientos) →</a>
+      <a href="servicios.html">Ver Catálogo y Lista de Precios (82) →</a>
     </div>
   </dialog>
 """
@@ -2069,12 +2211,25 @@ SHARED_SCRIPT = f"""  <script>
       handle.style.left = val + '%';
     }}
 
+    const SIDE_BY_SIDE_BA_TOKENS = [
+      "Hilos-PDO.png",
+      "Hilos-PDO2.png",
+      "HIFU1.png",
+      "RellenoGluteos2-1.png",
+      "RellenoGluteosss.png"
+    ];
+
     function loadSliderCase(albumKey, photoIdx, btnEl) {{
       const album = NARA_ALBUMS[albumKey];
       if (!album) return;
       const photo = album.photos[photoIdx] || album.photos[0];
+      const viewport = document.getElementById('baDragViewport');
       const imgAfter = document.getElementById('baSliderImgAfter');
       const imgBefore = document.getElementById('baSliderImgBefore');
+      if (viewport) {{
+        const isVertical = SIDE_BY_SIDE_BA_TOKENS.some(tok => (photo.url || '').includes(tok));
+        viewport.classList.toggle('is-vertical', isVertical);
+      }}
       if (imgAfter && imgBefore) {{
         imgAfter.src = photo.url;
         imgBefore.src = photo.url;
@@ -2160,104 +2315,136 @@ SHARED_SCRIPT = f"""  <script>
 """
 
 # ===========================================================================
-# CATÁLOGO MAESTRO DE SERVICIOS (57 TRATAMIENTOS) + ÍNDICE GLOBAL DE BÚSQUEDA
+# CATÁLOGO MAESTRO Y LISTA OFICIAL DE PRECIOS (82 CONCEPTOS) + ÍNDICE GLOBAL
 # ===========================================================================
 SERVICE_CATEGORIES = [
-    ("rejuvenecimiento", "Rejuvenecimiento y Toxina", "servicio-toxina-botulinica.html", "Ver Toxina y Rejuvenecimiento →"),
-    ("rellenos", "Rellenos y Armonización", "servicio-armonizacion-facial.html", "Ver Armonización y Rellenos →"),
-    ("ojos-pdrn", "Contorno de Ojos y PDRN", "servicio-pdrn-rejuvenecimiento.html", "Ver PDRN y Ojos →"),
-    ("dermatologia", "Dermatología y Corporal", "servicio-piel-corporal.html", "Ver Piel y Corporal →"),
-    ("aparatologia", "Aparatología Avanzada", "servicio-aparatologia.html", "Ver Aparatología →"),
+    ("rejuvenecimiento", "Medicina Estética · Rejuvenecimiento", "servicio-toxina-botulinica.html", "Ver Rejuvenecimiento y Toxina →"),
+    ("rellenos", "Rellenos Faciales (Ácido Hialurónico)", "servicio-armonizacion-facial.html", "Ver Armonización y Rellenos →"),
+    ("ojos-pdrn", "Contorno de Ojos", "servicio-pdrn-rejuvenecimiento.html", "Ver Contorno de Ojos y PDRN →"),
+    ("dermatologia", "Dérmicos y Corporales Médicos", "servicio-piel-corporal.html", "Ver Dermatología y Corporal →"),
+    ("aparatologia", "Aparatología y Depilación Láser", "servicio-aparatologia.html", "Ver Aparatología Avanzada →"),
     ("cosmetologia", "Cosmetología Clínica", "servicio-cosmetologia.html", "Ver Cosmetología Clínica →"),
     ("sueroterapia", "Sueroterapia IV", "sueroterapia.html", "Ver Lounge de Sueros IV →"),
+    ("paquetes", "Paquetes Especiales", "index.html#calculadora-paquetes", "Ir a Calculadora de Paquetes →"),
 ]
 
 CAT_LABEL_MAP = {k: label for k, label, _, _ in SERVICE_CATEGORIES}
 
 SERVICE_CATALOG = [
-    # --- Rejuvenecimiento y Toxina (8) ---
-    {"title": "Líneas de Expresión (Frente, Entrecejo y Patas de Gallo)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#lineas", "badge": "Toxina Botulínica", "desc": "Relaja suavemente músculos faciales para evitar pliegues logrando un rostro descansado y natural.", "keywords": "botox toxina botulinica arrugas frente entrecejo patas de gallo lineas de expresion envejecimiento rejuvenecimiento"},
-    {"title": "Baby Botox Preventivo", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#baby-botox", "badge": "Preventivo", "desc": "Micro-dosis desde los 23–30 años para prevenir surcos permanentes conservando naturalidad en tu gesto.", "keywords": "baby botox preventivo microdosis toxina arrugas finas jovenes rejuvenecimiento"},
-    {"title": "Tratamiento de Bruxismo (Músculo Masetero)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#bruxismo", "badge": "Terapéutico", "desc": "Libera tensión mandibular, protege el desgaste dental y afina un rostro de contorno cuadrado.", "keywords": "bruxismo masetero apretar dientes mandibula afinamiento facial dolor quijada botox terapeutico"},
-    {"title": "Corrección de Sonrisa Gingival", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#sonrisa-gingival", "badge": "Toxina Terapéutica", "desc": "Disminuye la exposición excesiva de encía superior al sonreír de forma sutil y armónica.", "keywords": "sonrisa gingival encia botox sonrisa alta labios"},
-    {"title": "Sudoración Excesiva (Hiperhidrosis)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#hiperhidrosis", "badge": "Control Médico", "desc": "Bloquea temporalmente las glándulas sudoríparas hiperactivas en axilas, palmas o plantas.", "keywords": "sudoracion excesiva hiperhidrosis sudor axilas manos pies botox"},
-    {"title": "Levantamiento Facial con Hilos Tensores PDO", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#hilos-pdo", "badge": "Lifting sin Cirugía", "desc": "Hilos espiculados reabsorbibles que reposicionan tejidos para lograr un efecto lifting inmediato sin quirófano.", "keywords": "hilos tensores pdo espiculados lifting facial sin cirugia flacidez jowls mejillas"},
-    {"title": "Revitalizante Facial con Hilos Lisos PDO", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#hilos-lisos", "badge": "Redensificación", "desc": "Red de hilos monofilamento que estimula la síntesis progresiva de colágeno sin aportar volumen extra.", "keywords": "hilos lisos pdo monofilamento revitalizante colageno flacidez firmeza textura nuevo"},
-    {"title": "Bioestimulación de Colágeno y Skinbooster", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#colageno", "badge": "Firmeza y Elasticidad", "desc": "Combate flacidez y nutre la piel en profundidad con ácido hialurónico e hidroxiapatita de calcio.", "keywords": "bioestimulacion colageno skinbooster radiesse sculptra hidroxiapatita hidratacion profunda flacidez firmeza"},
+    # --- Medicina Estética · Rejuvenecimiento (8) ---
+    {"title": "Toxina botulínica (Otesaly)", "category": "rejuvenecimiento", "url": "servicio-toxina-botulinica.html#lineas", "badge": "Rejuvenecimiento", "price": "$3,200 MXN", "desc": "Relaja selectivamente músculos faciales para suavizar líneas de expresión (frente, entrecejo y patas de gallo) con resultado natural; también útil en Baby Botox, bruxismo, sonrisa gingival e hiperhidrosis.", "keywords": "botox toxina botulinica otesaly arrugas frente entrecejo patas de gallo baby botox bruxismo masetero sonrisa gingival hiperhidrosis sudoracion rejuvenecimiento"},
+    {"title": "Tensado facial con 4 hilos PDO", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#hilos-pdo", "badge": "Lifting sin Cirugía", "price": "$5,800 MXN", "desc": "Hilos espiculados reabsorbibles que reposicionan tejidos y redefinen el óvalo facial para lograr un efecto lifting inmediato sin quirófano.", "keywords": "hilos tensores pdo 4 hilos espiculados lifting facial sin cirugia flacidez jowls mejillas tensado"},
+    {"title": "Revitalizante facial con 5 hilos lisos", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#hilos-lisos", "badge": "Redensificación", "price": "$1,900 MXN", "desc": "Red de 5 hilos monofilamento PDO que estimula la síntesis progresiva de colágeno propio, mejorando firmeza y textura sin aportar volumen extra.", "keywords": "hilos lisos pdo 5 hilos monofilamento revitalizante colageno flacidez firmeza textura"},
+    {"title": "Bioestimulador de colágeno (Plejuv)", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#colageno", "badge": "Bioestimulación", "price": "$5,900 MXN", "desc": "Bioestimulador médico de colágeno para combatir la flacidez facial, restaurar densidad dérmica y devolver elasticidad natural a la piel.", "keywords": "bioestimulador colageno plejuv flacidez firmeza elasticidad rejuvenecimiento facial"},
+    {"title": "Bioestimulador de colágeno (Volassom)", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#colageno", "badge": "Bioestimulación", "price": "$5,600 MXN", "desc": "Protocolo bioestimulador de colágeno Volassom orientado a mejorar la firmeza, estructura y soporte cutáneo de manera progresiva y natural.", "keywords": "bioestimulador colageno volassom hidroxiapatita flacidez firmeza soporte facial"},
+    {"title": "Bioestimulación de colágeno + hidratación (JuveLook)", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#colageno", "badge": "Colágeno + Glow", "price": "$6,700 MXN", "desc": "Combina bioestimulación de colágeno de larga duración con ácido hialurónico para mejorar textura, poros, luminosidad y firmeza profunda.", "keywords": "juvelook bioestimulacion colageno hidratacion acido polilactico firmeza textura poros glow"},
+    {"title": "ADN de salmón facial + hidratación profunda (Pure Pro)", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#pdrn", "badge": "Regenerativo", "price": "$4,900 MXN", "desc": "Polinucleótidos de ADN de salmón (PDRN) con hidratación profunda Pure Pro que regeneran la piel a nivel celular y devuelven luminosidad.", "keywords": "adn de salmon facial pdrn pure pro hidratacion profunda polinucleotidos regeneracion luminosidad glass skin"},
+    {"title": "Skin Booster (AIOR 50)", "category": "rejuvenecimiento", "url": "servicio-pdrn-rejuvenecimiento.html#colageno", "badge": "Hidratación Dérmica", "price": "$2,800 MXN", "desc": "Microhidratación profunda con Skin Booster AIOR 50 que nutre la dermis, suaviza líneas finas y revitaliza pieles opacas o deshidratadas.", "keywords": "skin booster skinbooster aior 50 hidratacion profunda luminosidad piel seca lineas finas"},
 
-    # --- Rellenos y Armonización (10) ---
-    {"title": "Perfilado e Hidratación Labial Natural", "category": "rellenos", "url": "servicio-labios.html#perfilado", "badge": "Ácido Hialurónico", "desc": "Define bordes, corrige resequedad y aporta jugosidad sutil respetando la anatomía de tus labios.", "keywords": "labios boca perfilado hidratacion acido hialuronico relleno labios natural"},
-    {"title": "Técnica Labios Rusos (Russian Lips)", "category": "rellenos", "url": "servicio-labios.html#russian-lips", "badge": "Volumen Definido", "desc": "Eleva verticalmente el labio y realza el arco de Cupido logrando proyección definida sin efecto pato.", "keywords": "labios rusos russian lips volumen arco de cupido aumento labios relleno boca acido hialuronico"},
-    {"title": "Corrección de Asimetrías y Rejuvenecimiento Labial", "category": "rellenos", "url": "servicio-labios.html#correccion", "badge": "Diseño Labial", "desc": "Restaura soporte en comisuras y equilibra la proporción entre el labio superior e inferior.", "keywords": "asimetria labios comisuras rejuvenecimiento labial relleno labios correccion codigo de barras"},
-    {"title": "Rectificación de Dorso y Giba Nasal", "category": "rellenos", "url": "servicio-rinomodelacion.html#dorso", "badge": "Sin Cirugía", "desc": "Suaviza el caballete o giba dorsal alineando el puente nasal al instante con ácido hialurónico.", "keywords": "rinomodelacion nariz giba caballete dorso nasal sin cirugia rino acido hialuronico"},
-    {"title": "Elevación y Proyección de Punta Nasal", "category": "rellenos", "url": "servicio-rinomodelacion.html#punta", "badge": "Perfil Armónico", "desc": "Soporte preciso en columela y punta para corregir caída al sonreír y afinar el perfil.", "keywords": "rinomodelacion punta nasal caida elevar nariz respingada nariz sin cirugia"},
-    {"title": "Perfiloplastia (Nariz + Mentón + Labios)", "category": "rellenos", "url": "servicio-rinomodelacion.html#rino-armonizacion", "badge": "Tres Tercios", "desc": "Combina rinomodelación con mentón o labios para equilibrar los tres tercios faciales.", "keywords": "perfiloplastia nariz menton labios perfil facial armonizacion sin cirugia"},
-    {"title": "Contorno y Marcaje Mandibular", "category": "rellenos", "url": "servicio-armonizacion-facial.html#mandibula", "badge": "Definición Facial", "desc": "Define borde mandibular y ángulo gonial con AH o hidroxiapatita disimulando la papada.", "keywords": "mandibula marcaje mandibular contorno jawline papada angulo gonial acido hialuronico hombre mujer"},
-    {"title": "Relleno y Proyección de Mentón", "category": "rellenos", "url": "servicio-armonizacion-facial.html#menton", "badge": "Tercio Inferior", "desc": "Corrige mentón retraído y estiliza el perfil del tercio inferior al instante sin incapacidad.", "keywords": "menton barbilla proyeccion relleno menton retraido perfil papada"},
-    {"title": "Relleno de Pómulos (Efecto Lifting)", "category": "rellenos", "url": "servicio-armonizacion-facial.html#pomulos", "badge": "Tercio Medio", "desc": "Restaura soporte del tercio medio y suaviza surcos nasogenianos logrando efecto lifting sutil.", "keywords": "pomulos mejillas lifting surcos nasogenianos relleno pomulos soporte facial"},
-    {"title": "Armonización Facial Full Face", "category": "rellenos", "url": "servicio-armonizacion-facial.html#armonizacion-total", "badge": "Plan Integral", "desc": "Protocolo integral personalizado que alinea nariz, labios, pómulos, mentón y mandíbula.", "keywords": "armonizacion facial full face equilibrio facial rellenos acido hialuronico perfil"},
+    # --- Rellenos Faciales (Ácido Hialurónico) e.p.t.q. (5) ---
+    {"title": "Aumento de labios (1 jeringa · AH e.p.t.q.)", "category": "rellenos", "url": "servicio-labios.html#perfilado", "badge": "Ácido Hialurónico", "price": "$4,200 MXN", "desc": "Perfilado, hidratación o proyección labial (incluida técnica Labios Rusos / Russian Lips) con 1 jeringa de ácido hialurónico e.p.t.q. avalado por COFEPRIS.", "keywords": "labios aumento labios perfilado hidratacion labios rusos russian lips boca acido hialuronico eptq relleno labios 1 jeringa"},
+    {"title": "Rinomodelación (1 jeringa · AH e.p.t.q.)", "category": "rellenos", "url": "servicio-rinomodelacion.html#dorso", "badge": "Sin Cirugía", "price": "$4,200 MXN", "desc": "Rectifica el dorso nasal, suaviza giba y eleva la punta en 30 minutos con 1 jeringa de ácido hialurónico estructural sin cirugía ni incapacidad.", "keywords": "rinomodelacion nariz sin cirugia giba caballete dorso punta nasal perfiloplastia rino acido hialuronico eptq 1 jeringa"},
+    {"title": "Contorno mandibular (2 jeringas · AH e.p.t.q.)", "category": "rellenos", "url": "servicio-armonizacion-facial.html#mandibula", "badge": "Marcaje Facial", "price": "$8,400 MXN", "desc": "Define el borde y ángulo mandibular con 2 jeringas de ácido hialurónico estructural para estilizar el rostro y disimular la papada.", "keywords": "contorno mandibular marcaje mandibular mandibula jawline papada angulo gonial acido hialuronico 2 jeringas armonizacion"},
+    {"title": "Relleno de pómulos (1 jeringa · AH e.p.t.q.)", "category": "rellenos", "url": "servicio-armonizacion-facial.html#pomulos", "badge": "Tercio Medio", "price": "$4,200 MXN", "desc": "Restaura el soporte del tercio medio y suaviza surcos nasogenianos logrando un efecto lifting sutil y armónico con 1 jeringa de AH.", "keywords": "relleno pomulos mejillas tercio medio lifting surcos nasogenianos acido hialuronico eptq 1 jeringa armonizacion"},
+    {"title": "Relleno de mentón (1 jeringa · AH e.p.t.q.)", "category": "rellenos", "url": "servicio-armonizacion-facial.html#menton", "badge": "Tercio Inferior", "price": "$4,200 MXN", "desc": "Proyecta el mentón retraído y equilibra el perfil facial del tercio inferior de forma inmediata y natural con 1 jeringa de AH.", "keywords": "relleno menton barbilla proyeccion menton retraido perfil papada acido hialuronico eptq 1 jeringa armonizacion"},
 
-    # --- Contorno de Ojos y PDRN (4) ---
-    {"title": "ADN de Salmón Facial (PDRN)", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#pdrn", "badge": "Regenerativo", "desc": "Polinucleótidos regenerativos que devuelven firmeza, luminosidad, elasticidad e hidratación celular.", "keywords": "adn de salmon pdrn polinucleotidos regeneracion facial luminosidad piel glow"},
-    {"title": "Corrección y Relleno de Ojeras", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#ojeras", "badge": "Mirada Descansada", "desc": "Trata hundimientos profundos o pigmentación en párpado inferior devolviendo frescura a la mirada.", "keywords": "ojeras hundidas relleno ojeras ojos cansados acido hialuronico pigmentacion mirada"},
-    {"title": "Tratamiento de Bolsas Subpalpebrales", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#bolsas-subpalpebrales", "badge": "Contorno de Ojos", "desc": "Enzimas específicas y bioestimulación periocular para desinflamar bolsas y tensar piel fina.", "keywords": "bolsas subpalpebrales bolsas en los ojos parpados inflamados ojeras enzimas periocular"},
-    {"title": "ADN de Salmón y Enzimas en Contorno de Ojos", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#pdrn-ojos", "badge": "Periocular", "desc": "Enzimas Specific Periocular y PDRN para suavizar líneas finas y mejorar tono del párpado.", "keywords": "adn salmon ojos pdrn ojos contorno de ojos lineas finas periocular enzimas"},
+    # --- Contorno de Ojos (3) ---
+    {"title": "Relleno de ojeras (Ácido hialurónico – Redensity)", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#ojeras", "badge": "Mirada Descansada", "price": "$4,700 MXN", "desc": "Corrige el hundimiento del surco lagrimal y suaviza la sombra periocular con ácido hialurónico específico Redensity para una mirada fresca.", "keywords": "relleno ojeras ojeras hundidas redensity teosyal acido hialuronico ojos cansados surco lagrimal mirada"},
+    {"title": "Bolsas subpalpebrales (Enzimas – PB Serum)", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#bolsas-subpalpebrales", "badge": "Descongestión", "price": "$3,200 MXN", "desc": "Protocolo médico con enzimas recombinantes PB Serum para desinflamar bolsas debajo de los ojos y tensar la piel fina periocular sin cirugía.", "keywords": "bolsas subpalpebrales bolsas ojos parpados inflamados enzimas pb serum ojeras periocular"},
+    {"title": "Hidratación profunda con ADN de salmón (Pure eyes)", "category": "ojos-pdrn", "url": "servicio-pdrn-rejuvenecimiento.html#pdrn-ojos", "badge": "Contorno de Ojos", "price": "$2,500 MXN", "desc": "ADN de salmón específico para ojeras (Pure Eyes) que hidrata profundamente, atenúa líneas finas e ilumina el contorno ocular.", "keywords": "adn de salmon ojeras pure eyes pdrn ojos contorno ojos hidratacion lineas finas periocular"},
 
-    # --- Dermatología y Corporal (8) ---
-    {"title": "Relleno y Proyección de Glúteos sin Cirugía", "category": "dermatologia", "url": "servicio-piel-corporal.html#gluteos", "badge": "AH Corporal", "desc": "Aumenta volumen, mejora proyección y corrige depresiones ('hip dips') sin pasar por quirófano.", "keywords": "relleno gluteos aumento gluteos sin cirugia hip dips pompis caderas acido hialuronico corporal"},
-    {"title": "Control Médico de Peso (Tirzepatida) y Quemador", "category": "dermatologia", "url": "servicio-piel-corporal.html#tirzepatida", "badge": "Reducción de Tallas", "desc": "Programa supervisado con Tirzepatida para regular apetito y glucosa con enzimas lipo-reductoras.", "keywords": "bajar de peso tirzepatida mounjaro adelgazar control de peso grasa obesidad apetito quemador"},
-    {"title": "Péptidos (Quemador de Grasa Otesaly)", "category": "dermatologia", "url": "servicio-piel-corporal.html#peptidos-otesaly", "badge": "Grasa Localizada", "desc": "Péptidos biomiméticos y quemador Otesaly para disolver adiposidad en papada, abdomen, flancos o brazos.", "keywords": "peptidos otesaly quemador de grasa lipo sin cirugia grasa localizada papada abdomen brazos"},
-    {"title": "Control Clínico de Acné y Piel Grasa", "category": "dermatologia", "url": "servicio-piel-corporal.html#acne", "badge": "Equilibrium & Multivit", "desc": "Renueva la capa superficial, controla brotes activos, cierra poros dilatados y atenúa marcas post-acné.", "keywords": "acne espinillas barros piel grasa poros dilatados marcas cicatrices enzimas"},
-    {"title": "Súper Despigmentante de Melasma y Manchas", "category": "dermatologia", "url": "servicio-piel-corporal.html#melasma", "badge": "Enzimas Radiant", "desc": "Trata melasma, lentigo solar, manchas hormonales y pigmentación postinflamatoria en rostro y cuerpo.", "keywords": "melasma manchas paño despigmentante manchas solares hiperpigmentacion cara"},
-    {"title": "Verrugas (Plasma Pen)", "category": "dermatologia", "url": "servicio-piel-corporal.html#verrugas", "badge": "Remoción Precisa", "desc": "Eliminación controlada de verrugas, acrocordones y lesiones benignas sin bisturí ni puntos.", "keywords": "verrugas verruga mezquinos mezquino plasma plasma pen lunares fibromas fibroma acrocordones quitar verrugas dermatologia"},
-    {"title": "Eliminación de Várices y Anti-Celulitis", "category": "dermatologia", "url": "servicio-piel-corporal.html#varices", "badge": "Piernas Impecables", "desc": "Trata arañitas vasculares (telangiectasias) y mejora la apariencia de piel de naranja.", "keywords": "varices aranitas vasculares piernas celulitis piel de naranja anti celulitis"},
-    {"title": "Rejuvenecimiento de Cuello, Manos y Cabello", "category": "dermatologia", "url": "servicio-piel-corporal.html#cuello-manos", "badge": "Cuidado Integral", "desc": "Enzimas Specific Hands, tensado de cuello y mesoterapia capilar médica contra caída de cabello.", "keywords": "cuello manos cabello caida de cabello alopecia mesoterapia capilar enzimas reafirmantes"},
+    # --- Dérmicos y Corporales Médicos (11) ---
+    {"title": "Verrugas (Plasma pen)", "category": "dermatologia", "url": "servicio-piel-corporal.html#verrugas", "badge": "Dérmicos", "price": "$2,900 MXN", "desc": "Eliminación médica controlada de verrugas, acrocordones y lesiones benignas superficiales con tecnología Plasma Pen sin bisturí ni puntos.", "keywords": "verrugas verruga mezquinos mezquino plasma pen lunares fibromas acrocordones quitar verrugas dermatologia"},
+    {"title": "Melasma (New Melan PRO)", "category": "dermatologia", "url": "servicio-piel-corporal.html#melasma", "badge": "Dérmicos", "price": "$5,200 MXN", "desc": "Protocolo médico despigmentante New Melan PRO diseñado para tratar melasma profundo, paño y manchas hormonales resistentes.", "keywords": "melasma new melan pro pano manchas hormonales despigmentante hiperpigmentacion cara"},
+    {"title": "Control de acné (Enzimas PB Serum Equilibrium – 5 sesiones)", "category": "dermatologia", "url": "servicio-piel-corporal.html#acne", "badge": "5 Sesiones", "price": "$3,700 MXN", "desc": "Plan médico de 5 sesiones con enzimas PB Serum Equilibrium para controlar brotes activos de acné, desinflamar y afinar textura.", "keywords": "control acne espinillas barros brotes enzimas pb serum equilibrium 5 sesiones piel"},
+    {"title": "Control de piel grasa facial (Enzimas PB Serum Multivit – 5 sesiones)", "category": "dermatologia", "url": "servicio-piel-corporal.html#acne", "badge": "5 Sesiones", "price": "$3,700 MXN", "desc": "Protocolo de 5 sesiones con PB Serum Multivit que regula la producción de sebo, cierra poros dilatados y equilibra pieles grasas.", "keywords": "piel grasa facial poros dilatados brillo sebo enzimas pb serum multivit 5 sesiones acne"},
+    {"title": "Despigmentante facial (Enzimas PB Serum Radiant – 5 sesiones)", "category": "dermatologia", "url": "servicio-piel-corporal.html#melasma", "badge": "5 Sesiones", "price": "$3,700 MXN", "desc": "Tratamiento de 5 sesiones con enzimas PB Serum Radiant para atenuar manchas solares, marcas postinflamatorias y unificar el tono.", "keywords": "despigmentante facial manchas solares pb serum radiant 5 sesiones aclarante melasma tono"},
+    {"title": "Control caída de cabello (Serum – Otesaly)", "category": "dermatologia", "url": "servicio-piel-corporal.html#cuello-manos", "badge": "Capilar", "price": "$1,500 MXN", "desc": "Aplicación médica capilar con Serum Otesaly enfocada en fortalecer el folículo piloso, frenar la caída y estimular densidad.", "keywords": "caida de cabello alopecia pelo capilar serum otesaly mesoterapia capilar fortalecimiento"},
+    {"title": "Relleno de glúteos o caderas (AH Otesaly – 2 jeringas de 20 ml c/u)", "category": "dermatologia", "url": "servicio-piel-corporal.html#gluteos", "badge": "Corporal Médico", "price": "$10,300 MXN", "desc": "Aumento y proyección de glúteos o relleno de hip dips sin cirugía con 2 jeringas de 20 ml c/u de ácido hialurónico corporal Otesaly.", "keywords": "relleno gluteos caderas hip dips aumento gluteos sin cirugia pompis acido hialuronico otesaly 20 ml corporal"},
+    {"title": "Eliminación de várices", "category": "dermatologia", "url": "servicio-piel-corporal.html#varices", "badge": "Corporal Médico", "price": "$2,100 MXN", "desc": "Procedimiento médico ambulatorio para atenuar y eliminar arañitas vasculares (telangiectasias) devolviendo uniformidad a tus piernas.", "keywords": "eliminacion varices aranitas vasculares piernas telangiectasias escleroterapia"},
+    {"title": "Quemador de grasa (Enzimas lipolíticas PB Serum – 1 área)", "category": "dermatologia", "url": "servicio-piel-corporal.html#tirzepatida", "badge": "Corporal Médico", "price": "$3,200 MXN", "desc": "Enzimas lipolíticas recombinantes PB Serum aplicadas en 1 área para reducir adiposidad localizada en papada, abdomen o flancos.", "keywords": "quemador de grasa enzimas lipoliticas pb serum 1 area papada abdomen flancos grasa localizada"},
+    {"title": "Péptidos (Quemador de Grasa – Otesaly – 5 sesiones)", "category": "dermatologia", "url": "servicio-piel-corporal.html#peptidos-otesaly", "badge": "5 Sesiones", "price": "$8,500 MXN", "desc": "Protocolo de 5 sesiones con péptidos biomiméticos quemadores de grasa Otesaly para reducir volumen localizado sin cirugía ni incapacidad.", "keywords": "peptidos otesaly quemador de grasa 5 sesiones lipo sin cirugia papada abdomen brazos grasa"},
+    {"title": "Control de peso (Inyección de Tirzepatida)", "category": "dermatologia", "url": "servicio-piel-corporal.html#tirzepatida", "badge": "Corporal Médico", "price": "$5,500 MXN", "desc": "Programa médico supervisado con inyección de Tirzepatida orientado a regular el apetito, la saciedad y el control metabólico de peso.", "keywords": "control de peso tirzepatida mounjaro inyeccion bajar de peso adelgazar apetito obesidad"},
 
-    # --- Aparatología Avanzada (11) ---
-    {"title": "Ultraformer (HIFU Facial y Corporal)", "category": "aparatologia", "url": "servicio-aparatologia.html#hifu", "badge": "Lifting sin Agujas", "desc": "Ultrasonido micro y macrofocalizado de alta frecuencia para tensar y elevar rostro o cuerpo.", "keywords": "ultraformer hifu ultrasonido lifting sin agujas flacidez papada reafirmar aparatologia"},
-    {"title": "Láser CO2 Fraccionado", "category": "aparatologia", "url": "servicio-aparatologia.html#co2", "badge": "Renovación Dérmica", "desc": "Activa colágeno, suaviza arrugas profundas, cicatrices de acné y renueva la textura cutánea.", "keywords": "laser co2 fraccionado cicatrices acne arrugas profundas marcas textura piel"},
-    {"title": "Picoláser", "category": "aparatologia", "url": "servicio-aparatologia.html#picolaser", "badge": "Manchas y Tatuajes", "desc": "Pulsos en picosegundos para fragmentar melasma, manchas solares, marcas post-acné y tatuajes.", "keywords": "picolaser pico laser manchas melasma tatuajes borrar tatuaje cicatrices pigmento"},
-    {"title": "Endoláser (Perfilado Láser)", "category": "aparatologia", "url": "servicio-aparatologia.html#endolaser", "badge": "Tensado Subdérmico", "desc": "Fibra óptica láser que reduce grasa localizada en papada y tercio inferior y retrae la piel.", "keywords": "endolaser endolift perfilado laser papada grasa subdermica tensado flacidez mandibula"},
-    {"title": "Cámara Hiperbárica", "category": "aparatologia", "url": "servicio-aparatologia.html#camara-hiperbarica", "badge": "Oxigenación Celular", "desc": "Terapia de oxígeno hiperbárico para regeneración celular, desinflamación y recuperación rápida.", "keywords": "camara hiperbarica oxigeno hiperbarico recuperacion desinflamacion energia regeneracion celular"},
-    {"title": "Radiofrecuencia Facial", "category": "aparatologia", "url": "servicio-aparatologia.html#rf-facial", "badge": "Firmeza Inmediata", "desc": "Energía térmica dérmica no invasiva para reafirmar óvalo facial y aportar luminosidad inmediata.", "keywords": "radiofrecuencia facial rf firmeza colageno flacidez luminosidad lifting suave"},
-    {"title": "Radiofrecuencia Fraccionada en Rostro y Papada", "category": "aparatologia", "url": "servicio-aparatologia.html#rf-fraccionada", "badge": "Tensado Profundo", "desc": "Remodelación térmica fraccionada para flacidez en mejillas, línea mandibular, papada y poros.", "keywords": "radiofrecuencia fraccionada morpheus papada flacidez poros cicatrices mandibula rostro"},
-    {"title": "Hollywood Peel", "category": "aparatologia", "url": "servicio-aparatologia.html#hollywood-peel", "badge": "Glass Skin", "desc": "Peeling láser con carbón activado para limpiar poros, regular grasa e iluminar sin tiempo de reposo.", "keywords": "hollywood peel carbon activado laser poros grasa luminosidad evento peeling"},
-    {"title": "IPL (Luz Pulsada Intensa)", "category": "aparatologia", "url": "servicio-aparatologia.html#ipl", "badge": "Fotorrejuvenecimiento", "desc": "Atenúa manchas solares, rojeces, rosácea leve y daño solar para lograr un tono uniforme.", "keywords": "ipl luz pulsada intensa manchas solares rojeces rosacea fotorrejuvenecimiento"},
-    {"title": "Microneedling con PDRN de Salmón", "category": "aparatologia", "url": "servicio-aparatologia.html#microneedling-pdrn", "badge": "Regeneración", "desc": "Microcanales dérmicos controlados combinados con ADN de salmón para cerrar poros y revitalizar.", "keywords": "microneedling dermapen pdrn adn de salmon microagujas poros cicatrices regeneracion"},
-    {"title": "Depilación Láser Tridiodo (Soprano Titanium)", "category": "aparatologia", "url": "servicio-aparatologia.html#soprano", "badge": "Hasta 90% Menos Vello", "desc": "Depilación rápida, cómoda y segura para todo tipo de piel y vello; previene la foliculitis.", "keywords": "depilacion laser soprano titanium tridiodo vello definitiva foliculitis axilas bikini piernas"},
+    # --- Aparatología y Depilación Láser (16) ---
+    {"title": "Láser CO2 fraccionado", "category": "aparatologia", "url": "servicio-aparatologia.html#co2", "badge": "Medicina Estética", "price": "$5,300 MXN", "desc": "Renovación dérmica fraccionada que trata cicatrices de acné, tensa la piel, atenúa arrugas profundas y rejuvenece la textura cutánea.", "keywords": "laser co2 fraccionado cicatrices acne arrugas profundas tensa rejuvenece piel aparatologia"},
+    {"title": "Picoláser", "category": "aparatologia", "url": "servicio-aparatologia.html#picolaser", "badge": "Medicina Estética", "price": "$1,000* MXN", "desc": "Tratamiento láser en picosegundos ideal para remoción de tatuajes, manchas y pigmento. Requiere valoración médica previa.", "keywords": "picolaser pico laser tatuajes borrar tatuaje manchas melasma pigmento valoracion"},
+    {"title": "Perfilado láser (Endoláser)", "category": "aparatologia", "url": "servicio-aparatologia.html#endolaser", "badge": "Medicina Estética", "price": "$19,000* MXN", "desc": "Endoláser subdérmico mínimamente invasivo diseñado para eliminar grasa localizada, tensar y devolver firmeza a la piel sin cirugía.", "keywords": "perfilado laser endolaser endolift grasa localizada tensado firmeza papada mandibula"},
+    {"title": "Cámara hiperbárica", "category": "aparatologia", "url": "servicio-aparatologia.html#camara-hiperbarica", "badge": "Oxigenación", "price": "$1,000 MXN", "pack": "Paq. 5 ses. $4,200 MXN", "desc": "Terapia de oxigenación hiperbárica que favorece la recuperación tisular, reduce inflamación y potencia el bienestar celular.", "keywords": "camara hiperbarica oxigenacion oxigeno hiperbarico recuperacion postoperatorio desinflamacion bienestar"},
+    {"title": "HIFU Ultraformer en rostro y papada", "category": "aparatologia", "url": "servicio-aparatologia.html#hifu", "badge": "Cosmetología / Aparatología", "price": "$2,500 MXN", "pack": "Paq. 3 ses. $6,900 MXN", "desc": "Ultrasonido microfocalizado que tensa la piel del rostro y papada y estimula colágeno profundo sin agujas ni tiempo de reposo.", "keywords": "hifu ultraformer rostro papada tensado colageno lifting sin agujas flacidez"},
+    {"title": "HIFU Ultraformer corporal", "category": "aparatologia", "url": "servicio-aparatologia.html#hifu", "badge": "Cosmetología / Aparatología", "price": "$3,500 MXN", "pack": "Paq. 3 ses. $9,900 MXN", "desc": "Ultrasonido macrofocalizado para tensar la piel en zonas corporales con flacidez. Requiere valoración previa.", "keywords": "hifu ultraformer corporal abdomen brazos piernas flacidez tensado valoracion"},
+    {"title": "Radiofrecuencia facial", "category": "aparatologia", "url": "servicio-aparatologia.html#rf-facial", "badge": "Reafirmante", "price": "$500 MXN", "pack": "Paq. 3 ses. $1,200 MXN", "desc": "Ayuda a producir colágeno y elastina brindando un efecto rejuvenecedor reafirmante e inmediato sin molestias.", "keywords": "radiofrecuencia facial rf colageno elastina rejuvenecedor reafirmante firmeza"},
+    {"title": "Radiofrecuencia fraccionada rostro y papada", "category": "aparatologia", "url": "servicio-aparatologia.html#rf-fraccionada", "badge": "Tensado Profundo", "price": "$2,500 MXN", "pack": "Paq. 3 ses. $6,900 MXN", "desc": "Estimula el colágeno profundo, tensa y reafirma la piel de rostro, línea mandibular y papada mientras afina textura y poros.", "keywords": "radiofrecuencia fraccionada rostro papada morpheus colageno tensa reafirma poros"},
+    {"title": "Mesoterapia (PDRN de salmón + mascarilla + luz LED)", "category": "aparatologia", "url": "servicio-aparatologia.html#mesoterapia", "badge": "Regeneración", "price": "$2,900 MXN", "desc": "Protocolo revitalizante con ampolleta de PDRN de salmón, mascarilla calmante y fototerapia de luz LED.", "keywords": "mesoterapia ampolleta pdrn salmon mascarilla luz led rejuvenecimiento luminosidad"},
+    {"title": "Hollywood Peel", "category": "aparatologia", "url": "servicio-aparatologia.html#hollywood-peel", "badge": "Glass Skin", "price": "$2,200 MXN", "pack": "Paq. 3 ses. $5,700 MXN", "desc": "Peeling láser con carbón activado que ayuda a mejorar luminosidad, textura, poros y apariencia general de la piel sin reposo.", "keywords": "hollywood peel carbon activado laser poros luminosidad textura evento peeling"},
+    {"title": "IPL (Luz Pulsada Intensa) – Rostro", "category": "aparatologia", "url": "servicio-aparatologia.html#ipl", "badge": "Fotorrejuvenecimiento", "price": "$3,200 MXN", "pack": "Paq. 3 ses. $8,700 MXN", "desc": "Ayuda a mejorar el tono, manchas solares, rojeces y apariencia general de la piel facial con luz pulsada de grado clínico.", "keywords": "ipl luz pulsada intensa rostro manchas solares rojeces rosacea tono fotorrejuvenecimiento"},
+    {"title": "IPL (Luz Pulsada Intensa) – Manos", "category": "aparatologia", "url": "servicio-aparatologia.html#ipl", "badge": "Fotorrejuvenecimiento", "price": "$2,500 MXN", "pack": "Paq. 3 ses. $6,900 MXN", "desc": "Ayuda a mejorar el tono, manchas solares y apariencia rejuvenecida de la piel de las manos.", "keywords": "ipl luz pulsada intensa manos manchas manos rejuvenecimiento manos"},
+    {"title": "Microneedling con PDRN de salmón", "category": "aparatologia", "url": "servicio-aparatologia.html#microneedling-pdrn", "badge": "Regeneración", "price": "$3,000 MXN", "desc": "Microcanales dérmicos controlados combinados con ADN de salmón para cerrar poros, mejorar cicatrices y revitalizar la piel.", "keywords": "microneedling dermapen pdrn adn de salmon microagujas poros cicatrices"},
+    {"title": "Depilación láser – Cuerpo completo", "category": "aparatologia", "url": "servicio-aparatologia.html#soprano", "badge": "Depilación Láser", "price": "$2,700 MXN", "pack": "Paq. 6 ses. $13,500 MXN", "desc": "Incluye cara, axilas, bikini, espalda, abdomen, brazos y piernas con tecnología láser cómoda y segura (Soprano Titanium).", "keywords": "depilacion laser cuerpo completo soprano titanium tridiodo vello definitivo axilas bikini piernas espalda"},
+    {"title": "Depilación láser – Rostro", "category": "aparatologia", "url": "servicio-aparatologia.html#soprano", "badge": "Depilación Láser", "price": "$600 MXN", "pack": "Paq. 6 ses. $3,000 MXN", "desc": "Depilación láser facial para mejillas, patillas, bigote y barbilla con tecnología segura para todo tipo de piel.", "keywords": "depilacion laser rostro cara mejillas patillas bigote barbilla soprano vello"},
+    {"title": "Depilación láser – Zona individual", "category": "aparatologia", "url": "servicio-aparatologia.html#soprano", "badge": "Depilación Láser", "price": "$300* MXN", "desc": "Axilas, brazos, medios brazos, línea de ombligo, abdomen, piernas, medias piernas, espalda baja, glúteos, bikini brasileño, barbilla, patillas o bigote.", "keywords": "depilacion laser zona individual axilas bikini brasileno piernas brazos bigote patillas gluteos soprano"},
 
-    # --- Cosmetología Clínica (12) ---
-    {"title": "Limpiezas Faciales Personalizadas", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Valoración Previa", "desc": "Extracción profunda, alta frecuencia, mascarillas e hidratación adaptadas a tu biotipo de piel.", "keywords": "limpieza facial profunda faciales extraccion puntos negros hidratacion cosmetologia cosmiatra"},
-    {"title": "Microdermoabrasión", "category": "cosmetologia", "url": "servicio-cosmetologia.html#microdermoabrasion", "badge": "Punta de Diamante", "desc": "Exfoliación mecánica controlada que retira células muertas, afina poros y suaviza textura.", "keywords": "microdermoabrasion punta de diamante exfoliacion poros textura piel suave facial cosmetologia"},
-    {"title": "Tratamiento Despigmentante (Cosmetología)", "category": "cosmetologia", "url": "servicio-cosmetologia.html#tratamiento-despigmentante", "badge": "Tono Uniforme", "desc": "Protocolo cosmiátrico para aclarar manchas superficiales, marcas solares y unificar el tono.", "keywords": "tratamiento despigmentante manchas superficiales tono uniforme cosmetologia aclarante facial"},
-    {"title": "Desintoxicación Iónica de Pies", "category": "cosmetologia", "url": "servicio-cosmetologia.html#desintoxicacion-ionica", "badge": "Detox y Bienestar", "desc": "Pediluvio iónico relajante para sensación de ligereza y bienestar circulatorio integral.", "keywords": "desintoxicacion ionica pies detox ionico pediluvio circulacion bienestar spa"},
-    {"title": "Masajes Manuales Terapéuticos y Relajantes", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Bienestar Físico", "desc": "Masaje descontracturante, craneofacial, terapéutico, circulatorio y deportivo con especialista.", "keywords": "masajes relajante descontracturante terapeutico craneofacial deportivo espalda estres masoterapia"},
-    {"title": "Masaje Reductivo", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masaje-reductivo", "badge": "Moldeo Manual", "desc": "Técnicas manuales y drenaje moldeador para movilizar grasa localizada y estilizar medidas.", "keywords": "masaje reductivo moldeador medidas abdomen cintura drenaje grasa"},
-    {"title": "Cavitación", "category": "cosmetologia", "url": "servicio-cosmetologia.html#cavitacion", "badge": "Reducción sin Agujas", "desc": "Ultrasonido estético de baja frecuencia para reducir grasa localizada en abdomen, cintura o muslos.", "keywords": "cavitacion ultrasonido grasa localizada medidas abdomen piernas brazos sin agujas"},
-    {"title": "Radiofrecuencia Corporal", "category": "cosmetologia", "url": "servicio-cosmetologia.html#radiofrecuencia-corporal", "badge": "Reafirmación", "desc": "Calor terapéutico que estimula colágeno y firmeza en abdomen, brazos y piernas con flacidez.", "keywords": "radiofrecuencia corporal rf flacidez firmeza abdomen brazos piernas reafirmante"},
-    {"title": "Levantamiento de Glúteos (No Invasivo)", "category": "cosmetologia", "url": "servicio-cosmetologia.html#levantamiento-gluteos", "badge": "Tonificación", "desc": "Aparatología estética y maniobras moldeadoras para elevar y tonificar el contorno glúteo sin cirugía.", "keywords": "levantamiento de gluteos tonificar gluteos copa vacum pompis sin cirugia cosmetologia"},
-    {"title": "Cintura Perfecta", "category": "cosmetologia", "url": "servicio-cosmetologia.html#cintura-perfecta", "badge": "Definición Silueta", "desc": "Sesiones personalizadas de moldeo manual y aparatología para afinar y definir la cintura.", "keywords": "cintura perfecta moldeo silueta abdomen afinar cintura corporal"},
-    {"title": "Anti Celulítico", "category": "cosmetologia", "url": "servicio-cosmetologia.html#anti-celulitico", "badge": "Piel Más Lisa", "desc": "Tratamiento drenante y reafirmante para atenuar visiblemente el aspecto de piel de naranja.", "keywords": "anti celulitico celulitis piel de naranja muslos gluteos drenaje reafirmante"},
-    {"title": "Tratamientos Corporales No Invasivos", "category": "cosmetologia", "url": "servicio-cosmetologia.html#corporales", "badge": "Sin Cirugía", "desc": "Drenaje linfático, protocolos moldeadores y reafirmación corporal personalizada sin bisturí.", "keywords": "tratamientos corporales drenaje linfatico moldeadores reafirmacion retencion liquidos"},
+    # --- Cosmetología Clínica (32) ---
+    # Faciales (10)
+    {"title": "Limpieza facial básica", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$1,300 MXN", "desc": "Extracción profunda de impurezas, alta frecuencia, mascarilla, luz LED y sellado hidratante.", "keywords": "limpieza facial basica extraccion alta frecuencia mascarilla luz led sellado facial cosmetologia"},
+    {"title": "Limpieza facial premium", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$1,600 MXN", "desc": "Limpieza facial básica completa complementada con dermaplaning para una textura ultrasuave y luminosa.", "keywords": "limpieza facial premium limpieza basica dermaplaning extraccion exfoliacion facial cosmetologia"},
+    {"title": "Facial nutritivo", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$900 MXN", "desc": "Protocolo cosmiátrico con alta frecuencia y ultrasonido enfocado en nutrir, oxigenar y revitalizar la piel.", "keywords": "facial nutritivo alta frecuencia ultrasonido nutricion facial cosmetologia"},
+    {"title": "Facial rejuvenecedor", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$900 MXN", "desc": "Combina microdermoabrasión y alta frecuencia para renovar textura, estimular vitalidad y suavizar la piel.", "keywords": "facial rejuvenecedor microdermoabrasion alta frecuencia antiedad cosmetologia"},
+    {"title": "Facial luminoso", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$1,200 MXN", "desc": "Limpieza, nutrición, ampolleta PDRN, alta frecuencia, mascarilla, serum, sellado y radiofrecuencia para brillo inmediato.", "keywords": "facial luminoso ampolleta pdrn radiofrecuencia glow luminosidad serum cosmetologia"},
+    {"title": "Facial despigmentante", "category": "cosmetologia", "url": "servicio-cosmetologia.html#tratamiento-despigmentante", "badge": "Facial", "price": "$900 MXN", "pack": "Paq. 3 ses. $2,500 MXN", "desc": "Microdermoabrasión, peeling suave, mascarilla despigmentante y arco de luz para unificar el tono facial.", "keywords": "facial despigmentante microdermoabrasion peeling mascarilla arco de luz manchas cosmetologia"},
+    {"title": "Facial control de acné", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$1,000 MXN", "pack": "Paq. 3 ses. $2,700 MXN", "desc": "Extracción cuidadosa, ampolleta reguladora, alta frecuencia, mascarilla calmante y luz LED antibacteriana.", "keywords": "facial control de acne extraccion ampolleta alta frecuencia luz led barros espinillas cosmetologia"},
+    {"title": "Facial hidratante", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$2,100 MXN", "desc": "Limpieza, exfoliación, nutrición, alta frecuencia, extracción, luz LED, mascarilla, ultrasonido y microdermoabrasión.", "keywords": "facial hidratante hydrafacial ultrasonido microdermoabrasion hidratacion profunda cosmetologia"},
+    {"title": "Dermaplaning", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial", "price": "$600 MXN", "desc": "Exfoliación precisa de rostro que elimina células muertas y vello fino dejando la piel lisa y luminosa.", "keywords": "dermaplaning exfoliacion rostro celulas muertas vello facial piel suave cosmetologia"},
+    {"title": "Limpieza profunda de espalda", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Facial / Corporal", "price": "$900 MXN", "pack": "Paq. 3 ses. $2,400 MXN", "desc": "Exfoliación, limpieza profunda y eliminación de células muertas e impurezas en la zona de la espalda.", "keywords": "limpieza profunda espalda bacne exfoliacion celulas muertas impurezas espalda cosmetologia"},
+    # Dérmicos Cosmetología (3) + Terapia Alternativa (1)
+    {"title": "Microdermoabrasión", "category": "cosmetologia", "url": "servicio-cosmetologia.html#microdermoabrasion", "badge": "Dérmicos", "price": "$500 MXN", "desc": "Exfoliación mecánica controlada con punta de diamante que retira células muertas, afina poros y suaviza textura.", "keywords": "microdermoabrasion punta de diamante exfoliacion poros textura cosmetologia"},
+    {"title": "Tratamiento despigmentante por área", "category": "cosmetologia", "url": "servicio-cosmetologia.html#tratamiento-despigmentante", "badge": "Dérmicos", "price": "$900 MXN", "pack": "Paq. 3 ses. $2,500 MXN", "desc": "Microdermoabrasión, peeling, mascarilla y aro de luz por área: axilas, entrepierna, cara, codos o rodillas.", "keywords": "tratamiento despigmentante area axilas entrepierna codos rodillas cara manchas aclaramiento cosmetologia"},
+    {"title": "Ampolleta de PDRN de salmón (Cosmetología)", "category": "cosmetologia", "url": "servicio-cosmetologia.html#faciales", "badge": "Dérmicos", "price": "$300 MXN", "desc": "Adición regenerativa de ampolleta de PDRN de salmón para potenciar hidratación y luminosidad en tu facial.", "keywords": "ampolleta pdrn salmon adicional facial hidratacion cosmetologia"},
+    {"title": "Desintoxicación iónica de pies", "category": "cosmetologia", "url": "servicio-cosmetologia.html#desintoxicacion-ionica", "badge": "Terapia Alternativa", "price": "$500 MXN", "desc": "Terapia de baño iónico de pies que favorece la relajación, ligereza y eliminación de toxinas.", "keywords": "desintoxicacion ionica pies detox ionico pediluvio bano de pies terapia alternativa bienestar"},
+    # Masajes (11)
+    {"title": "Masaje relajante (cuerpo completo)", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,300 MXN", "desc": "Masaje de cuerpo completo enfocado en liberar estrés, calmar el sistema nervioso y brindar descanso profundo.", "keywords": "masaje relajante cuerpo completo estres descanso masoterapia spa"},
+    {"title": "Masaje craneofacial", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$800 MXN", "desc": "Relajación profunda en cabeza, rostro y cuello para aliviar tensión, dolor de cabeza y fatiga acumulada.", "keywords": "masaje craneofacial cabeza cuello rostro relajacion profunda estres masoterapia"},
+    {"title": "Masaje linfático", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,300 MXN", "desc": "Drenaje linfático manual que favorece la eliminación de toxinas y reduce la retención de líquidos.", "keywords": "masaje linfatico drenaje linfatico eliminacion toxinas retencion liquidos hinchazon"},
+    {"title": "Masaje linfático brasileño", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,500 MXN", "desc": "Técnica brasileña de drenaje que favorece el retorno linfático, desinflama y estiliza visualmente el contorno.", "keywords": "masaje linfatico brasileno drenaje brasileno retorno linfatico desinflamar moldeo"},
+    {"title": "Masaje con piedras calientes", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,300 MXN", "desc": "Terapia térmica con piedras volcánicas que favorece el bienestar físico y emocional y derrite tensiones.", "keywords": "masaje piedras calientes bienestar fisico emocional relajacion spa"},
+    {"title": "Masaje sueco", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,300 MXN", "desc": "Masaje clásico con estiramiento muscular suave para mejorar la circulación, flexibilidad y alivio general.", "keywords": "masaje sueco estiramiento circulacion relajacion masoterapia"},
+    {"title": "Masaje descontracturante", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,300 MXN", "desc": "Maniobras firmes enfocadas en liberar la tensión muscular profunda, nudos y sobrecargas en espalda y cuello.", "keywords": "masaje descontracturante tension muscular contracturas espalda cuello dolor masoterapia"},
+    {"title": "Masaje deportivo", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$600 MXN", "desc": "Protocolo dirigido a favorecer la recuperación muscular antes o después del entrenamiento físico intenso.", "keywords": "masaje deportivo recuperacion muscular ejercicio gym atletas masoterapia"},
+    {"title": "Masaje velo de novia", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,500 MXN", "desc": "Ritual corporal con exfoliación profunda y nutrición de seda diseñado especialmente para novias y ocasiones especiales.", "keywords": "masaje velo de novia novias boda exfoliacion profunda piel suave spa"},
+    {"title": "Masaje gota de lluvia", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,100 MXN", "desc": "Terapia aromática en espalda y pies enfocada en el bienestar integral y descanso muscular profundo.", "keywords": "masaje gota de lluvia aromaterapia aceites esenciales bienestar descanso muscular"},
+    {"title": "Masaje post quirúrgico", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masajes", "badge": "Masajes", "price": "$1,300 MXN", "desc": "Drenaje y maniobras especializadas que favorecen la recuperación, desinflamación y comodidad después de cirugía.", "keywords": "masaje post quirurgico postoperatorio cirugia drenaje recuperacion desinflamacion"},
+    # Corporales Cosmetología (7)
+    {"title": "Cavitación", "category": "cosmetologia", "url": "servicio-cosmetologia.html#cavitacion", "badge": "Corporales", "price": "$500 MXN", "pack": "Paq. 6 ses. $2,500 MXN", "desc": "Ultrasonido estético no invasivo enfocado en eliminar grasa localizada y reducir medidas sin agujas.", "keywords": "cavitacion grasa localizada ultrasonido medidas abdomen cintura piernas corporal"},
+    {"title": "Radiofrecuencia corporal", "category": "cosmetologia", "url": "servicio-cosmetologia.html#radiofrecuencia-corporal", "badge": "Corporales", "price": "$500 MXN", "pack": "Paq. 6 ses. $2,500 MXN", "desc": "Ayuda a producir colágeno y elastina con efecto reafirmante en abdomen, brazos, piernas o zonas con flacidez.", "keywords": "radiofrecuencia corporal rf flacidez firmeza colageno elastina reafirmante"},
+    {"title": "Masaje reductivo", "category": "cosmetologia", "url": "servicio-cosmetologia.html#masaje-reductivo", "badge": "Corporales", "price": "$1,200 MXN", "pack": "Paq. 6 ses. $6,700 MXN", "desc": "Cavitación, vacumterapia, radiofrecuencia, masaje manual y bombeo linfático para estilizar medidas.", "keywords": "masaje reductivo cavitacion vacumterapia radiofrecuencia bombeo linfatico medidas abdomen cintura"},
+    {"title": "Masaje reductivo + levantamiento de glúteos", "category": "cosmetologia", "url": "servicio-cosmetologia.html#levantamiento-gluteos", "badge": "Corporales", "price": "$1,600 MXN", "pack": "Paq. 6 ses. $9,000 MXN", "desc": "Cavitación, vacumterapia, lipoláser, radiofrecuencia, masaje manual y bombeo linfático para moldear y elevar glúteos.", "keywords": "masaje reductivo levantamiento de gluteos lipolaser vacumterapia pompis tonificacion corporal"},
+    {"title": "Masaje reductivo + levantamiento de glúteos + Cintura perfecta", "category": "cosmetologia", "url": "servicio-cosmetologia.html#corporales", "badge": "Corporales", "price": "$2,500 MXN", "pack": "Paq. 6 ses. $14,000 MXN", "desc": "Protocolo integral con cavitación, vacumterapia, lipoláser, radiofrecuencia, masaje manual y bombeo linfático.", "keywords": "masaje reductivo levantamiento gluteos cintura perfecta lipolaser combo corporal silueta"},
+    {"title": "Levantamiento de glúteo + anti celulítico", "category": "cosmetologia", "url": "servicio-cosmetologia.html#anti-celulitico", "badge": "Corporales", "price": "$1,200 MXN", "pack": "Paq. 6 ses. $6,700 MXN", "desc": "Cavitación, vacumterapia, lipoláser, radiofrecuencia, masaje manual y bombeo linfático contra piel de naranja.", "keywords": "levantamiento gluteo anti celulitico celulitis piel de naranja vacumterapia lipolaser muslos"},
+    {"title": "Cintura perfecta", "category": "cosmetologia", "url": "servicio-cosmetologia.html#cintura-perfecta", "badge": "Corporales", "price": "$900 MXN", "pack": "Paq. 6 ses. $4,900 MXN", "desc": "Cavitación, radiofrecuencia, lipoláser, masaje manual, bombeo linfático y vacumterapia para definir la cintura.", "keywords": "cintura perfecta afinar cintura moldeo lipolaser vacumterapia abdomen silueta"},
 
     # --- Sueroterapia IV (4) ---
-    {"title": "Sueroterapia NAD+", "category": "sueroterapia", "url": "sueroterapia.html#nad", "badge": "Longevidad Celular", "desc": "Coenzima intravenosa para energía mitocondrial, claridad mental y reparación celular/ADN.", "keywords": "suero nad nad+ sueroterapia iv longevidad energia antiedad claridad mental vitaminas"},
-    {"title": "Sueroterapia Glutatión", "category": "sueroterapia", "url": "sueroterapia.html#glutation", "badge": "Detox y Piel", "desc": "Antioxidante maestro para detox hepático y luminosidad uniforme de la piel desde adentro.", "keywords": "suero glutation sueroterapia iv antioxidante detox higado piel luminosa manchas"},
-    {"title": "Sueroterapia Power Boost", "category": "sueroterapia", "url": "sueroterapia.html#power-boost", "badge": "Energía y Defensas", "desc": "Multivitamínico energético ideal para rendimiento deportivo, laboral y alergias estacionales.", "keywords": "suero power boost energia vitaminas cansancio deporte alergias defensas sueroterapia iv"},
-    {"title": "Megadosis Vitamina C", "category": "sueroterapia", "url": "sueroterapia.html#vitamina-c", "badge": "Inmunidad y Colágeno", "desc": "Infusión antioxidante de alta concentración para sistema inmune y síntesis natural de colágeno.", "keywords": "megadosis vitamina c suero vitamina c inmunidad defensas colageno antioxidante sueroterapia iv"},
+    {"title": "Sueroterapia Glutatión", "category": "sueroterapia", "url": "sueroterapia.html#glutation", "badge": "Prevención y Salud", "price": "$1,800 MXN", "desc": "Favorece la desintoxicación del hígado, actúa como potente antioxidante y contribuye al rejuvenecimiento de la piel.", "keywords": "suero glutation sueroterapia iv antioxidante detox higado piel luminosa manchas"},
+    {"title": "Megadosis Vitamina C", "category": "sueroterapia", "url": "sueroterapia.html#vitamina-c", "badge": "Prevención y Salud", "price": "$1,900 MXN", "desc": "Fortalece el sistema inmunológico ofreciendo defensa adicional contra enfermedades y virus como potente antioxidante.", "keywords": "megadosis vitamina c suero vitamina c inmunidad defensas colageno antioxidante sueroterapia iv"},
+    {"title": "Sueroterapia Power Boost", "category": "sueroterapia", "url": "sueroterapia.html#power-boost", "badge": "Energía", "price": "$1,900 MXN", "desc": "Multivitamínico intravenoso que impulsa tu energía, favorece la regeneración neuronal y ayuda a aliviar alergias.", "keywords": "suero power boost energia multivitaminico cansancio deporte alergias regeneracion neuronal sueroterapia iv"},
+    {"title": "Sueroterapia NAD+", "category": "sueroterapia", "url": "sueroterapia.html#nad", "badge": "Longevidad Celular", "price": "$2,300 MXN", "desc": "Mejora la energía y la función cognitiva, favorece la reparación de tejidos y promueve un rejuvenecimiento integral.", "keywords": "suero nad nad+ sueroterapia iv longevidad energia antiedad funcion cognitiva reparacion tejidos"},
+
+    # --- Paquetes Especiales (3) ---
+    {"title": "Paquete DUO TENSOR (Ultraformer + Láser CO2 fraccionado)", "category": "paquetes", "url": "servicio-aparatologia.html#hifu", "badge": "Paquete Oficial", "price": "$7,100 MXN", "desc": "Rejuvenecimiento intensivo combinado que ayuda a mejorar la firmeza, textura y apariencia general de la piel.", "keywords": "paquete duo tensor ultraformer hifu laser co2 fraccionado rejuvenecimiento firmeza promocion"},
+    {"title": "Paquete POST QUIRÚRGICO (Masaje + Cámara Hiperbárica)", "category": "paquetes", "url": "servicio-aparatologia.html#camara-hiperbarica", "badge": "6 Sesiones", "price": "$12,000 MXN", "desc": "Plan de 6 sesiones diseñado para favorecer el bienestar, disminuir la inflamación y complementar cuidados postoperatorios.", "keywords": "paquete post quirurgico masaje camara hiperbarica 6 sesiones postoperatorio cirugia recuperacion inflamacion"},
+    {"title": "Paquete HOLLYWOOD HYDRA GLOW (Hollywood Peel + Hydrafacial)", "category": "paquetes", "url": "servicio-aparatologia.html#hollywood-peel", "badge": "Paquete Oficial", "price": "$3,900 MXN", "desc": "Protocolo combinado enfocado en limpiar, hidratar y revitalizar la piel para lograr una apariencia más luminosa y uniforme.", "keywords": "paquete hollywood hydra glow hollywood peel hydrafacial facial hidratante luminosidad brillo evento"},
 ]
 
 SITE_PAGES_INDEX = [
-    {"title": "Quiénes Somos y Equipo Médico", "url": "conocenos.html", "tag": "Equipo · Clínica", "desc": "Conoce a la Dra. Stephanie Flores (Céd. Prof. 11777648), Sherline González, Sherlyn Carballo, Karen Rangel, Lic. Mónica Casillas y Sara Aguirre.", "keywords": "doctores doctora doctoras medico medicos especialistas equipo quienes somos conocenos stephanie flores sherline gonzalez sherlyn carballo karen rangel monica casillas sara aguirre cosmetologa cosmiatra enfermera masajista masoterapeuta asesora cedula 11777648 cofepris historia"},
+    {"title": "Quiénes Somos, Organigrama y Equipo", "url": "conocenos.html", "tag": "Equipo · Clínica", "desc": "Conoce a nuestra directora Lic. Mónica Casillas, Dra. Stephanie Flores (Médico Estético · Céd. 11777648), Sherlyne González, Sherlyn Carballo, Karen Rangel y Sara Aguirre.", "keywords": "doctores doctora doctoras directora organigrama medico medicos especialistas equipo quienes somos conocenos monica casillas stephanie flores sherlyne sherline gonzalez sherlyn carballo karen rangel sara aguirre cosmetologa cosmiatra enfermera masajista masoterapeuta recepcionista cedula 11777648 cofepris historia"},
     {"title": "Nuestras Instalaciones (Consultorio 101)", "url": "conocenos.html#instalaciones", "tag": "Clínica · 7 Fotos", "desc": "Recorrido fotográfico por recepción, sala de espera, consultorio de valoración y nuestras cabinas en Torre Norte, Piso 1.", "keywords": "instalaciones cabinas recepcion consultorio 101 sala de espera fotos clinica torre norte piso 1 sueroterapia masajes cosmetologia"},
     {"title": "Ubicación, Horarios y Contacto", "url": "contacto.html", "tag": "Zona Río · Mapa", "desc": "Torre Norte, Av. Diego Rivera 2351, Piso 1, Consultorio 101, Tijuana. Lun–Vie 9–7, Sáb 9–6. Tel. +52 663 206 1157.", "keywords": "ubicacion direccion consultorio 101 torre norte piso 1 zona rio tijuana horario horarios mapa garita san ysidro otay aeropuerto telefono whatsapp cita agendar contacto como llegar estacionamiento"},
-    {"title": "Calculadora de Paquetes y Ahorro", "url": "index.html#calculadora-paquetes", "tag": "Precios · Paquetes", "desc": "Cotiza tu paquete combinado en segundos, revisa descuentos y compara ahorro frente a San Diego y cirugía.", "keywords": "precios precio costo costos cuanto cuesta paquetes paquete descuento descuentos promociones ahorro calculadora cotizar presupuesto san diego"},
-    {"title": "Simulador Facial Interactivo", "url": "index.html#simulador-facial", "tag": "Interactivo", "desc": "Haz clic en 7 zonas del rostro para descubrir qué tratamiento te conviene y qué pasa si lo postergas.", "keywords": "simulador rostro cara zonas diagnostico interactivo mapa facial que necesito"},
+    {"title": "Calculadora de Paquetes y Ahorro", "url": "index.html#calculadora-paquetes", "tag": "Precios · Paquetes", "desc": "Cotiza tu paquete combinado en segundos con precios oficiales MXN y compara tu ahorro frente a San Diego y cirugía.", "keywords": "precios precio costo costos cuanto cuesta paquetes paquete descuento descuentos promociones ahorro calculadora cotizar presupuesto san diego tarifas"},
+    {"title": "Simulador Facial Interactivo", "url": "index.html#simulador-facial", "tag": "Interactivo", "desc": "Haz clic en 7 zonas del rostro para descubrir qué tratamiento te conviene, precios oficiales y casos reales.", "keywords": "simulador rostro cara zonas diagnostico interactivo mapa facial que necesito"},
     {"title": "Galería de Antes y Después (55+ Casos)", "url": "antes-y-despues.html", "tag": "Resultados Reales", "desc": "Comparador interactivo deslizable y 7 álbumes completos de casos reales realizados en Nara Med Spa.", "keywords": "antes despues resultados fotos casos galeria albumes evidencia comparador reales"},
-    {"title": "Catálogo Completo de Servicios (57)", "url": "servicios.html", "tag": "Todos los Servicios", "desc": "Buscador y filtros por categoría para explorar los 57 tratamientos vigentes de Medicina Estética, Aparatología, Cosmetología y Sueroterapia.", "keywords": "servicios servicio tratamientos tratamiento catalogo lista completa todos menu"},
-    {"title": "Cosmetología Clínica (Subpágina)", "url": "servicio-cosmetologia.html", "tag": "Categoría", "desc": "Faciales personalizados, microdermoabrasión, cavitación, radiofrecuencia corporal, masajes y moldeo con Sherline González.", "keywords": "cosmetologia cosmiatria faciales limpieza facial masajes reductivo cavitacion gluteos cintura celulitis sherline"},
-    {"title": "Aparatología Médica Avanzada (Subpágina)", "url": "servicio-aparatologia.html", "tag": "Categoría", "desc": "Ultraformer HIFU, Láser CO2, Picoláser, Endoláser, Cámara Hiperbárica, RF, Hollywood Peel, IPL, Microneedling y Soprano Titanium.", "keywords": "aparatologia tecnologia medica equipos laser hifu co2 picolaser endolaser hiperbarica soprano ipl"},
-    {"title": "Sueroterapia IV Destacada (4 Fórmulas)", "url": "sueroterapia.html", "tag": "Servicio Estrella", "desc": "Infusiones intravenosas personalizadas de NAD+, Glutatión, Power Boost y Megadosis de Vitamina C.", "keywords": "sueroterapia sueros suero iv intravenosa vitaminoterapia nad glutation power boost vitamina c karen"},
+    {"title": "Catálogo Completo y Lista de Precios (82)", "url": "servicios.html", "tag": "Lista de Precios", "desc": "Explora los 82 servicios, tarifas oficiales en MXN y paquetes de Medicina Estética, Aparatología, Cosmetología y Sueroterapia.", "keywords": "servicios servicio tratamientos tratamiento catalogo lista de precios precios tarifas lista completa todos menu paquetes"},
+    {"title": "Cosmetología Clínica (Subpágina)", "url": "servicio-cosmetologia.html", "tag": "Categoría", "desc": "Faciales, microdermoabrasión, masajes, cavitación, radiofrecuencia corporal y moldeo con Sherlyne González y Sherlyn Carballo.", "keywords": "cosmetologia cosmiatria faciales limpieza facial masajes reductivo cavitacion gluteos cintura celulitis sherlyne sherline sherlyn"},
+    {"title": "Aparatología Médica Avanzada (Subpágina)", "url": "servicio-aparatologia.html", "tag": "Categoría", "desc": "Ultraformer HIFU, Láser CO2, Picoláser, Endoláser, Cámara Hiperbárica, RF, Mesoterapia, Hollywood Peel, IPL, Microneedling y Soprano.", "keywords": "aparatologia tecnologia medica equipos laser hifu co2 picolaser endolaser hiperbarica soprano ipl mesoterapia"},
+    {"title": "Sueroterapia IV Destacada (4 Fórmulas)", "url": "sueroterapia.html", "tag": "Servicio Estrella", "desc": "Infusiones intravenosas personalizadas de Glutatión ($1,800), Vitamina C ($1,900), Power Boost ($1,900) y NAD+ ($2,300).", "keywords": "sueroterapia sueros suero iv intravenosa vitaminoterapia nad glutation power boost vitamina c karen"},
     {"title": "Blog de Medicina Estética", "url": "blog.html", "tag": "Guías Médicas", "desc": "Artículos educativos sobre ADN de salmón (PDRN), labios con ácido hialurónico, rinomodelación y toxina botulínica.", "keywords": "blog articulos guias informacion aprender preguntas dudas pdrn labios rinomodelacion botox"},
     {"title": "Diagnóstico Técnico y SEO del Sitio Actual", "url": "auditoria.html", "tag": "Auditoría", "desc": "Reporte técnico y de oportunidades de mejora sobre naramedspa.com.", "keywords": "auditoria diagnostico reporte seo tecnico mejoras"},
 ]
@@ -2268,8 +2455,10 @@ SEARCH_INDEX_PAYLOAD = {
             "title": s["title"],
             "url": s["url"],
             "tag": CAT_LABEL_MAP[s["category"]],
+            "price": s.get("price", ""),
+            "pack": s.get("pack", ""),
             "desc": s["desc"],
-            "keywords": f"{s['keywords']} {s['badge']} {CAT_LABEL_MAP[s['category']]}",
+            "keywords": f"{s['keywords']} {s['badge']} {CAT_LABEL_MAP[s['category']]} {s.get('price', '')}",
         }
         for s in SERVICE_CATALOG
     ],
@@ -2374,9 +2563,12 @@ SEARCH_SCRIPT_TEMPLATE = r"""  <script>
             <a class="nara-search-item" href="${esc(it.url)}">
               <div class="nara-search-item-main">
                 <span class="nara-search-item-title">${esc(it.title)}</span>
-                <span class="nara-search-item-desc">${esc(it.desc)}</span>
+                <span class="nara-search-item-desc">${esc(it.desc)}${it.pack ? ' · ' + esc(it.pack) : ''}</span>
               </div>
-              <span class="nara-search-item-tag">${esc(it.tag)}</span>
+              <div class="nara-search-item-meta">
+                ${it.price ? `<span class="nara-search-item-price">${esc(it.price)}</span>` : ''}
+                <span class="nara-search-item-tag">${esc(it.tag)}</span>
+              </div>
             </a>
           </li>
         `).join('');
@@ -2402,9 +2594,9 @@ SEARCH_SCRIPT_TEMPLATE = r"""  <script>
             <div class="nara-search-group">
               <div class="nara-search-group-title"><span>Accesos rápidos</span><span>4</span></div>
               <ul class="nara-search-list">
-                <li><a class="nara-search-item" href="servicios.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Catálogo Completo de Servicios (57)</span><span class="nara-search-item-desc">Explora y filtra todos los tratamientos vigentes en un solo lugar.</span></div><span class="nara-search-item-tag">Catálogo</span></a></li>
-                <li><a class="nara-search-item" href="conocenos.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Quiénes Somos y Equipo Médico</span><span class="nara-search-item-desc">Dra. Stephanie Flores, especialistas certificadas y nuestras 7 instalaciones.</span></div><span class="nara-search-item-tag">Equipo</span></a></li>
-                <li><a class="nara-search-item" href="index.html#calculadora-paquetes"><div class="nara-search-item-main"><span class="nara-search-item-title">Calculadora de Paquetes y Ahorro</span><span class="nara-search-item-desc">Combina procedimientos y calcula tu ahorro estimado.</span></div><span class="nara-search-item-tag">Precios</span></a></li>
+                <li><a class="nara-search-item" href="servicios.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Catálogo Completo y Lista de Precios (82)</span><span class="nara-search-item-desc">Explora y filtra los 82 servicios y tarifas oficiales en MXN.</span></div><span class="nara-search-item-tag">Precios</span></a></li>
+                <li><a class="nara-search-item" href="conocenos.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Quiénes Somos, Organigrama y Equipo</span><span class="nara-search-item-desc">Lic. Mónica Casillas (Directora), Dra. Stephanie Flores, especialistas y 7 instalaciones.</span></div><span class="nara-search-item-tag">Equipo</span></a></li>
+                <li><a class="nara-search-item" href="index.html#calculadora-paquetes"><div class="nara-search-item-main"><span class="nara-search-item-title">Calculadora de Paquetes y Ahorro</span><span class="nara-search-item-desc">Combina procedimientos con precios oficiales y calcula tu ahorro.</span></div><span class="nara-search-item-tag">Paquetes</span></a></li>
                 <li><a class="nara-search-item" href="contacto.html"><div class="nara-search-item-main"><span class="nara-search-item-title">Ubicación, Horarios y Contacto</span><span class="nara-search-item-desc">Torre Norte, Piso 1, Consultorio 101 · Zona Río, Tijuana.</span></div><span class="nara-search-item-tag">Mapa</span></a></li>
               </ul>
             </div>
@@ -2419,7 +2611,7 @@ SEARCH_SCRIPT_TEMPLATE = r"""  <script>
               <strong style="display:block;color:#2A2220;margin-bottom:6px;">No encontramos coincidencias exactas para «${esc(query)}»</strong>
               <p style="font-size:0.84rem;margin-bottom:14px;">Prueba con términos como <em>botox, verrugas, doctores, cosmetología, picoláser, labios</em> o <em>precios</em>.</p>
               <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-                <a href="servicios.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.8rem;">Explorar los 57 Servicios</a>
+                <a href="servicios.html" class="btn btn-outline" style="padding:8px 16px;font-size:0.8rem;">Ver Lista de 82 Servicios</a>
                 <a href="${esc(wa)}" target="_blank" rel="noopener" class="btn btn-gold" style="padding:8px 16px;font-size:0.8rem;">Preguntar por WhatsApp →</a>
               </div>
             </div>
@@ -2428,7 +2620,7 @@ SEARCH_SCRIPT_TEMPLATE = r"""  <script>
 
         // Priorizar Páginas / Equipo cuando la búsqueda es claramente de navegación/equipo; si no, Tratamientos primero.
         const qNorm = norm(query);
-        const pageFirst = /\b(doctor|doctores|doctora|doctoras|medico|medicos|especialista|especialistas|equipo|quienes|conocenos|stephanie|sherline|sherlyn|karen|monica|sara|instalaciones|cabinas|recepcion|ubicacion|direccion|horario|mapa|garita|telefono|cita|agendar|precios|costo|paquetes|calculadora|simulador|antes|despues|resultados|fotos|catalogo|servicios)\b/.test(qNorm);
+        const pageFirst = /\b(doctor|doctores|doctora|doctoras|directora|organigrama|medico|medicos|especialista|especialistas|equipo|quienes|conocenos|stephanie|sherlyne|sherline|sherlyn|karen|monica|sara|recepcionista|instalaciones|cabinas|recepcion|ubicacion|direccion|horario|mapa|garita|telefono|cita|agendar|precios|precio|tarifas|costo|paquetes|calculadora|simulador|antes|despues|resultados|fotos|catalogo|servicios)\b/.test(qNorm);
         const gPages = renderGroupHtml('Páginas / Equipo', res.pages);
         const gTreats = renderGroupHtml('Tratamientos', res.treatments);
         return pageFirst ? (gPages + gTreats) : (gTreats + gPages);
@@ -2688,7 +2880,7 @@ HOME_BODY = f"""
           <div style="display:flex;align-items:center;gap:12px;">
             <img src="assets/img/equipo-dra-stephanie.webp" alt="Dra. Stephanie Flores" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid var(--gold);" />
             <div>
-              <strong style="display:block;font-size:0.95rem;">Dra. Stephanie Flores · Directora Médica</strong>
+              <strong style="display:block;font-size:0.95rem;">Dra. Stephanie Flores · Médico Estético</strong>
               <span style="font-size:0.78rem;color:var(--gold-light);">Maestría en Medicina Estética y Regenerativa · Céd. 11777648</span>
             </div>
           </div>
@@ -2707,7 +2899,7 @@ HOME_BODY = f"""
           <input type="search" id="homeSearchInput" placeholder="¿Qué buscas hoy? Ej.: verrugas, botox, labios, doctores, cosmetología, picoláser, precios…" autocomplete="off" aria-label="Buscar tratamientos, doctores o información en Nara Med Spa" />
           <button type="button" id="homeSearchClear" class="home-search-clear" aria-label="Limpiar búsqueda">✕</button>
         </div>
-        <a href="servicios.html" class="btn btn-gold" style="padding: 13px 22px; font-size: 0.86rem; white-space: nowrap;">Ver Catálogo Completo (57) →</a>
+        <a href="servicios.html" class="btn btn-gold" style="padding: 13px 22px; font-size: 0.86rem; white-space: nowrap;">Ver Lista de Precios y Catálogo (82) →</a>
       </div>
       <div class="home-search-chips">
         <span class="home-search-chips-label">Búsquedas rápidas:</span>
@@ -2788,7 +2980,7 @@ HOME_BODY = f"""
               <img id="fzImg" src="https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Toxina.png" alt="Resultado real de la zona seleccionada" style="width:88px;height:88px;border-radius:12px;object-fit:cover;" />
               <div style="flex:1;">
                 <strong style="font-size:0.88rem;display:block;color:var(--text-main);">Evidencia Real en Nara Med Spa</strong>
-                <span id="fzPriceHint" style="font-size:0.82rem;color:var(--rose-deep);font-weight:700;display:block;margin:2px 0 6px;">Inversión estimada: $3,200 – $4,800 MXN (vs. $650 USD en San Diego)</span>
+                <span id="fzPriceHint" style="font-size:0.82rem;color:var(--rose-deep);font-weight:700;display:block;margin:2px 0 6px;">Precio oficial: Toxina Botulínica (Otesaly) $3,200 MXN (vs. ~$650 USD en San Diego)</span>
                 <button type="button" id="fzAlbumBtn" class="btn btn-outline" style="padding:6px 14px;font-size:0.76rem;" onclick="openAlbumModal('toxina', 0)">Ver Álbum Completo de Esta Zona →</button>
               </div>
             </div>
@@ -2844,8 +3036,8 @@ HOME_BODY = f"""
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn btn-gold" style="padding:8px 16px;font-size:0.8rem;" onclick="applyPresetPackage(['labios','rino'])">✨ Pack Perfil Perfecto (Labios + Rino)</button>
             <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3);padding:8px 16px;font-size:0.8rem;" onclick="applyPresetPackage(['botox','pdrn','facial'])">🌟 Pack Glow & Rejuvenecimiento</button>
-            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3);padding:8px 16px;font-size:0.8rem;" onclick="applyPresetPackage(['labios','rino','mandibula','botox'])">👑 Full Face Armonización 360°</button>
-            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3);padding:8px 16px;font-size:0.8rem;" onclick="applyPresetPackage(['hifu','suero'])">💎 Lifting sin Agujas + Suero NAD+</button>
+            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3);padding:8px 16px;font-size:0.8rem;" onclick="applyPresetPackage(['labios','mandibula','menton','botox'])">👑 Full Face Armonización 360°</button>
+            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3);padding:8px 16px;font-size:0.8rem;" onclick="applyPresetPackage(['hifu','co2'])">💎 Duo Tensor (HIFU + Láser CO2)</button>
           </div>
         </div>
 
@@ -2853,68 +3045,84 @@ HOME_BODY = f"""
           <div>
             <h3 style="font-size:1.55rem;margin-bottom:14px;color:#fff;">1. Haz clic en los tratamientos que te gustaría realizarte:</h3>
             <div class="treat-toggle-list" id="calcTreatList">
-              <div class="treat-check-card selected" data-id="labios" data-name="Diseño y Aumento de Labios (AH)" data-mxn="4200" data-usd="750" data-surg="35000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">👄 Aumento de Labios (AH)</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$4,200 MXN</span>
+              <div class="treat-check-card selected" data-id="labios" data-name="Aumento de Labios (1 jeringa)" data-mxn="4200" data-usd="750" data-surg="35000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">👄 Aumento de Labios (1 jeringa)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$4,200 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">En San Diego: ~$750 USD ($14,200 MXN)</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Ácido hialurónico e.p.t.q. · En San Diego: ~$750 USD</span>
               </div>
 
-              <div class="treat-check-card selected" data-id="rino" data-name="Rinomodelación sin Cirugía" data-mxn="4800" data-usd="950" data-surg="75000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">👃 Rinomodelación sin Cirugía</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$4,800 MXN</span>
+              <div class="treat-check-card selected" data-id="rino" data-name="Rinomodelación (1 jeringa)" data-mxn="4200" data-usd="950" data-surg="75000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">👃 Rinomodelación (1 jeringa)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$4,200 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">Rinoplastia quirúrgica: +$75,000 MXN</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Sin cirugía · Rinoplastia quirúrgica: +$75,000 MXN</span>
               </div>
 
-              <div class="treat-check-card" data-id="botox" data-name="Toxina Botulínica (Botox 3 Zonas)" data-mxn="3800" data-usd="650" data-surg="45000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">✨ Toxina Botulínica (3 Zonas)</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$3,800 MXN</span>
+              <div class="treat-check-card" data-id="botox" data-name="Toxina Botulínica (Otesaly)" data-mxn="3200" data-usd="650" data-surg="45000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">✨ Toxina Botulínica (Otesaly)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$3,200 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">En San Diego: ~$650 USD ($12,300 MXN)</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">En San Diego: ~$650 USD ($12,350 MXN)</span>
               </div>
 
-              <div class="treat-check-card" data-id="mandibula" data-name="Contorno Mandibular / Mentón" data-mxn="4600" data-usd="850" data-surg="65000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">💎 Marcaje Mandibular / Mentón</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$4,600 MXN</span>
+              <div class="treat-check-card" data-id="mandibula" data-name="Marcaje Mandibular (2 jeringas)" data-mxn="8400" data-usd="1400" data-surg="65000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">💎 Marcaje Mandibular (2 jeringas)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$8,400 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">Implante quirúrgico: +$65,000 MXN</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Contorno mandibular AH e.p.t.q. · Cirugía: +$65,000 MXN</span>
               </div>
 
-              <div class="treat-check-card" data-id="pdrn" data-name="ADN de Salmón (PDRN) / Ojeras" data-mxn="3500" data-usd="600" data-surg="40000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">🧬 ADN de Salmón (PDRN) / Ojeras</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$3,500 MXN</span>
+              <div class="treat-check-card" data-id="menton" data-name="Relleno de Mentón (1 jeringa)" data-mxn="4200" data-usd="750" data-surg="45000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">✨ Relleno de Mentón (1 jeringa)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$4,200 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">Blefaroplastia quirúrgica: +$40,000 MXN</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Proyección inmediata sin implante quirúrgico</span>
               </div>
 
-              <div class="treat-check-card" data-id="hifu" data-name="Ultraformer HIFU / Láser CO2" data-mxn="5500" data-usd="1200" data-surg="95000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">⚡ Ultraformer HIFU / Láser CO2</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$5,500 MXN</span>
+              <div class="treat-check-card" data-id="pdrn" data-name="ADN de Salmón en Ojeras (Pure Eyes)" data-mxn="2500" data-usd="550" data-surg="40000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">🧬 ADN de Salmón en Ojeras (Pure Eyes)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$2,500 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">Lifting quirúrgico: +$95,000 MXN</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Hidratación periocular · Blefaroplastia: +$40,000 MXN</span>
               </div>
 
-              <div class="treat-check-card" data-id="suero" data-name="Sueroterapia IV (NAD+ / Glutatión)" data-mxn="2200" data-usd="380" data-surg="8000" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">💧 Sueroterapia IV (NAD+ / Detox)</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$2,200 MXN</span>
+              <div class="treat-check-card" data-id="hifu" data-name="Ultraformer HIFU (Rostro y Papada)" data-mxn="2500" data-usd="850" data-surg="95000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">⚡ Ultraformer HIFU (Rostro y Papada)</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$2,500 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">En San Diego IV Lounge: ~$380 USD</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Tensado sin agujas · Paquete 3 ses.: $6,900 MXN</span>
               </div>
 
-              <div class="treat-check-card" data-id="facial" data-name="Limpieza Facial Profunda +Valoración" data-mxn="1200" data-usd="220" data-surg="4500" onclick="toggleCalcItem(this)">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:0.93rem;color:#fff;">🌸 Limpieza Facial Clínica</strong>
-                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;">~$1,200 MXN</span>
+              <div class="treat-check-card" data-id="co2" data-name="Láser CO2 Fraccionado" data-mxn="5300" data-usd="1200" data-surg="85000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">🔥 Láser CO2 Fraccionado</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$5,300 MXN</span>
                 </div>
-                <span style="font-size:0.76rem;color:#EAD7D4;">Con cosmetóloga certificada</span>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Renovación dérmica · En San Diego: ~$1,200 USD</span>
+              </div>
+
+              <div class="treat-check-card" data-id="suero" data-name="Sueroterapia NAD+" data-mxn="2300" data-usd="380" data-surg="8000" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">💧 Sueroterapia NAD+</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$2,300 MXN</span>
+                </div>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Energía y longevidad · En San Diego IV Lounge: ~$380 USD</span>
+              </div>
+
+              <div class="treat-check-card" data-id="facial" data-name="Limpieza Facial Básica" data-mxn="1300" data-usd="220" data-surg="4500" onclick="toggleCalcItem(this)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:0.93rem;color:#fff;">🌸 Limpieza Facial Básica</strong>
+                  <span style="color:var(--gold-light);font-weight:800;font-size:0.85rem;white-space:nowrap;">$1,300 MXN</span>
+                </div>
+                <span style="font-size:0.76rem;color:#EAD7D4;">Extracción, alta frecuencia, mascarilla, luz LED y sellado</span>
               </div>
             </div>
           </div>
@@ -2922,24 +3130,24 @@ HOME_BODY = f"""
           <!-- Panel de Resultado Financiero y Beneficio en Tiempo Real -->
           <div class="calc-summary-panel">
             <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold-light);font-weight:800;">✦ Tu Plan Personalizado en Zona Río</span>
-            <h3 class="serif" id="calcCountTitle" style="font-size:1.9rem;margin:4px 0 12px;color:#fff;">2 Tratamientos Seleccionados</h3>
+            <h3 class="serif" id="calcCountTitle" style="font-size:1.9rem;margin:4px 0 12px;color:#fff;">2 Tratamientos en Tu Paquete</h3>
 
             <div id="calcSelectedPills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;"></div>
 
             <div style="background:rgba(0,0,0,0.35);border-radius:16px;padding:18px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.08);">
               <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:#c9bcc0;margin-bottom:6px;">
                 <span>Precio Regular Individual:</span>
-                <span id="calcRegularMxn" style="text-decoration:line-through;">$9,000 MXN</span>
+                <span id="calcRegularMxn" style="text-decoration:line-through;">$8,400 MXN</span>
               </div>
               <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:#6ce09b;font-weight:700;margin-bottom:10px;">
                 <span id="calcDiscountLabel">Beneficio Paquete Nara (12% OFF):</span>
-                <span id="calcDiscountMxn">-$1,080 MXN</span>
+                <span id="calcDiscountMxn">-$1,008 MXN</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);">
                 <span style="font-weight:700;font-size:0.95rem;">Inversión Estimada Nara:</span>
                 <div style="text-align:right;">
-                  <strong id="calcFinalMxn" style="font-size:1.75rem;color:var(--gold-light);display:block;line-height:1;">$7,920 MXN</strong>
-                  <span id="calcFinalUsd" style="font-size:0.78rem;color:#F1E4E2;">Aprox. ~$415 USD · Valoración incluida</span>
+                  <strong id="calcFinalMxn" style="font-size:1.75rem;color:var(--gold-light);display:block;line-height:1;">$7,392 MXN</strong>
+                  <span id="calcFinalUsd" style="font-size:0.78rem;color:#F1E4E2;">Aprox. ~$389 USD · Valoración médica incluida</span>
                 </div>
               </div>
             </div>
@@ -2950,7 +3158,7 @@ HOME_BODY = f"""
                 🇺🇸 <strong>En San Diego pagarías:</strong> <span id="calcSdCost">$1,700 USD (~$32,300 MXN)</span>
               </div>
               <div style="font-size:0.88rem;color:#6ce09b;font-weight:800;">
-                💰 Te ahorras en Nara Tijuana: <span id="calcSdSavings">$24,380 MXN (75% menos)</span>
+                💰 Te ahorras en Nara Tijuana: <span id="calcSdSavings">$24,908 MXN (77% menos)</span>
               </div>
               <div style="font-size:0.77rem;color:#F1E4E2;margin-top:4px;">
                 🏥 Vs. Cirugía plástica (<span id="calcSurgCost">$110,000 MXN</span>): <strong>0 días de hospitalización ni cicatrices</strong>.
@@ -2960,7 +3168,8 @@ HOME_BODY = f"""
             <a id="calcWaBtn" href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20arm%C3%A9%20mi%20paquete%20en%20la%20web%20y%20quiero%20agendar" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;padding:15px;">
               Reservar Este Paquete por WhatsApp →
             </a>
-            <span style="display:block;text-align:center;font-size:0.73rem;color:#E2CFCD;margin-top:8px;">*Precios orientativos sujetos a valoración médica personalizada en consultorio.</span>
+            <a href="servicios.html" style="display:block;text-align:center;font-size:0.82rem;color:var(--gold-light);font-weight:700;margin-top:12px;text-decoration:underline;">Ver Lista Completa de 82 Precios Oficiales y Paquetes →</a>
+            <span style="display:block;text-align:center;font-size:0.73rem;color:#E2CFCD;margin-top:6px;">*Precios de lista oficial en MXN sujetos a cambio sin previo aviso y valoración médica personalizada.</span>
           </div>
         </div>
       </div>
@@ -3150,78 +3359,78 @@ HOME_BODY = f"""
     const FACE_ZONES = {{
       frente: {{
         badge: "Zona 1 · Tercio Superior Facial",
-        title: "Toxina Botulínica (Botox y Baby Botox)",
+        title: "Toxina Botulínica (Otesaly · Botox y Baby Botox)",
         desc: "Relaja selectivamente los músculos de la frente, entrecejo y patas de gallo para eliminar arrugas dinámicas conservando tu expresión natural.",
         doIt: "Piel lisa y descansada en 4 a 7 días; previenes que la piel se quiebre y requieres menos unidades a futuro.",
         skipIt: "Las líneas dinámicas fracturan el colágeno dérmico convirtiéndose en surcos profundos permanentes.",
         img: "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Toxina.png",
-        price: "Inversión estimada: ~$3,800 MXN (vs. $650 USD en San Diego)",
+        price: "Precio oficial: Toxina Botulínica (Otesaly) $3,200 MXN (vs. ~$650 USD en San Diego)",
         album: "toxina",
         page: "servicio-toxina-botulinica.html"
       }},
       ojeras: {{
         badge: "Zona 2 · Contorno Periocular",
-        title: "Corrección de Ojeras y ADN de Salmón (PDRN)",
-        desc: "Rellena el hundimiento del surco lagrimal con ácido hialurónico específico y regenera la piel fina del párpado con polinucleótidos de salmón o Enzimas Periocular.",
+        title: "Corrección de Ojeras y ADN de Salmón (Pure Eyes)",
+        desc: "Rellena el hundimiento del surco lagrimal con ácido hialurónico Redensity, trata bolsas con PB Serum e hidrata profundamente con ADN de salmón (Pure Eyes).",
         doIt: "Eliminas el aspecto de cansancio crónico al instante e iluminas la mirada sin pasar por blefaroplastia.",
         skipIt: "La piel periocular pierde densidad, acentuando la sombra oscura, las bolsas y las líneas finas.",
         img: "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Relleno-de-ojeras.png",
-        price: "Inversión estimada: ~$3,500 – $4,500 MXN (vs. $750 USD en San Diego)",
+        price: "Precios oficiales: Pure Eyes (ADN Salmón) $2,500 · Bolsas $3,200 · Relleno Ojeras (Redensity) $4,700 MXN",
         album: "ojeras",
         page: "servicio-pdrn-rejuvenecimiento.html"
       }},
       nariz: {{
         badge: "Zona 3 · Perfil Nasal",
-        title: "Rinomodelación sin Cirugía",
-        desc: "Rectifica el dorso nasal y eleva la punta en 30 minutos mediante micro-depósitos de ácido hialurónico estructural de alta densidad.",
+        title: "Rinomodelación sin Cirugía (1 Jeringa)",
+        desc: "Rectifica el dorso nasal y eleva la punta en 30 minutos mediante micro-depósitos de ácido hialurónico estructural e.p.t.q.",
         doIt: "Perfil recto y armónico de inmediato en consultorio, sin anestesia general, sin yeso y sin incapacidad.",
         skipIt: "Una rinoplastia quirúrgica cuesta más de $75,000 MXN y requiere semanas de inflamación y reposo.",
         img: "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Rino.png",
-        price: "Inversión estimada: ~$4,800 MXN (Ahorras +85% vs cirugía)",
+        price: "Precio oficial: Rinomodelación (1 jeringa) $4,200 MXN (Ahorras +90% vs. cirugía)",
         album: "rinomodelacion",
         page: "servicio-rinomodelacion.html"
       }},
       pomulos: {{
         badge: "Zona 4 · Tercio Medio y Calidad de Piel",
         title: "Relleno de Pómulos, HIFU y ADN de Salmón",
-        desc: "Reposiciona el soporte de las mejillas disminuyendo el surco nasogeniano y bioestimula el colágeno con Ultraformer HIFU, Hilos PDO o PDRN.",
+        desc: "Reposiciona el soporte de las mejillas disminuyendo el surco nasogeniano y bioestimula el colágeno con Ultraformer HIFU, Hilos PDO, Plejuv, Volassom, JuveLook o Pure Pro.",
         doIt: "Efecto lifting inmediato que levanta el rostro y devuelve luminosidad tipo 'glass skin'.",
         skipIt: "La caída de los compartimentos grasos del pómulo profundiza los surcos nasogenianos y marca la flacidez.",
         img: "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon.png",
-        price: "Inversión estimada: ~$3,500 – $5,500 MXN según protocolo",
+        price: "Precios oficiales: HIFU $2,500 · Pómulos $4,200 · ADN Salmón Facial $4,900 · Bioestimuladores desde $5,600 MXN",
         album: "bioestimulacion",
         page: "servicio-pdrn-rejuvenecimiento.html"
       }},
       labios: {{
         badge: "Zona 5 · Armonía Labial",
-        title: "Aumento, Perfilado e Hidratación de Labios",
+        title: "Aumento, Perfilado e Hidratación de Labios (1 Jeringa)",
         desc: "Define el arco de Cupido, corrige asimetrías e hidrata o proyecta el volumen desde un acabado sutil hasta técnica de Labios Rusos.",
-        doIt: "Labios jugosos, simétricos y definidos al instante con ácido hialurónico biocompatible.",
+        doIt: "Labios jugosos, simétricos y definidos al instante con ácido hialurónico e.p.t.q. biocompatible.",
         skipIt: "Con los años el labio pierde ácido hialurónico natural, adelgazándose y formando líneas verticales ('código de barras').",
         img: "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Labios.png",
-        price: "Inversión estimada: ~$4,200 MXN (vs. $750 USD en San Diego)",
+        price: "Precio oficial: Aumento de Labios (1 jeringa) $4,200 MXN (vs. ~$750 USD en San Diego)",
         album: "labios",
         page: "servicio-labios.html"
       }},
       mandibula: {{
         badge: "Zona 6 · Tercio Inferior y Masetero",
         title: "Contorno Mandibular, Mentón y Alivio de Bruxismo",
-        desc: "Define el ángulo mandibular y proyecta el mentón con ácido hialurónico o afina el rostro cuadrado relajando el músculo masetero con toxina botulínica.",
+        desc: "Define el ángulo mandibular (2 jeringas) y proyecta el mentón (1 jeringa) con ácido hialurónico e.p.t.q., o relaja el músculo masetero con toxina botulínica.",
         doIt: "Rostro estilizado, perfil equilibrado, ocultamiento visual de papada y alivio del dolor por apretar los dientes.",
         skipIt: "El bruxismo desgasta las piezas dentales e hipertrofia el músculo ensanchando la parte baja del rostro.",
         img: "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Marcaje.png",
-        price: "Inversión estimada: ~$4,200 – $4,800 MXN",
+        price: "Precios oficiales: Marcaje Mandibular (2 jeringas) $8,400 · Mentón (1 jeringa) $4,200 · Toxina $3,200 MXN",
         album: "armonizacion",
         page: "servicio-armonizacion-facial.html"
       }},
       cuello: {{
         badge: "Zona 7 · Cuello, Papada y Remodelación Corporal",
         title: "Ultraformer HIFU, Enzimas Lipo-reductoras y Corporal",
-        desc: "Elimina grasa localizada en papada y cuerpo con enzimas recombinantes, tensa la piel del cuello y remodela glúteos sin cirugía.",
+        desc: "Elimina grasa localizada en papada y cuerpo con enzimas PB Serum o péptidos Otesaly, tensa con HIFU y remodela glúteos sin cirugía.",
         doIt: "Reducción progresiva de grasa localizada y tensado dérmico sin liposucción ni tiempos de reposo.",
         skipIt: "La flacidez submentoniana y del cuello suele delatar la edad incluso cuando el rostro luce joven.",
         img: "https://naramedspa.com/wp-content/uploads/2024/10/HIFU2.png",
-        price: "Inversión estimada: ~$2,800 – $5,500 MXN",
+        price: "Precios oficiales: HIFU Papada $2,500 · Enzimas Quemador $3,200 · HIFU Corporal $3,500 · Glúteos $10,300 MXN",
         album: "piel_corporal",
         page: "servicio-piel-corporal.html"
       }}
@@ -3423,6 +3632,10 @@ def build_service_subpage(filename, seo_title, seo_desc, h1, category, lead, alb
     for st in sub_treatments:
         img_pos = st.get("img_pos") or ("center 35%" if st["img"].startswith("assets/img/") else "")
         img_style = f' style="object-position: {img_pos};"' if img_pos else ""
+        price_html = ""
+        if st.get("price"):
+            pack_pill = f" <small>{st['pack']}</small>" if st.get("pack") else ""
+            price_html = f'<div class="subpage-price-pill"><span>{st["price"]}</span>{pack_pill}</div>'
         subs_html += f"""
         <article class="card reveal-up" id="{st['id']}">
           <div class="card-img" style="height:220px;">
@@ -3431,6 +3644,7 @@ def build_service_subpage(filename, seo_title, seo_desc, h1, category, lead, alb
           </div>
           <div class="card-body">
             <h3>{st['name']}</h3>
+            {price_html}
             <p>{st['desc']}</p>
             <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20me%20interesa%20agendar%20cita%20para%20{st['name']}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Cotizar {st['name']} por WhatsApp →</a>
           </div>
@@ -3556,9 +3770,9 @@ build_service_subpage(
     "El relleno de labios, además de aportar volumen, permite perfilar el arco de Cupido, corregir asimetrías, rejuvenecer e hidratar a profundidad. Logra desde un acabado sutil y natural hasta técnica de Labios Rusos.",
     "labios",
     [
-        {"id": "perfilado", "name": "Perfilado e Hidratación Labial Natural", "badge": "Sutil y Armónico", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Relleno-de-labios-sutil.png", "desc": "Ideal para primera vez: define los bordes labiales, corrige resequedad y aporta jugosidad sin cambiar drásticamente el volumen."},
-        {"id": "russian-lips", "name": "Técnica Labios Rusos (Russian Lips)", "badge": "Mayor Proyección", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados-labios-1.png", "desc": "Eleva verticalmente el labio y realza el arco de Cupido logrando labios definidos, simétricos y con volumen elegante."},
-        {"id": "correccion", "name": "Corrección de Asimetrías y Rejuvenecimiento", "badge": "Armonía Facial", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Rellenolabios.png", "desc": "Restaura el soporte perdido en las comisuras y equilibra la proporción entre el labio superior e inferior."},
+        {"id": "perfilado", "name": "Perfilado e Hidratación Labial Natural", "badge": "Sutil y Armónico", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Relleno-de-labios-sutil.png", "desc": "Ideal para primera vez: define los bordes labiales, corrige resequedad y aporta jugosidad sin cambiar drásticamente el volumen."},
+        {"id": "russian-lips", "name": "Técnica Labios Rusos (Russian Lips)", "badge": "Mayor Proyección", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados-labios-1.png", "desc": "Eleva verticalmente el labio y realza el arco de Cupido logrando labios definidos, simétricos y con volumen elegante."},
+        {"id": "correccion", "name": "Corrección de Asimetrías y Rejuvenecimiento", "badge": "Armonía Facial", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Rellenolabios.png", "desc": "Restaura el soporte perdido en las comisuras y equilibra la proporción entre el labio superior e inferior."},
     ],
     video_embed="https://www.youtube.com/embed/0J1jGHoDPcQ",
     video_caption="Observa cómo aplicamos ácido hialurónico de grado médico con anestesia tópica/dental para que tu diseño de labios sea cómodo, seguro y con resultado visible al instante.",
@@ -3578,9 +3792,9 @@ build_service_subpage(
     "Tratamiento médico no invasivo que corrige la forma de la nariz y armoniza tu perfil facial utilizando ácido hialurónico de alta densidad, sin cirugía, sin anestesia general y con resultados inmediatos.",
     "rinomodelacion",
     [
-        {"id": "dorso", "name": "Rectificación de Dorso y Giba Nasal", "badge": "Perfil Recto", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Rino.png", "desc": "Suaviza visualmente el caballete o giba dorsal alineando el puente nasal para un perfil recto y estilizado."},
-        {"id": "punta", "name": "Elevación y Proyección de Punta Nasal", "badge": "Efecto Lifting Nasal", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados-Rino.png", "desc": "Soporte estructural en columela y punta nasal para corregir la caída al sonreír y afinar el perfil."},
-        {"id": "rino-armonizacion", "name": "Perfiloplastia (Nariz + Mentón + Labios)", "badge": "Armonía 360°", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Rino-mujer.png", "desc": "Combina la rinomodelación con proyección de mentón o diseño labial para equilibrar los tres tercios del rostro."},
+        {"id": "dorso", "name": "Rectificación de Dorso y Giba Nasal", "badge": "Perfil Recto", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Rino.png", "desc": "Suaviza visualmente el caballete o giba dorsal alineando el puente nasal para un perfil recto y estilizado."},
+        {"id": "punta", "name": "Elevación y Proyección de Punta Nasal", "badge": "Efecto Lifting Nasal", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados-Rino.png", "desc": "Soporte estructural en columela y punta nasal para corregir la caída al sonreír y afinar el perfil."},
+        {"id": "rino-armonizacion", "name": "Perfiloplastia (Nariz + Mentón + Labios)", "badge": "Armonía 360°", "price": "Desde $4,200 MXN", "pack": "Por jeringa · Cotiza tu plan", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Rino-mujer.png", "desc": "Combina la rinomodelación ($4,200) con proyección de mentón ($4,200) o diseño labial ($4,200) para equilibrar los tres tercios del rostro."},
     ],
     video_embed="https://www.youtube.com/embed/0J1jGHoDPcQ",
     video_caption="La Dra. Stephanie Flores evalúa los ángulos nasofaciales y aplica micro-depósitos de ácido hialurónico estructural logrando cambios inmediatos en menos de 30 minutos.",
@@ -3600,11 +3814,11 @@ build_service_subpage(
     "Conoce el procedimiento médico no invasivo número uno para prevenir arrugas, eliminar líneas de expresión y tratar condiciones funcionales como el bruxismo, la sonrisa gingival y la hiperhidrosis.",
     "toxina",
     [
-        {"id": "lineas", "name": "Líneas de Expresión (Frente, Entrecejo y Patas de Gallo)", "badge": "Rejuvenecimiento", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Toxina.png", "desc": "Relaja temporalmente los músculos faciales para evitar que la piel se pliegue, logrando un rostro descansado y luminoso."},
-        {"id": "baby-botox", "name": "Baby Botox Preventivo", "badge": "Prevención Joven", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Toxina-botulinica-resultado.png", "desc": "Micro-dosis estratégicas ideales a partir de los 23-30 años para prevenir que las líneas dinámicas se conviertan en surcos permanentes."},
-        {"id": "bruxismo", "name": "Tratamiento de Bruxismo (Músculo Masetero)", "badge": "Alivio + Afinamiento Facial", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Bruxismo2-scaled.jpg", "desc": "Libera la tensión mandibular, evita el desgaste dental y dolores de cabeza, y suaviza el efecto de 'cara cuadrada'."},
-        {"id": "sonrisa-gingival", "name": "Corrección de Sonrisa Gingival", "badge": "Armonía al Sonreír", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Sonrisa-gingival-scaled.jpg", "desc": "Disminuye la exposición excesiva de encía superior al sonreír en pocos minutos con resultado natural."},
-        {"id": "hiperhidrosis", "name": "Sudoración Excesiva (Hiperhidrosis)", "badge": "Control de Sudor", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Sudoracion-excesiva-scaled.jpg", "desc": "Bloquea temporalmente la hiperactividad de las glándulas sudoríparas en axilas, palmas o plantas de los pies."},
+        {"id": "lineas", "name": "Líneas de Expresión (Frente, Entrecejo y Patas de Gallo)", "badge": "Rejuvenecimiento", "price": "$3,200 MXN", "pack": "Toxina Otesaly", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Toxina.png", "desc": "Relaja temporalmente los músculos faciales para evitar que la piel se pliegue, logrando un rostro descansado y luminoso."},
+        {"id": "baby-botox", "name": "Baby Botox Preventivo", "badge": "Prevención Joven", "price": "$3,200 MXN", "pack": "Toxina Otesaly", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Toxina-botulinica-resultado.png", "desc": "Micro-dosis estratégicas ideales a partir de los 23-30 años para prevenir que las líneas dinámicas se conviertan en surcos permanentes."},
+        {"id": "bruxismo", "name": "Tratamiento de Bruxismo (Músculo Masetero)", "badge": "Alivio + Afinamiento Facial", "price": "$3,200 MXN", "pack": "Según valoración", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Bruxismo2-scaled.jpg", "desc": "Libera la tensión mandibular, evita el desgaste dental y dolores de cabeza, y suaviza el efecto de 'cara cuadrada'."},
+        {"id": "sonrisa-gingival", "name": "Corrección de Sonrisa Gingival", "badge": "Armonía al Sonreír", "price": "$3,200 MXN", "pack": "Según valoración", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Sonrisa-gingival-scaled.jpg", "desc": "Disminuye la exposición excesiva de encía superior al sonreír en pocos minutos con resultado natural."},
+        {"id": "hiperhidrosis", "name": "Sudoración Excesiva (Hiperhidrosis)", "badge": "Control de Sudor", "price": "$3,200 MXN", "pack": "Según valoración", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Sudoracion-excesiva-scaled.jpg", "desc": "Bloquea temporalmente la hiperactividad de las glándulas sudoríparas en axilas, palmas o plantas de los pies."},
     ],
     video_embed="https://www.youtube.com/embed/9dpRJV1DF_k",
     video_caption="Video clínico sobre la aplicación segura y personalizada de Toxina Botulínica en Nara Med Spa Zona Río.",
@@ -3624,10 +3838,10 @@ build_service_subpage(
     "Equilibra las proporciones de tu rostro tanto en mujeres como en hombres. Definimos el ángulo mandibular, proyectamos el mentón, reposicionamos pómulos y ocultamos la papada sin cirugía.",
     "armonizacion",
     [
-        {"id": "mandibula", "name": "Contorno y Marcaje Mandibular", "badge": "Definición y Adiós Papada", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Marcaje.png", "desc": "Define el borde mandibular y el ángulo gonial con ácido hialurónico o hidroxiapatita de calcio, disimulando la papada."},
-        {"id": "menton", "name": "Relleno y Proyección de Mentón", "badge": "Equilibrio de Perfil", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Armonizacion2.png", "desc": "Corrige el mentón retraído y estiliza el tercio inferior del rostro de forma inmediata y natural."},
-        {"id": "pomulos", "name": "Relleno de Pómulos (Efecto Lifting)", "badge": "Disminuye Surcos", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Lifting-hombre.png", "desc": "Restaura el soporte del tercio medio y disminuye notablemente los surcos nasogenianos."},
-        {"id": "armonizacion-total", "name": "Armonización Facial Full Face", "badge": "Diseño Integral", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Armonizacionfacial2.png", "desc": "Plan personalizado que alinea nariz, labios, pómulos, mentón y mandíbula en perfecta proporción áurea."},
+        {"id": "mandibula", "name": "Contorno y Marcaje Mandibular", "badge": "Definición y Adiós Papada", "price": "$8,400 MXN", "pack": "2 jeringas AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Beforeafter_Marcaje.png", "desc": "Define el borde mandibular y el ángulo gonial con 2 jeringas de ácido hialurónico estructural e.p.t.q., disimulando la papada."},
+        {"id": "menton", "name": "Relleno y Proyección de Mentón", "badge": "Equilibrio de Perfil", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Armonizacion2.png", "desc": "Corrige el mentón retraído y estiliza el tercio inferior del rostro de forma inmediata y natural con 1 jeringa de AH."},
+        {"id": "pomulos", "name": "Relleno de Pómulos (Efecto Lifting)", "badge": "Disminuye Surcos", "price": "$4,200 MXN", "pack": "1 jeringa AH e.p.t.q.", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Lifting-hombre.png", "desc": "Restaura el soporte del tercio medio y disminuye notablemente los surcos nasogenianos."},
+        {"id": "armonizacion-total", "name": "Armonización Facial Full Face", "badge": "Diseño Integral", "price": "Desde $4,200 MXN", "pack": "Plan personalizado", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Armonizacionfacial2.png", "desc": "Plan personalizado que combina contorno mandibular ($8,400), mentón ($4,200), pómulos ($4,200), nariz ($4,200) y labios ($4,200) en proporción áurea."},
     ],
     video_embed="https://www.youtube.com/embed/0J1jGHoDPcQ",
     video_caption="Conoce cómo planeamos una armonización facial respetando las facciones únicas de cada paciente."
@@ -3642,13 +3856,13 @@ build_service_subpage(
     "Estimula la producción natural de colágeno y regenera la piel desde nivel celular con polinucleótidos de ADN de salmón, hilos tensores y lisos PDO, bioestimuladores y tratamiento especializado de ojeras y bolsas subpalpebrales.",
     "ojeras",
     [
-        {"id": "pdrn", "name": "ADN de Salmón Facial (PDRN)", "badge": "Regeneración Celular", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon.png", "desc": "Polinucleótidos de alto poder regenerativo que devuelven firmeza, luminosidad, hidratación y elasticidad a la piel."},
-        {"id": "ojeras", "name": "Corrección y Relleno de Ojeras", "badge": "Mirada Descansada", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Relleno-de-ojeras.png", "desc": "Trata hundimientos profundos, bolsas o pigmentación en el párpado inferior e hidrata profundamente."},
-        {"id": "bolsas-subpalpebrales", "name": "Tratamiento de Bolsas Subpalpebrales", "badge": "Descongestión Periocular", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Relleno-de-ojeras2.png", "desc": "Protocolo médico no quirúrgico con enzimas específicas y bioestimulación periocular para desinflamar bolsas debajo de los ojos, tensar la piel fina y devolver frescura a la mirada."},
-        {"id": "pdrn-ojos", "name": "ADN de Salmón y Enzimas en Contorno de Ojos", "badge": "Periocular", "img": "https://naramedspa.com/wp-content/uploads/2025/12/pure-eyes.png", "desc": "Enzimas Specific Periocular y PDRN para líneas finas, antioxidación y unificación del tono del párpado."},
-        {"id": "hilos-pdo", "name": "Levantamiento Facial con Hilos Tensores PDO", "badge": "Lifting sin Cirugía", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO.png", "desc": "Hilos espiculados de tracción mecánica reabsorbibles que reposicionan los tejidos para lograr un efecto lifting inmediato sin quirófano."},
-        {"id": "hilos-lisos", "name": "Revitalizante Facial con Hilos Lisos PDO", "badge": "Colágeno y Redensificación", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO2.png", "desc": "Red de hilos monofilamento reabsorbibles que estimulan la síntesis progresiva de colágeno propio, mejorando la firmeza, densidad y textura cutánea sin aportar volumen extra."},
-        {"id": "colageno", "name": "Bioestimulación de Colágeno y Skinbooster", "badge": "Firmeza y Elasticidad", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Sculptra.png", "desc": "Trata la flacidez facial y restaura la suavidad y nutrición profunda con ácido hialurónico e hidroxiapatita."},
+        {"id": "pdrn", "name": "ADN de Salmón Facial + Hidratación Profunda (Pure Pro)", "badge": "Regeneración Celular", "price": "$4,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon.png", "desc": "Polinucleótidos de alto poder regenerativo (Pure Pro) que devuelven firmeza, luminosidad, hidratación y elasticidad a la piel."},
+        {"id": "ojeras", "name": "Relleno de Ojeras (Ácido Hialurónico – Redensity)", "badge": "Mirada Descansada", "price": "$4,700 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Relleno-de-ojeras.png", "desc": "Corrige hundimientos del surco lagrimal y suaviza la sombra del párpado inferior con ácido hialurónico específico Redensity."},
+        {"id": "bolsas-subpalpebrales", "name": "Bolsas Subpalpebrales (Enzimas – PB Serum)", "badge": "Descongestión Periocular", "price": "$3,200 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Relleno-de-ojeras2.png", "desc": "Protocolo médico no quirúrgico con enzimas PB Serum para desinflamar bolsas debajo de los ojos, tensar la piel fina y devolver frescura a la mirada."},
+        {"id": "pdrn-ojos", "name": "Hidratación Profunda con ADN de Salmón (Pure Eyes)", "badge": "Contorno de Ojos", "price": "$2,500 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/12/pure-eyes.png", "desc": "ADN de salmón específico para ojeras (Pure Eyes) que atenúa líneas finas, hidrata en profundidad y unifica el tono del párpado."},
+        {"id": "hilos-pdo", "name": "Tensado Facial con 4 Hilos PDO", "badge": "Lifting sin Cirugía", "price": "$5,800 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO.png", "desc": "4 hilos espiculados de tracción mecánica reabsorbibles que reposicionan los tejidos para lograr un efecto lifting inmediato sin quirófano."},
+        {"id": "hilos-lisos", "name": "Revitalizante Facial con 5 Hilos Lisos", "badge": "Colágeno y Redensificación", "price": "$1,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Hilos-PDO2.png", "desc": "Red de 5 hilos monofilamento reabsorbibles que estimulan la síntesis progresiva de colágeno propio, mejorando firmeza y textura sin volumen extra."},
+        {"id": "colageno", "name": "Bioestimuladores de Colágeno y Skin Booster", "badge": "Plejuv · Volassom · JuveLook · AIOR 50", "price": "Desde $2,800 MXN", "pack": "AIOR 50 $2,800 · Volassom $5,600 · Plejuv $5,900 · JuveLook $6,700", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Beforeafter_Sculptra.png", "desc": "Combate la flacidez y nutre la dermis en profundidad con Skin Booster AIOR 50 ($2,800), Volassom ($5,600), Plejuv ($5,900) o JuveLook ($6,700)."},
     ]
 )
 
@@ -3661,17 +3875,18 @@ build_service_subpage(
     "Contamos con la tecnología médica más avanzada en Tijuana para tensado facial y corporal, renovación de cicatrices y manchas, oxigenación celular, perfilado láser y depilación definitiva para todo tipo de piel.",
     "bioestimulacion",
     [
-        {"id": "hifu", "name": "Ultraformer (HIFU Facial y Corporal)", "badge": "Ultrasonido Focalizado", "img": "https://naramedspa.com/wp-content/uploads/2024/10/PORTADA1HIFU.png", "desc": "Ultrasonido micro y macrofocalizado de alta frecuencia que estimula colágeno y elastina creando un efecto lifting sin agujas."},
-        {"id": "co2", "name": "Láser CO2 Fraccionado", "badge": "Renovación de Piel", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Laser-co2.png", "desc": "Activa la producción natural de colágeno, suaviza arrugas profundas, cicatrices de acné y mejora la textura y firmeza."},
-        {"id": "picolaser", "name": "Picoláser", "badge": "Manchas y Tatuajes", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados3.png", "desc": "Pulsos ultracortos en picosegundos que fragmentan pigmentos de melasma, manchas solares, marcas post-acné y tatuajes con máxima precisión y mínima recuperación."},
-        {"id": "endolaser", "name": "Endoláser (Perfilado Láser)", "badge": "Tensado Subdérmico", "img": "https://naramedspa.com/wp-content/uploads/2024/10/HIFU2.png", "desc": "Fibra óptica láser mínimamente invasiva que reduce grasa localizada en papada y tercio inferior mientras retrae la piel y estimula colágeno profundo sin cirugía."},
-        {"id": "camara-hiperbarica", "name": "Cámara Hiperbárica", "badge": "Oxigenación Celular", "img": "assets/img/cabina-medicina-estetica.webp", "img_pos": "center 40%", "desc": "Terapia de oxígeno hiperbárico que potencia la regeneración celular, reduce inflamación, acelera la recuperación post-tratamiento y eleva tu energía y luminosidad."},
-        {"id": "rf-facial", "name": "Radiofrecuencia Facial", "badge": "Firmeza y Luminosidad", "img": "https://naramedspa.com/wp-content/uploads/2024/10/HIFU1.png", "desc": "Energía térmica dérmica no invasiva que estimula colágeno y elastina para reafirmar el óvalo facial, suavizar líneas finas y lograr un efecto buena cara inmediato."},
-        {"id": "rf-fraccionada", "name": "Radiofrecuencia Fraccionada en Rostro y Papada", "badge": "Tensado Profundo", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-aPARATOLOGIA.png", "desc": "Remodelación térmica fraccionada que combate flacidez en mejillas, línea mandibular y papada, afina poros dilatados y mejora textura y cicatrices."},
-        {"id": "hollywood-peel", "name": "Hollywood Peel", "badge": "Efecto Glass Skin", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados2.png", "desc": "Peeling láser con carbón activado que limpia poros a profundidad, regula la grasa, ilumina al instante y deja la piel suave y lista para eventos sin tiempo de reposo."},
-        {"id": "ipl", "name": "IPL (Luz Pulsada Intensa)", "badge": "Fotorrejuvenecimiento", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados4.png", "desc": "Fotorrejuvenecimiento médico que atenúa manchas solares, rojeces, rosácea leve y daño solar para recuperar un tono facial uniforme y radiante."},
-        {"id": "microneedling-pdrn", "name": "Microneedling con PDRN de Salmón", "badge": "Regeneración Avanzada", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon-1.png", "desc": "Microcanales dérmicos controlados combinados con polinucleótidos de ADN de salmón (PDRN) para multiplicar la absorción celular, cerrar poros y revitalizar la piel."},
-        {"id": "soprano", "name": "Depilación Láser Tridiodo (Soprano Titanium)", "badge": "Elimina 90% del Vello", "img": "https://naramedspa.com/wp-content/uploads/2025/08/20250812_144522-scaled.jpg", "desc": "Rápido, cómodo y seguro para todo tipo de piel y vello (fino, claro, oscuro o grueso). Previene la foliculitis."},
+        {"id": "hifu", "name": "Ultraformer (HIFU Facial y Corporal)", "badge": "Ultrasonido Focalizado", "price": "Rostro $2,500 · Corporal $3,500 MXN", "pack": "3 ses.: $6,900 / $9,900 · Duo Tensor $7,100", "img": "https://naramedspa.com/wp-content/uploads/2024/10/PORTADA1HIFU.png", "desc": "Ultrasonido micro y macrofocalizado de alta frecuencia que estimula colágeno y elastina creando un efecto lifting sin agujas."},
+        {"id": "co2", "name": "Láser CO2 Fraccionado", "badge": "Renovación de Piel", "price": "$5,300 MXN", "pack": "Paq. Duo Tensor (HIFU + CO2): $7,100", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Laser-co2.png", "desc": "Activa la producción natural de colágeno, suaviza arrugas profundas, cicatrices de acné y mejora la textura y firmeza."},
+        {"id": "picolaser", "name": "Picoláser", "badge": "Manchas y Tatuajes", "price": "$1,000* MXN", "pack": "*Precio inicial · Requiere valoración", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados3.png", "desc": "Pulsos ultracortos en picosegundos que fragmentan pigmentos de melasma, manchas solares, marcas post-acné y tatuajes con máxima precisión."},
+        {"id": "endolaser", "name": "Perfilado Láser (Endoláser)", "badge": "Tensado Subdérmico", "price": "$19,000* MXN", "pack": "*Precio inicial · Valoración previa", "img": "https://naramedspa.com/wp-content/uploads/2024/10/HIFU2.png", "desc": "Fibra óptica láser mínimamente invasiva que elimina grasa localizada en papada y tercio inferior mientras retrae la piel y estimula colágeno profundo."},
+        {"id": "camara-hiperbarica", "name": "Cámara Hiperbárica", "badge": "Oxigenación Celular", "price": "$1,000 MXN", "pack": "Paq. 5 ses.: $4,200 · Post Quirúrgico 6 ses.: $12,000", "img": "assets/img/cabina-medicina-estetica.webp", "img_pos": "center 40%", "desc": "Terapia de oxígeno hiperbárico que potencia la regeneración celular, reduce inflamación y acelera la recuperación post-tratamiento o postoperatoria."},
+        {"id": "rf-facial", "name": "Radiofrecuencia Facial", "badge": "Firmeza y Luminosidad", "price": "$500 MXN", "pack": "Paq. 3 ses.: $1,200 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/HIFU1.png", "desc": "Energía térmica dérmica no invasiva que ayuda a producir colágeno y elastina para reafirmar el óvalo facial y aportar luminosidad inmediata."},
+        {"id": "rf-fraccionada", "name": "Radiofrecuencia Fraccionada en Rostro y Papada", "badge": "Tensado Profundo", "price": "$2,500 MXN", "pack": "Paq. 3 ses.: $6,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-aPARATOLOGIA.png", "desc": "Remodelación térmica fraccionada que combate flacidez en mejillas, línea mandibular y papada, afina poros dilatados y mejora textura."},
+        {"id": "mesoterapia", "name": "Mesoterapia (PDRN + Mascarilla + Luz LED)", "badge": "Regeneración Facial", "price": "$2,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon.png", "desc": "Aplicación de ampolleta de PDRN de salmón complementada con mascarilla calmante y fototerapia de luz LED para hidratar y revitalizar."},
+        {"id": "hollywood-peel", "name": "Hollywood Peel", "badge": "Efecto Glass Skin", "price": "$2,200 MXN", "pack": "Paq. 3 ses.: $5,700 · Hydra Glow: $3,900", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados2.png", "desc": "Peeling láser con carbón activado que limpia poros a profundidad, regula la grasa, ilumina al instante y deja la piel lista para eventos."},
+        {"id": "ipl", "name": "IPL (Luz Pulsada Intensa – Rostro y Manos)", "badge": "Fotorrejuvenecimiento", "price": "Rostro $3,200 · Manos $2,500 MXN", "pack": "3 ses.: $8,700 / $6,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/08/Resultados4.png", "desc": "Fotorrejuvenecimiento médico que atenúa manchas solares, rojeces y daño solar en rostro o manos para recuperar un tono uniforme."},
+        {"id": "microneedling-pdrn", "name": "Microneedling con PDRN de Salmón", "badge": "Regeneración Avanzada", "price": "$3,000 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/12/REJUVENECIMIENTO-ADN-de-salmon-1.png", "desc": "Microcanales dérmicos controlados combinados con polinucleótidos de ADN de salmón (PDRN) para cerrar poros y revitalizar la piel."},
+        {"id": "soprano", "name": "Depilación Láser Tridiodo (Soprano Titanium)", "badge": "Elimina 90% del Vello", "price": "Zona $300* · Rostro $600 · Cuerpo $2,700", "pack": "6 ses.: Rostro $3,000 · Cuerpo $13,500", "img": "https://naramedspa.com/wp-content/uploads/2025/08/20250812_144522-scaled.jpg", "desc": "Rápido, cómodo y seguro para todo tipo de piel y vello (cuerpo completo, rostro o zona individual). Previene la foliculitis."},
     ],
     video_embed="https://www.youtube.com/embed/DPYDIvv0yNA",
     video_caption="Conoce nuestra aparatología médica en acción dentro de las cabinas de Nara Med Spa en Zona Río."
@@ -3686,14 +3901,14 @@ build_service_subpage(
     "Soluciones médicas sin cirugía para acné activo, manchas difíciles/melasma, remoción de verrugas con Plasma Pen, caída de cabello, aumento de glúteos con ácido hialurónico, eliminación de várices, péptidos Otesaly y control médico de peso con Tirzepatida.",
     "piel_corporal",
     [
-        {"id": "gluteos", "name": "Relleno y Proyección de Glúteos sin Cirugía", "badge": "Ácido Hialurónico Corporal", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png", "desc": "Aumenta el volumen, mejora la proyección y corrige depresiones ('hip dips') en glúteos y caderas sin cirugía."},
-        {"id": "tirzepatida", "name": "Control Médico de Peso (Tirzepatida) y Quemador", "badge": "Reducción de Tallas", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Control-de-peso.png", "desc": "Programa supervisado con Tirzepatida para regular apetito y glucosa, complementado con enzimas lipo-reductoras."},
-        {"id": "peptidos-otesaly", "name": "Péptidos (Quemador de Grasa Otesaly)", "badge": "Reducción Localizada", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Control-de-peso.png", "desc": "Protocolo médico con péptidos biomiméticos y quemador de grasa Otesaly para disolver adiposidad localizada en papada, abdomen, flancos o brazos sin cirugía ni incapacidad."},
-        {"id": "acne", "name": "Control Clínico de Acné y Piel Grasa", "badge": "Enzimas Equilibrium & Multivit", "img": "https://naramedspa.com/wp-content/uploads/2025/09/Control-de-acne.png", "desc": "Renueva la capa superficial, controla brotes de acné, cierra poros dilatados y atenúa marcas post-acné."},
-        {"id": "melasma", "name": "Súper Despigmentante de Melasma y Manchas", "badge": "Enzimas Radiant", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Super-despigmentante.png", "desc": "Trata melasma, lentigo solar, manchas hormonales y pigmentación postinflamatoria en rostro y cuerpo."},
-        {"id": "verrugas", "name": "Verrugas (Plasma Pen)", "badge": "Remoción Precisa", "img": "https://naramedspa.com/wp-content/uploads/2025/09/Captura-de-pantalla-2025-09-17-114025.png", "desc": "Eliminación médica controlada de verrugas, acrocordones y lesiones benignas superficiales mediante tecnología Plasma Pen sin bisturí, sin puntos y con rápida recuperación."},
-        {"id": "varices", "name": "Eliminación de Várices y Anti-Celulitis", "badge": "Piernas Impecables", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-varices.png", "desc": "Elimina arañitas vasculares (telangiectasias) en pocas sesiones y mejora la piel de naranja con protocolo anticelulitis."},
-        {"id": "cuello-manos", "name": "Rejuvenecimiento de Cuello, Manos y Cabello", "badge": "Cuidado Integral", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Bioestimulacion-manos.png", "desc": "Enzimas Specific Hands, tensado y bioestimulación de cuello, y mesoterapia capilar médica contra la caída de cabello."},
+        {"id": "gluteos", "name": "Relleno de Glúteos o Caderas sin Cirugía", "badge": "AH Otesaly · 2 × 20 ml", "price": "$10,300 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png", "desc": "Aumenta el volumen, mejora la proyección y corrige depresiones ('hip dips') en glúteos y caderas con 2 jeringas de 20 ml c/u sin cirugía."},
+        {"id": "tirzepatida", "name": "Control de Peso (Tirzepatida) y Quemador PB Serum", "badge": "Reducción de Tallas", "price": "Tirzepatida $5,500 · Quemador $3,200", "pack": "PB Serum 1 área: $3,200 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Control-de-peso.png", "desc": "Programa supervisado con inyección de Tirzepatida ($5,500) para regular apetito y glucosa, o enzimas lipolíticas PB Serum ($3,200 por área)."},
+        {"id": "peptidos-otesaly", "name": "Péptidos (Quemador de Grasa – Otesaly)", "badge": "5 Sesiones", "price": "$8,500 MXN", "pack": "Plan completo 5 sesiones", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Control-de-peso.png", "desc": "Protocolo médico de 5 sesiones con péptidos biomiméticos quemadores de grasa Otesaly para disolver adiposidad localizada sin cirugía."},
+        {"id": "acne", "name": "Control de Acné y Piel Grasa Facial", "badge": "PB Serum · 5 Sesiones", "price": "$3,700 MXN", "pack": "Equilibrium o Multivit (5 ses.)", "img": "https://naramedspa.com/wp-content/uploads/2025/09/Control-de-acne.png", "desc": "Planes de 5 sesiones con Enzimas PB Serum Equilibrium (acné) o Multivit (piel grasa) para controlar brotes, cerrar poros y renovar textura."},
+        {"id": "melasma", "name": "Melasma (New Melan PRO) y Despigmentante Facial", "badge": "Protocolo Médico", "price": "Melasma $5,200 · Radiant $3,700", "pack": "PB Serum Radiant: 5 sesiones", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Super-despigmentante.png", "desc": "Trata melasma profundo con New Melan PRO ($5,200) y manchas o pigmentación facial con 5 sesiones de Enzimas PB Serum Radiant ($3,700)."},
+        {"id": "verrugas", "name": "Verrugas (Plasma Pen)", "badge": "Remoción Precisa", "price": "$2,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/09/Captura-de-pantalla-2025-09-17-114025.png", "desc": "Eliminación médica controlada de verrugas, acrocordones y lesiones benignas superficiales mediante tecnología Plasma Pen sin bisturí ni puntos."},
+        {"id": "varices", "name": "Eliminación de Várices", "badge": "Piernas Impecables", "price": "$2,100 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-varices.png", "desc": "Elimina arañitas vasculares (telangiectasias) en pocas sesiones devolviendo uniformidad y estética a tus piernas."},
+        {"id": "cuello-manos", "name": "Control Caída de Cabello (Serum – Otesaly)", "badge": "Capilar y Cuidado Integral", "price": "$1,500 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/09/Bioestimulacion-manos.png", "desc": "Aplicación capilar médica con Serum Otesaly para fortalecer el folículo, frenar la caída de cabello y revitalizar la densidad capilar."},
     ],
     video_embed="https://player.vimeo.com/video/1027023903?color=C9A46A&title=0&byline=0&portrait=0",
     video_caption="Video clínico real en Nara Med Spa sobre remodelación corporal, relleno de glúteos sin cirugía y protocolo anticelulitis."
@@ -3704,22 +3919,22 @@ build_service_subpage(
     "Cosmetología Clínica: Limpiezas Faciales, Masajes y Moldeo Corporal en Tijuana | Nara Med Spa",
     "Tratamientos cosmetológicos en Zona Río, Tijuana por Cosmetóloga Cosmiatra certificada: limpiezas faciales profundas, microdermoabrasión, cavitación, masajes reductivos y moldeo corporal.",
     "Cosmetología Clínica: Limpiezas Faciales, Masajes y Tratamientos Corporales",
-    "Cosmetología Terapéutica · Cosmetóloga Cosmiatra Sherline González",
+    "Cosmetología Terapéutica · Cosmetóloga Cosmiatra Sherlyne González",
     "En Nara Med Spa la cosmetología clínica potencia y mantiene los resultados de la medicina estética. Todos nuestros faciales y terapias manuales inician con una valoración profesional de tu piel.",
     "piel_corporal",
     [
-        {"id": "faciales", "name": "Limpiezas Faciales Personalizadas", "badge": "Con Valoración Previa", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Fondo-faciales.png", "desc": "Extracción profunda de impurezas, exfoliación, alta frecuencia, mascarillas específicas e hidratación según tu biotipo cutáneo."},
-        {"id": "microdermoabrasion", "name": "Microdermoabrasión", "badge": "Renovación Cutánea", "img": "assets/img/cabina-cosmetologia.webp", "img_pos": "center 42%", "desc": "Exfoliación mecánica controlada con punta de diamante que retira células muertas, afina poros, suaviza textura y deja la piel luminosa y receptiva a activos."},
-        {"id": "tratamiento-despigmentante", "name": "Tratamiento Despigmentante", "badge": "Tono Uniforme", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Super-despigmentante.png", "desc": "Protocolo cosmiátrico con activos despigmentantes y renovación suave orientado a aclarar manchas superficiales, marcas solares y unificar el tono cutáneo."},
-        {"id": "desintoxicacion-ionica", "name": "Desintoxicación Iónica de Pies", "badge": "Detox y Bienestar", "img": "assets/img/sala-espera-confort.webp", "img_pos": "center 55%", "desc": "Terapia relajante de pediluvio iónico que favorece la sensación de ligereza, estimula el bienestar circulatorio y complementa tus protocolos de cuidado integral."},
-        {"id": "masajes", "name": "Masajes Manuales Terapéuticos y Relajantes", "badge": "Bienestar Físico", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Masaje descontracturante, craneofacial, terapéutico, circulatorio y deportivo realizados por especialista en masoterapia y estética corporal."},
-        {"id": "masaje-reductivo", "name": "Masaje Reductivo", "badge": "Moldeo Manual", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Técnicas manuales vigorosas y drenaje moldeador diseñadas para movilizar tejido adiposo localizado, favorecer la circulación y estilizar medidas corporales."},
-        {"id": "cavitacion", "name": "Cavitación", "badge": "Reducción sin Agujas", "img": "assets/img/cabina-cosmetologia.webp", "img_pos": "center 42%", "desc": "Ultrasonido estético de baja frecuencia no invasivo enfocado en reducir medidas y grasa localizada en abdomen, cintura, brazos y muslos sin dolor."},
-        {"id": "radiofrecuencia-corporal", "name": "Radiofrecuencia Corporal", "badge": "Reafirmación Corporal", "img": "assets/img/cabina-masajes.webp", "img_pos": "center 40%", "desc": "Calor terapéutico controlado que estimula colágeno y elastina en zonas con flacidez corporal, mejorando la firmeza y calidad de la piel en abdomen, brazos y piernas."},
-        {"id": "levantamiento-gluteos", "name": "Levantamiento de Glúteos", "badge": "Tonificación No Invasiva", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteosss.png", "desc": "Protocolo combinado con aparatología estética y maniobras moldeadoras que ayuda a elevar, tonificar y proyectar de forma natural el contorno glúteo sin cirugía."},
-        {"id": "cintura-perfecta", "name": "Cintura Perfecta", "badge": "Definición de Silueta", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png", "desc": "Sesiones personalizadas de moldeo manual y aparatología estética enfocadas en afinar y definir la línea de la cintura armonizando tu silueta."},
-        {"id": "anti-celulitico", "name": "Anti Celulítico", "badge": "Piel Más Lisa", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Celulitis.png", "desc": "Tratamiento corporal drenante y reafirmante que mejora la microcirculación y atenúa visiblemente el aspecto de piel de naranja en muslos y glúteos."},
-        {"id": "corporales", "name": "Tratamientos Corporales No Invasivos", "badge": "Sin Agujas ni Cirugía", "img": "assets/img/cabina-masajes.webp", "img_pos": "center 40%", "desc": "Protocolos moldeadores, drenaje linfático y reafirmación corporal personalizados para estilizar tu figura y potenciar tus resultados médicos."},
+        {"id": "faciales", "name": "Faciales y Limpiezas (Básica, Premium y Especializados)", "badge": "10 Protocolos Faciales", "price": "Desde $600 · Limpieza Básica $1,300", "pack": "Premium $1,600 · Hidratante $2,100", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Fondo-faciales.png", "desc": "Limpieza básica ($1,300), premium con dermaplaning ($1,600), nutritivo ($900), rejuvenecedor ($900), luminoso ($1,200), acné ($1,000), hidratante ($2,100), dermaplaning ($600) y espalda ($900)."},
+        {"id": "microdermoabrasion", "name": "Microdermoabrasión", "badge": "Renovación Cutánea", "price": "$500 MXN", "pack": "Ampolleta PDRN adicional: $300", "img": "assets/img/cabina-cosmetologia.webp", "img_pos": "center 42%", "desc": "Exfoliación mecánica controlada con punta de diamante que retira células muertas, afina poros, suaviza textura y deja la piel luminosa."},
+        {"id": "tratamiento-despigmentante", "name": "Tratamiento Despigmentante por Área", "badge": "Tono Uniforme", "price": "$900 MXN", "pack": "Paq. 3 ses.: $2,500 MXN", "img": "https://naramedspa.com/wp-content/uploads/2025/08/PORTADA-Super-despigmentante.png", "desc": "Microdermoabrasión, peeling, mascarilla y aro de luz por área (axilas, entrepierna, cara, codos o rodillas) para aclarar manchas superficiales."},
+        {"id": "desintoxicacion-ionica", "name": "Desintoxicación Iónica de Pies", "badge": "Terapia Alternativa", "price": "$500 MXN", "img": "assets/img/sala-espera-confort.webp", "img_pos": "center 55%", "desc": "Terapia relajante de baño iónico de pies que favorece la eliminación de toxinas, sensación de ligereza y bienestar integral."},
+        {"id": "masajes", "name": "Masajes Manuales Terapéuticos y Relajantes", "badge": "11 Tipos de Masaje", "price": "Desde $600 · Relajante $1,300", "pack": "Craneofacial $800 · Linfático Brasileño $1,500", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Relajante ($1,300), craneofacial ($800), linfático ($1,300), brasileño ($1,500), piedras calientes ($1,300), sueco ($1,300), descontracturante ($1,300), deportivo ($600), velo de novia ($1,500), gota de lluvia ($1,100) y post quirúrgico ($1,300)."},
+        {"id": "masaje-reductivo", "name": "Masaje Reductivo", "badge": "Moldeo Manual", "price": "$1,200 MXN", "pack": "Paq. 6 ses.: $6,700 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Masajes-fondo.png", "desc": "Cavitación, vacumterapia, radiofrecuencia, masaje manual y bombeo linfático diseñados para movilizar tejido adiposo y estilizar medidas."},
+        {"id": "cavitacion", "name": "Cavitación", "badge": "Reducción sin Agujas", "price": "$500 MXN", "pack": "Paq. 6 ses.: $2,500 MXN", "img": "assets/img/cabina-cosmetologia.webp", "img_pos": "center 42%", "desc": "Ultrasonido estético de baja frecuencia no invasivo enfocado en eliminar grasa localizada en abdomen, cintura, brazos y muslos sin dolor."},
+        {"id": "radiofrecuencia-corporal", "name": "Radiofrecuencia Corporal", "badge": "Reafirmación Corporal", "price": "$500 MXN", "pack": "Paq. 6 ses.: $2,500 MXN", "img": "assets/img/cabina-masajes.webp", "img_pos": "center 40%", "desc": "Calor terapéutico controlado que ayuda a producir colágeno y elastina con efecto reafirmante en abdomen, brazos y piernas."},
+        {"id": "levantamiento-gluteos", "name": "Masaje Reductivo + Levantamiento de Glúteos", "badge": "Tonificación No Invasiva", "price": "$1,600 MXN", "pack": "Paq. 6 ses.: $9,000 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteosss.png", "desc": "Cavitación, vacumterapia, lipoláser, radiofrecuencia, masaje manual y bombeo linfático para elevar y moldear el contorno glúteo sin cirugía."},
+        {"id": "cintura-perfecta", "name": "Cintura Perfecta", "badge": "Definición de Silueta", "price": "$900 MXN", "pack": "Paq. 6 ses.: $4,900 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/RellenoGluteos2-1.png", "desc": "Cavitación, radiofrecuencia, lipoláser, masaje manual, bombeo linfático y vacumterapia enfocados en afinar y definir la cintura."},
+        {"id": "anti-celulitico", "name": "Levantamiento de Glúteo + Anti Celulítico", "badge": "Piel Más Lisa", "price": "$1,200 MXN", "pack": "Paq. 6 ses.: $6,700 MXN", "img": "https://naramedspa.com/wp-content/uploads/2024/10/Celulitis.png", "desc": "Cavitación, vacumterapia, lipoláser, radiofrecuencia, masaje manual y bombeo linfático para atenuar la piel de naranja y tonificar."},
+        {"id": "corporales", "name": "Combo Integral: Reductivo + Glúteos + Cintura", "badge": "Sin Agujas ni Cirugía", "price": "$2,500 MXN", "pack": "Paq. 6 ses.: $14,000 MXN", "img": "assets/img/cabina-masajes.webp", "img_pos": "center 40%", "desc": "Protocolo completo con cavitación, vacumterapia, lipoláser, radiofrecuencia, masaje manual y bombeo linfático para transformar tu silueta."},
     ],
     video_embed="https://www.youtube.com/embed/Fb8hdIoyv0k",
     video_caption="Conoce cómo combinamos protocolos manuales y aparatología cosmetológica para mejorar la textura y firmeza de la piel."
@@ -3910,6 +4125,7 @@ SUERO_BODY = """
           <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana-Nara.jpg" alt="Suero NAD+ en Tijuana Nara Med Spa" /><span class="card-badge">Longevidad y Cerebro</span></div>
           <div class="card-body">
             <h3>1. Sueroterapia NAD+</h3>
+            <div class="subpage-price-pill"><span>$2,300 MXN</span></div>
             <p>Coenzima esencial que impulsa la energía mitocondrial, mejora la claridad mental y función cognitiva, reduce la inflamación sistémica y favorece la reparación celular y del ADN.</p>
             <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20NAD+" target="_blank" rel="noopener" class="btn btn-primary">Agendar Suero NAD+ →</a>
           </div>
@@ -3919,6 +4135,7 @@ SUERO_BODY = """
           <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/closeup-iv-drip-chamber-scaled.jpg" alt="Suero Glutatión en Tijuana" /><span class="card-badge">Detox y Piel Luminosa</span></div>
           <div class="card-body">
             <h3>2. Sueroterapia Glutatión</h3>
+            <div class="subpage-price-pill"><span>$1,800 MXN</span></div>
             <p>El antioxidante maestro del organismo: favorece la desintoxicación profunda del hígado, neutraliza radicales libres y contribuye al rejuvenecimiento y aclarado uniforme de la piel.</p>
             <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20Glutati%C3%B3n" target="_blank" rel="noopener" class="btn btn-primary">Agendar Suero Glutatión →</a>
           </div>
@@ -3928,6 +4145,7 @@ SUERO_BODY = """
           <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/girl-doing-exercise-park-scaled.jpg" alt="Suero Power Boost Energía Tijuana" /><span class="card-badge">Energía y Rendimiento</span></div>
           <div class="card-body">
             <h3>3. Sueroterapia Power Boost</h3>
+            <div class="subpage-price-pill"><span>$1,900 MXN</span></div>
             <p>Multivitamínico energético que impulsa tu rendimiento deportivo y laboral, favorece la regeneración neuronal y ayuda a aliviar síntomas de alergias estacionales.</p>
             <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Sueroterapia%20Power%20Boost" target="_blank" rel="noopener" class="btn btn-primary">Agendar Power Boost →</a>
           </div>
@@ -3937,6 +4155,7 @@ SUERO_BODY = """
           <div class="card-img"><img src="https://naramedspa.com/wp-content/uploads/2026/01/Sueroterapia-tijuana-1.jpg" alt="Megadosis Vitamina C Intravenosa en Tijuana Nara Med Spa" /><span class="card-badge">Inmunidad y Colágeno</span></div>
           <div class="card-body">
             <h3>4. Megadosis Vitamina C</h3>
+            <div class="subpage-price-pill"><span>$1,900 MXN</span></div>
             <p>Infusión antioxidante de alta concentración que fortalece el sistema inmunológico, estimula la síntesis natural de colágeno, combate el estrés oxidativo y aporta luminosidad a la piel.</p>
             <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola,%20quiero%20agendar%20Megadosis%20Vitamina%20C" target="_blank" rel="noopener" class="btn btn-primary">Agendar Vitamina C →</a>
           </div>
@@ -3969,75 +4188,90 @@ CONOCENOS_BODY = """
   <section class="section" id="equipo">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">✦ Especialistas con Cédula Profesional</div>
+        <div class="eyebrow">✦ Organigrama y Especialistas Certificadas</div>
         <h2>Conoce al Equipo de Nara Med Spa</h2>
-        <p>Profesionales apasionadas por la restauración estética, la salud de la piel y el trato cálido en cada visita.</p>
+        <p>Un equipo integrado con dirección dedicada, medicina estética certificada, cosmetología, masoterapia, enfermería clínica y recepción cálida en cada visita.</p>
+      </div>
+
+      <div class="org-chart-strip reveal-up" aria-label="Organigrama oficial de Nara Med Spa">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold-light);">✦ Organigrama Oficial · Nara Med Spa Tijuana</span>
+          <span style="font-size:0.8rem;color:#F1E4E2;">6 integrantes dedicadas a tu cuidado y bienestar</span>
+        </div>
+        <div class="org-chart-grid">
+          <div class="org-node is-director"><span>Dirección General</span><strong>Lic. Mónica Casillas · Directora</strong></div>
+          <div class="org-node"><span>Medicina Estética · Céd. 11777648</span><strong>Dra. Stephanie Flores · Médico Estético</strong></div>
+          <div class="org-node"><span>Cosmetología Clínica</span><strong>Sherlyne González · Cosmetóloga Cosmiatra</strong></div>
+          <div class="org-node"><span>Masoterapia y Corporal</span><strong>Sherlyn Carballo · Masoterapeuta</strong></div>
+          <div class="org-node"><span>Cuidados Clínicos y Sueroterapia IV</span><strong>Karen Rangel · Enfermera</strong></div>
+          <div class="org-node"><span>Atención al Paciente</span><strong>Sara Aguirre · Recepcionista</strong></div>
+        </div>
       </div>
 
       <div class="grid-3">
         <article class="card reveal-up">
           <div class="card-img portrait-team">
-            <img src="assets/img/equipo-dra-stephanie.webp" alt="Dra. Stephanie Flores Médico Estético" />
+            <img src="assets/img/equipo-monica-casillas.webp" alt="Lic. Mónica Casillas Directora de Nara Med Spa" />
+          </div>
+          <div class="card-body">
+            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Directora</span>
+            <h3>Lic. Mónica Casillas</h3>
+            <p>Directora de Nara Med Spa. Lidera la visión y experiencia integral de la clínica, brindando atención personalizada para que cada paciente exprese su verdadera esencia mediante protocolos seguros y trato cálido.</p>
+          </div>
+        </article>
+
+        <article class="card reveal-up">
+          <div class="card-img portrait-team">
+            <img src="assets/img/equipo-dra-stephanie.webp" alt="Dra. Stephanie Flores Médico Estético en Nara Med Spa" />
           </div>
           <div class="card-body">
             <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Médico Estético · CÉD. PROF. 11777648</span>
             <h3>Dra. Stephanie Flores</h3>
-            <p>Médico General con Maestría en Medicina Estética y Regenerativa y más de 5 años de experiencia restaurando la belleza y salud con trato cálido y humano.</p>
+            <p>Médico General con Maestría en Medicina Estética y Regenerativa y más de 5 años de experiencia restaurando la belleza y salud con protocolos seguros y trato cálido y humano.</p>
           </div>
         </article>
 
         <article class="card reveal-up">
           <div class="card-img portrait-team">
-            <img src="assets/img/equipo-sherline-gonzalez.webp" alt="Sherline González Cosmetóloga Cosmiatra en Nara Med Spa" />
+            <img src="assets/img/equipo-sherline-gonzalez.webp" alt="Sherlyne González Cosmetóloga Cosmiatra en Nara Med Spa" />
           </div>
           <div class="card-body">
             <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Cosmetóloga Cosmiatra</span>
-            <h3>Sherline González</h3>
-            <p>Soy Cosmetóloga Cosmiatra, apasionada por la estética, el cuidado de la piel y el bienestar integral. Me distingo por mi compromiso, profesionalismo y atención al detalle. Cuento con conocimientos en tratamientos faciales, corporales y aparatología estética, enfocados en mejorar la salud y apariencia de la piel mediante protocolos personalizados. Mi objetivo es brindar una atención ética, segura y de calidad, destacando la belleza natural de cada paciente y ofreciendo resultados que reflejen confianza, bienestar y armonía.</p>
+            <h3>Sherlyne González</h3>
+            <p>Cosmetóloga Cosmiatra apasionada por la estética, el cuidado de la piel y el bienestar integral. Especialista en tratamientos faciales, corporales y aparatología estética con protocolos personalizados que destacan tu belleza natural.</p>
           </div>
         </article>
 
         <article class="card reveal-up">
           <div class="card-img portrait-team">
-            <img src="assets/img/equipo-sherlyn-carballo.webp" alt="Sherlyn Carballo Especialista en Masoterapia y Estética Corporal en Nara Med Spa" />
+            <img src="assets/img/equipo-sherlyn-carballo.webp" alt="Sherlyn Carballo Masoterapeuta en Nara Med Spa" />
           </div>
           <div class="card-body">
-            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Especialista en Masoterapia y Estética Corporal</span>
+            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Masoterapeuta</span>
             <h3>Sherlyn Carballo</h3>
-            <p>Experta en técnicas de masaje terapéutico, relajante y estético, enfocada en el bienestar integral del cuerpo. Brindando tratamientos personalizados que ayudan a liberar tensiones musculares, favorecer la relajación, estimular la circulación y mejorar la sensación de bienestar, combinando técnicas manuales y aparatología estética para ofrecer una experiencia de cuidado y armonía.</p>
+            <p>Masoterapeuta experta en técnicas de masaje terapéutico, relajante, linfático, post quirúrgico y estético corporal, combinando técnicas manuales y aparatología para liberar tensiones y armonizar tu cuerpo.</p>
           </div>
         </article>
 
         <article class="card reveal-up">
           <div class="card-img portrait-team">
-            <img src="assets/img/equipo-karen-rangel.webp" alt="Karen Rangel Enfermera Cuidados Clínicos y Sueroterapia IV en Nara Med Spa" />
+            <img src="assets/img/equipo-karen-rangel.webp" alt="Karen Rangel Enfermera en Nara Med Spa" />
           </div>
           <div class="card-body">
             <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Enfermera · Cuidados Clínicos y Sueroterapia IV</span>
             <h3>Karen Rangel</h3>
-            <p>Enfermera especialista en cuidados clínicos y sueroterapia intravenosa. Atención médica personalizada, procedimientos estéticos y de salud, brindando calidez, seguridad y bienestar integral.</p>
+            <p>Enfermera especialista en cuidados clínicos y sueroterapia intravenosa. Acompaña procedimientos médicos y terapias de bienestar brindando calidez, seguridad y atención profesional en cada sesión.</p>
           </div>
         </article>
 
         <article class="card reveal-up">
           <div class="card-img portrait-team">
-            <img src="assets/img/equipo-monica-casillas.webp" alt="Lic. Mónica Casillas Asesora" />
+            <img src="assets/img/equipo-sara-aguirre.webp" alt="Sara Aguirre Recepcionista en Nara Med Spa" />
           </div>
           <div class="card-body">
-            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Asesora Clínica</span>
-            <h3>Lic. Mónica Casillas</h3>
-            <p>Brinda asesoría personalizada considerando a cada paciente como una obra de arte para expresar su verdadera esencia mediante tratamientos seguros.</p>
-          </div>
-        </article>
-
-        <article class="card reveal-up">
-          <div class="card-img portrait-team">
-            <img src="assets/img/equipo-sara-aguirre.webp" alt="Sara Aguirre Recepcionista" />
-          </div>
-          <div class="card-body">
-            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Recepción y Atención al Paciente</span>
+            <span style="font-size:0.74rem;font-weight:800;color:var(--rose-deep);text-transform:uppercase;">Recepcionista · Atención al Paciente</span>
             <h3>Sara Aguirre</h3>
-            <p>Con más de 6 años de experiencia en el rubro médico estético, garantiza que desde tu llegada vivas una experiencia amable, puntual y cálida.</p>
+            <p>Recepcionista con más de 6 años de experiencia en el rubro médico estético. Coordina tu agenda y garantiza que desde tu llegada al Consultorio 101 vivas una experiencia amable, puntual y cálida.</p>
           </div>
         </article>
       </div>
@@ -4172,7 +4406,7 @@ BLOG_BODY = """
 """
 
 # ===========================================================================
-# 10. CATÁLOGO COMPLETO DE SERVICIOS (servicios.html) — 57 TRATAMIENTOS
+# 10. CATÁLOGO COMPLETO Y LISTA DE PRECIOS OFICIAL (servicios.html) — 82 CONCEPTOS
 # ===========================================================================
 def build_servicios_body():
     total = len(SERVICE_CATALOG)
@@ -4189,15 +4423,26 @@ def build_servicios_body():
         items = [s for s in SERVICE_CATALOG if s["category"] == key]
         cards_html = ""
         for s in items:
-            wa_msg = quote(f"Hola Nara Med Spa, me interesa información y cotización de: {s['title']}")
-            search_blob = html_lib.escape(f"{s['title']} {label} {s['badge']} {s['desc']} {s['keywords']}")
+            price_str = s.get("price", "")
+            pack_str = s.get("pack", "")
+            wa_suffix = f" ({price_str})" if price_str else ""
+            wa_msg = quote(f"Hola Nara Med Spa, me interesa agendar o cotizar: {s['title']}{wa_suffix}")
+            search_blob = html_lib.escape(f"{s['title']} {label} {s['badge']} {price_str} {pack_str} {s['desc']} {s['keywords']}")
+            price_block = ""
+            if price_str:
+                pack_badge = f'<span class="catalog-price-pack">{html_lib.escape(pack_str)}</span>' if pack_str else ""
+                price_block = f"""
+              <div class="catalog-price-row">
+                <span class="catalog-price-main">{html_lib.escape(price_str)}</span>
+                {pack_badge}
+              </div>"""
             cards_html += f"""
             <article class="catalog-card" data-cat="{key}" data-search="{search_blob}">
               <div class="catalog-card-top">
                 <span class="catalog-cat-tag">{html_lib.escape(label)}</span>
                 <span style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">{html_lib.escape(s['badge'])}</span>
               </div>
-              <h3>{html_lib.escape(s['title'])}</h3>
+              <h3>{html_lib.escape(s['title'])}</h3>{price_block}
               <p>{html_lib.escape(s['desc'])}</p>
               <div class="catalog-card-actions">
                 <a href="{html_lib.escape(s['url'])}" class="btn-link-sm">Ver Tratamiento →</a>
@@ -4209,7 +4454,7 @@ def build_servicios_body():
       <section class="catalog-group" id="cat-{key}" data-group-cat="{key}">
         <div class="catalog-group-head">
           <div>
-            <span class="eyebrow" style="margin-bottom:4px;">✦ {len(items)} Tratamientos</span>
+            <span class="eyebrow" style="margin-bottom:4px;">✦ {len(items)} Servicios con Precio Oficial</span>
             <h2>{html_lib.escape(label)}</h2>
           </div>
           <a href="{html_lib.escape(cat_url)}" class="catalog-group-link">{html_lib.escape(cat_cta)}</a>
@@ -4222,16 +4467,16 @@ def build_servicios_body():
     return f"""
   <section class="page-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Inicio</a> / Catálogo de Servicios</div>
-      <div class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.45);">✦ {total} Tratamientos Vigentes · Zona Río, Tijuana</div>
-      <h1 style="max-width:860px;">Catálogo Completo de Servicios y Tratamientos</h1>
-      <p style="max-width:740px;">
-        Explora todos nuestros procedimientos de Medicina Estética, Rellenos y Armonización, Contorno de Ojos y PDRN, Dermatología y Corporal, Aparatología Avanzada, Cosmetología Clínica y Sueroterapia IV. Busca por nombre o síntoma y filtra por categoría al instante.
+      <div class="breadcrumb"><a href="index.html">Inicio</a> / Servicios y Lista de Precios</div>
+      <div class="eyebrow" style="background:rgba(201,164,106,0.18);color:var(--gold-light);border-color:rgba(201,164,106,0.45);">✦ {total} Servicios y Paquetes con Precios Oficiales en MXN · Zona Río, Tijuana</div>
+      <h1 style="max-width:860px;">Catálogo Completo de Servicios y Lista de Precios</h1>
+      <p style="max-width:760px;">
+        Consulta nuestra lista oficial de tratamientos de Medicina Estética, Rellenos Faciales (AH e.p.t.q.), Contorno de Ojos, Dérmicos y Corporales, Aparatología, Cosmetología Clínica, Sueroterapia IV y Paquetes Especiales. Filtra por categoría o busca por tratamiento al instante.
       </p>
 
       <div class="catalog-search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="search" id="catalogSearchInput" placeholder="Buscar tratamiento o síntoma (ej. verrugas, botox, picoláser, cavitación, suero NAD+)…" autocomplete="off" aria-label="Filtrar catálogo de servicios" />
+        <input type="search" id="catalogSearchInput" placeholder="Buscar tratamiento, precio o síntoma (ej. verrugas, botox, marcaje, limpieza básica, picoláser, suero NAD+)…" autocomplete="off" aria-label="Filtrar catálogo de servicios" />
         <button type="button" id="catalogSearchClear" class="home-search-clear" aria-label="Limpiar filtro">✕</button>
       </div>
 
@@ -4257,11 +4502,16 @@ def build_servicios_body():
 
       <div id="catalogEmptyState" style="display:none;" class="nara-search-empty">
         <strong style="display:block;color:#2A2220;font-size:1.05rem;margin-bottom:8px;">No encontramos tratamientos que coincidan con tu búsqueda</strong>
-        <p style="margin-bottom:16px;font-size:0.9rem;">Intenta con palabras clave como <em>verrugas, botox, labios, melasma, picoláser, microdermoabrasión</em> o <em>glutatión</em>.</p>
+        <p style="margin-bottom:16px;font-size:0.9rem;">Intenta con palabras clave como <em>verrugas, botox, labios, melasma, picoláser, limpieza básica, microdermoabrasión</em> o <em>glutatión</em>.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
           <button type="button" id="catalogEmptyReset" class="btn btn-outline" style="padding:10px 20px;font-size:0.84rem;">Ver Todos los {total} Servicios</button>
           <a href="https://api.whatsapp.com/send?phone=526632061157&text=Hola%20Nara%20Med%20Spa,%20necesito%20asesor%C3%ADa%20para%20elegir%20el%20tratamiento%20ideal" target="_blank" rel="noopener" class="btn btn-gold" style="padding:10px 20px;font-size:0.84rem;">Consultar por WhatsApp →</a>
         </div>
+      </div>
+
+      <div style="margin-top:36px;padding:18px 22px;background:#fff;border:1px solid var(--border-soft);border-radius:16px;font-size:0.82rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <span><strong>*Precios a partir de la cantidad mencionada.</strong> Todos los precios están expresados en pesos mexicanos (MXN) y pueden cambiar sin previo aviso.</span>
+        <span>¿Buscas otro tratamiento médico o cosmetológico? <a href="contacto.html#agendar" style="color:var(--rose-deep);font-weight:700;">Pregúntanos aquí →</a></span>
       </div>
     </div>
   </section>
@@ -4368,8 +4618,8 @@ def build_servicios_body():
 
 # Regenerar también Sueroterapia, Conócenos, Blog y el nuevo Catálogo Completo de Servicios
 write_page("sueroterapia.html", "Sueroterapia Intravenosa en Tijuana (NAD+, Glutatión, Power Boost, Vitamina C) | Nara Med Spa", "Sueroterapia IV en Zona Río, Tijuana: sueros intravenosos de NAD+, Glutatión, Power Boost y Megadosis de Vitamina C en Nara Med Spa.", "sueroterapia", SUERO_BODY)
-write_page("conocenos.html", "Quiénes Somos | Dra. Stephanie Flores y Equipo Médico — Nara Med Spa Tijuana", "Conoce la historia de Nara Med Spa en Zona Río, Tijuana, a la Dra. Stephanie Flores (Céd. Prof. 11777648), nuestro equipo de cosmetología y nuestras instalaciones en Torre Norte.", "conocenos", CONOCENOS_BODY)
+write_page("conocenos.html", "Quiénes Somos, Organigrama y Equipo | Lic. Mónica Casillas y Dra. Stephanie Flores — Nara Med Spa Tijuana", "Conoce el organigrama oficial de Nara Med Spa en Zona Río, Tijuana: Lic. Mónica Casillas (Directora), Dra. Stephanie Flores (Médico Estético · Céd. Prof. 11777648), Sherlyne González, Sherlyn Carballo, Karen Rangel, Sara Aguirre y nuestras instalaciones en Torre Norte.", "conocenos", CONOCENOS_BODY)
 write_page("blog.html", "Blog de Medicina Estética en Tijuana | PDRN, Labios, Rinomodelación y Botox — Nara Med Spa", "Artículos y guías médicas de Nara Med Spa Tijuana sobre ADN de salmón (PDRN), relleno de labios con ácido hialurónico, rinomodelación sin cirugía y toxina botulínica.", "blog", BLOG_BODY)
-write_page("servicios.html", "Catálogo Completo de Servicios y Tratamientos (57) | Nara Med Spa Tijuana", "Explora los 57 tratamientos vigentes de Nara Med Spa en Zona Río, Tijuana: toxina botulínica, rellenos, armonización, PDRN, dermatología, aparatología avanzada, cosmetología clínica y sueroterapia IV.", "servicios", build_servicios_body())
+write_page("servicios.html", f"Catálogo Completo de Servicios y Lista de Precios ({len(SERVICE_CATALOG)}) | Nara Med Spa Tijuana", f"Lista oficial de precios en MXN y catálogo completo de {len(SERVICE_CATALOG)} tratamientos y paquetes vigentes de Nara Med Spa en Zona Río, Tijuana: medicina estética, rellenos, aparatología, cosmetología clínica y sueroterapia IV.", "servicios", build_servicios_body())
 
 print("Actualizadas exitosamente las 15 paginas (incluyendo servicios.html) en:", OUT_DIR)
