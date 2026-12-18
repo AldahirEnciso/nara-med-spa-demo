@@ -1,0 +1,227 @@
+<title>Diagnóstico naramedspa.com</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: informe clínico de una columna; resumen en cifras, hallazgos filtrables por área y gravedad, plan por fases. */
+:root{
+  --bg:#f7f5f6; --surface:#ffffff; --ink:#231c20; --muted:#6c6168; --line:#e6dfe3;
+  --mauve:#8e5a72; --mauve-soft:#f1e6ec; --gold:#a8834a; --gold-soft:#f5eddf;
+  --crit:#b4233c; --crit-soft:#fbe9ec; --high:#b4621a; --high-soft:#fcefe2; --mid:#6a6f1d; --mid-soft:#f1f2df;
+  --ok:#2f7a55; --ok-soft:#e5f3ec;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131a; --surface:#211b24; --ink:#efe7ec; --muted:#a89ca5; --line:#382f3b;
+  --mauve:#d39bb7; --mauve-soft:#33242d; --gold:#d6b27a; --gold-soft:#2f2719;
+  --crit:#f08a9b; --crit-soft:#3a1d24; --high:#eca66a; --high-soft:#38271a; --mid:#c9cd7a; --mid-soft:#2c2d1a;
+  --ok:#7fd1a6; --ok-soft:#1b3127; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131a; --surface:#211b24; --ink:#efe7ec; --muted:#a89ca5; --line:#382f3b;
+  --mauve:#d39bb7; --mauve-soft:#33242d; --gold:#d6b27a; --gold-soft:#2f2719;
+  --crit:#f08a9b; --crit-soft:#3a1d24; --high:#eca66a; --high-soft:#38271a; --mid:#c9cd7a; --mid-soft:#2c2d1a;
+  --ok:#7fd1a6; --ok-soft:#1b3127; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--body);}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,5.5vw,3.5rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:6px}
+h3{font-size:1.35rem}
+p{margin:0}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mauve)}
+.lede{color:var(--muted);max-width:64ch;font-size:1.02rem}
+header.top{display:grid;gap:14px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.84rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+section{margin-top:52px;display:grid;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:grid;gap:4px}
+.stat .n{font-family:var(--display);font-size:2.4rem;font-weight:600;line-height:1;color:var(--crit);font-variant-numeric:tabular-nums}
+.stat .l{font-size:.86rem;color:var(--muted)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.area{border-top:3px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.area .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.area .name{font-weight:700}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:600 .82rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.list{display:grid;gap:10px}
+details.f{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.f summary{list-style:none;cursor:pointer;padding:15px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary .t{font-weight:650;min-width:0}
+details.f summary .a{font-size:.76rem;color:var(--muted);white-space:nowrap}
+details.f summary::after{content:"+";grid-column:3;font-size:1.2rem;color:var(--muted);display:none}
+.pill{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill.crit{color:var(--crit);background:var(--crit-soft)}
+.pill.high{color:var(--high);background:var(--high-soft)}
+.pill.mid{color:var(--mid);background:var(--mid-soft)}
+.body{padding:0 16px 16px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.body div{display:grid;gap:4px;min-width:0}
+.body h4{margin:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.body .fix h4{color:var(--ok)}
+code{font:.86em ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--mauve-soft);color:var(--ink);padding:1px 5px;border-radius:4px;word-break:break-word}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.bad{color:var(--crit)}
+.phases{display:grid;gap:14px}
+.phase{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.phase .when{display:grid;gap:2px;align-content:start}
+.phase .when b{font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--gold)}
+.phase .when span{font-size:.82rem;color:var(--muted)}
+.phase ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.solve{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.solve div{background:var(--ok-soft);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.solve b{color:var(--ok)}
+.cta{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:12px;justify-items:start}
+.btn{display:inline-block;background:var(--mauve);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
+:root[data-theme="dark"] .btn{color:#1b1418}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#1b1418}}
+.note{font-size:.84rem;color:var(--muted)}
+.empty{color:var(--muted);font-size:.9rem;padding:10px 2px}
+@media (max-width:620px){.phase{grid-template-columns:1fr;gap:8px}details.f summary{grid-template-columns:1fr}details.f summary .a{white-space:normal}}
+@media (prefers-reduced-motion:no-preference){details.f[open]{animation:in .18s ease-out}@keyframes in{from{transform:translateY(-3px)}to{transform:none}}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Nara Med Spa · Diagnóstico web</div>
+  <h1>Qué está frenando a naramedspa.com y cómo se corrige</h1>
+  <p class="lede">Revisamos página por página el sitio actual: diseño, experiencia del paciente, posicionamiento en Google y velocidad. Abajo está cada falla con lo que provoca y la corrección, ordenadas por gravedad, más un plan de trabajo por fases.</p>
+  <div class="meta"><span>Sitio: <b>naramedspa.com</b> (WordPress + Elementor)</span><span>Revisión: <b>noviembre 2026</b></span><span>Alcance: <b>65 páginas, 364 imágenes, 5 videos</b></span><span>Preparó: <b>Abundiss</b></span></div>
+</header>
+
+<section aria-labelledby="s-resumen">
+  <div><div class="eyebrow">Resumen</div><h2 id="s-resumen">Las cifras que más pesan</h2></div>
+  <div class="stats">
+    <div class="stat"><span class="n">0</span><span class="l">títulos <code>&lt;h1&gt;</code> y meta descripciones en Inicio, Conócenos y Contacto</span></div>
+    <div class="stat"><span class="n">46</span><span class="l">botones hechos como imagen PNG, sin texto que Google pueda leer</span></div>
+    <div class="stat"><span class="n">92</span><span class="l">fotos de la portada sin texto alternativo</span></div>
+    <div class="stat"><span class="n">6</span><span class="l">páginas que aparecen en Google con el nombre de otro tratamiento</span></div>
+    <div class="stat"><span class="n">30+</span><span class="l">hojas de estilo cargando en cada visita</span></div>
+  </div>
+  <div class="areas" id="areas"></div>
+  <div class="legend"><span style="--c:var(--crit)">Crítico: pierde pacientes hoy</span><span style="--c:var(--high)">Alto: afecta confianza o Google</span><span style="--c:var(--mid)">Medio: pulido y orden</span></div>
+</section>
+
+<section aria-labelledby="s-hallazgos">
+  <div><div class="eyebrow">Hallazgos</div><h2 id="s-hallazgos">21 fallas, una por una</h2><p class="lede">Toca cualquier falla para ver qué pasa, qué provoca y cómo se corrige.</p></div>
+  <div class="filters" role="group" aria-label="Filtrar hallazgos">
+    <button class="chip" data-f="area" data-v="all" aria-pressed="true">Todas las áreas</button>
+    <button class="chip" data-f="area" data-v="Diseño" aria-pressed="false">Diseño</button>
+    <button class="chip" data-f="area" data-v="Conversión" aria-pressed="false">Conversión</button>
+    <button class="chip" data-f="area" data-v="SEO" aria-pressed="false">Google (SEO)</button>
+    <button class="chip" data-f="area" data-v="Velocidad" aria-pressed="false">Velocidad</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="chip" data-f="sev" data-v="all" aria-pressed="true">Toda gravedad</button>
+    <button class="chip" data-f="sev" data-v="crit" aria-pressed="false">Solo críticos</button>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<section aria-labelledby="s-titulos">
+  <div><div class="eyebrow">Evidencia</div><h2 id="s-titulos">Páginas con el nombre equivocado en Google</h2><p class="lede">Al duplicar páginas en Elementor no se cambió el título. Quien busca "HIFU Tijuana" ve un resultado que dice "Zeus", y Google no sabe qué página mostrar para cada tratamiento.</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Dirección</th><th>Tratamiento real</th><th>Título que muestra Google</th></tr></thead>
+    <tbody>
+      <tr><td><code>/faciales/</code></td><td>Limpiezas faciales</td><td class="bad">Aumento de labios – Nara Med Spa</td></tr>
+      <tr><td><code>/hifu/</code></td><td>Ultraformer HIFU</td><td class="bad">Zeus – Nara Med Spa</td></tr>
+      <tr><td><code>/adn-de-salmon-facial/</code></td><td>ADN de salmón (PDRN)</td><td class="bad">Levantamiento facial – Nara Med Spa</td></tr>
+      <tr><td><code>/nutricion-y-elasticidad-facial/</code></td><td>Skinbooster de ácido hialurónico</td><td class="bad">ADN de salmon facial – Nara Med Spa</td></tr>
+      <tr><td><code>/relleno-de-gluteos/</code></td><td>Relleno de glúteos sin cirugía</td><td class="bad">Sudoración excesiva – Nara Med Spa</td></tr>
+      <tr><td><code>/eliminacion-de-verrugas/</code></td><td>Eliminación de verrugas con plasma</td><td class="bad">Despigmentante manchas difíciles – Nara Med Spa</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s-plan">
+  <div><div class="eyebrow">Plan de trabajo</div><h2 id="s-plan">Qué corregir primero</h2><p class="lede">El orden sigue el daño: primero lo que hoy hace que un paciente se vaya, después lo que baja la confianza y al final lo que suma posiciones en Google.</p></div>
+  <div class="phases">
+    <div class="phase"><div class="when"><b>Fase 1</b><span>Semana 1 · urgente</span></div><ul>
+      <li>Corregir el enlace de Bruxismo (<code>/broxismo/</code> da error 404).</li>
+      <li>Despublicar <code>/lead-magnet-guia-gratuita/</code>, <code>/sample-page/</code> y <code>/cont/</code>.</li>
+      <li>Poner formulario en Contacto y reparar el script de Kommo que falla en consola.</li>
+      <li>Corregir los 6 títulos cruzados de la tabla anterior.</li>
+      <li>Dejar una sola cuenta de Instagram en todo el sitio.</li></ul></div>
+    <div class="phase"><div class="when"><b>Fase 2</b><span>Semanas 2 a 4 · rediseño</span></div><ul>
+      <li>Montar el nuevo diseño: botones reales en lugar de PNG, video de portada limpio y menú que no se tape.</li>
+      <li>Galería de antes y después con comparador y álbumes por tratamiento.</li>
+      <li>Testimonios reales en la portada, sin el texto "Designation".</li>
+      <li>Agendador que arma el mensaje de WhatsApp con tratamiento, zona y horario.</li></ul></div>
+    <div class="phase"><div class="when"><b>Fase 3</b><span>Mes 2 · Google</span></div><ul>
+      <li>Un <code>&lt;h1&gt;</code> y meta descripción por página, pensados para "Tijuana" y "Zona Río".</li>
+      <li>Texto alternativo en todas las fotos y compresión a WebP.</li>
+      <li>Datos estructurados de clínica médica (dirección, cédula, horarios, tratamientos).</li>
+      <li>Reescribir los 4 artículos del blog, que hoy repiten el mismo párrafo.</li>
+      <li>Redirigir las direcciones con faltas (<code>/contorno-mandubular/</code>) a la versión correcta.</li></ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="s-prototipo">
+  <div><div class="eyebrow">Lo que ya está resuelto</div><h2 id="s-prototipo">El prototipo nuevo ya corrige esto</h2></div>
+  <div class="solve">
+    <div><b>Diseño</b><span>Botones reales con animación, video sin bloques negros, menú fijo que no se tapa y contraste legible en todas las secciones.</span></div>
+    <div><b>Conversión</b><span>Simulador facial por zonas, calculadora de paquetes, agendador por WhatsApp y 55+ casos reales en álbumes.</span></div>
+    <div><b>Google</b><span>Un título principal por página, meta descripciones, texto alternativo en cada foto y datos de clínica médica.</span></div>
+    <div><b>Velocidad</b><span>Una sola hoja de estilos, fotos con carga diferida y nada de plugins pesados.</span></div>
+  </div>
+  <div class="cta">
+    <h3>Mira el sitio nuevo</h3>
+    <p class="note">14 páginas con las fotos, videos, equipo médico y tratamientos reales de Nara Med Spa.</p>
+    <a class="btn" href="https://aldahirenciso.github.io/nara-med-spa-demo/" target="_blank" rel="noopener">Abrir el prototipo</a>
+  </div>
+</section>
+</div>
+
+<script>
+const F=[
+ ["Diseño","crit","Botones hechos con imágenes PNG","\"Agenda tu cita\", redes sociales y los 46 tratamientos son imágenes exportadas (<code>Sin-titulo-1_00XX_BOTON.png</code>).","Se ven borrosos en celular, pesan, no reaccionan al dedo ni al cursor y Google no lee su texto.","Botones reales en HTML y CSS, nítidos en cualquier pantalla y con el nombre del tratamiento como texto."],
+ ["Diseño","crit","Cuadro negro sobre el video de portada","Un contenedor oscuro mal ajustado del reproductor de Vimeo tapa la mitad izquierda del video de bienvenida, en computadora y celular.","Lo primero que ve el paciente es un error de diseño.","Video a pantalla limpia con portada propia y botón de reproducir."],
+ ["Diseño","high","El video tapa el menú en celular","Al abrir el menú, el reproductor queda por encima del panel y oculta las opciones.","El paciente en celular no puede navegar mientras el video esté en pantalla.","Ordenar las capas: barra de navegación fija siempre arriba de cualquier contenido."],
+ ["Diseño","high","Logotipo encimado en títulos y fotos","En <code>/conocenos/</code>, <code>/lineas-de-expresion/</code>, <code>/ojeras/</code> y <code>/relleno-de-menton/</code> un logotipo vertical flotante cae sobre los títulos y corta los antes y después.","Las fotos de resultados, que son lo que más vende, se ven cortadas.","Quitar el logotipo flotante; la marca vive en la barra superior."],
+ ["Diseño","high","Texto blanco sobre fondo crema","En la sección de Aparatología de la portada el encabezado y la descripción son blancos sobre beige claro.","El texto prácticamente no se lee.","Combinaciones de color con contraste suficiente para lectura (norma AA)."],
+ ["Diseño","mid","WhatsApp encima del botón de subir","El botón flotante de WhatsApp tapa en parte el de regresar arriba.","Toques equivocados en celular.","Un solo botón flotante, con espacio respecto al borde."],
+ ["Diseño","mid","Carrusel de resultados duplicado","Las tarjetas de \"¡Resultados sin cirugías!\" se clonaron y todas conservan oculto el texto \"Aumento de labios\", aun en nariz, mentón, toxina y glúteos.","Google y los lectores de pantalla leen la misma etiqueta en todos los resultados.","Cada caso con su propio nombre de tratamiento."],
+ ["Conversión","crit","Enlace roto a Bruxismo","El botón de Bruxismo de la portada apunta a <code>/broxismo/</code> (con o).","Quien busca ese tratamiento llega a una página de error 404.","Corregir el enlace y redirigir la dirección mal escrita."],
+ ["Conversión","crit","Páginas de relleno publicadas","<code>/lead-magnet-guia-gratuita/</code> muestra \"Añade aquí tu texto de cabecera\" y lorem ipsum; <code>/sample-page/</code> sigue activa y <code>/cont/</code> tiene el título cortado.","Si un paciente o Google llega ahí, el sitio se ve abandonado.","Despublicarlas y redirigirlas a páginas reales."],
+ ["Conversión","crit","Contacto sin formulario y script de Kommo roto","<code>/contacto/</code> no tiene formulario y la consola marca <code>Uncaught TypeError: Cannot read properties of null</code> en <code>amoforms.js</code>.","El paciente que no usa WhatsApp no tiene cómo dejar sus datos, y esos prospectos no llegan a Kommo.","Formulario funcional conectado a Kommo, más botón directo a WhatsApp."],
+ ["Conversión","high","Testimonios escondidos y con \"Designation\"","Las reseñas no están en la portada; en <code>/promociones/</code> todas dicen \"Designation\" bajo el nombre porque no se editó el texto del plugin.","Las reseñas pierden credibilidad justo donde deberían darla.","Testimonios reales en la portada con el tratamiento que se hizo cada paciente."],
+ ["Conversión","high","Faltas de ortografía en direcciones y títulos","<code>/contorno-mandubular/</code>, \"en de pilación láser\", \"piensan de nosostros\", y los 4 artículos del blog repiten el mismo párrafo.","En una clínica médica, las faltas bajan la confianza.","Corregir textos y redirigir direcciones mal escritas a las correctas."],
+ ["Conversión","high","Sin forma de filtrar tratamientos","Más de 35 procedimientos como botones sueltos, sin buscador ni filtro, y sin forma de pedir valoración antes de saltar a WhatsApp.","El paciente indeciso no encuentra su tratamiento y se va.","Catálogo por categorías con buscador y un agendador que prepara el mensaje de WhatsApp."],
+ ["Conversión","mid","Redes y enlaces contradictorios","Dos cuentas de Instagram (<code>@naramedspa</code> y <code>@nara_medspa</code>), enlaces con <code>http://www.</code> en Sueroterapia y un botón del menú que lleva a <code>/category/uncategorized/</code>.","Seguidores repartidos y caminos sin salida.","Una sola cuenta oficial y enlaces internos revisados."],
+ ["SEO","crit","Títulos de Google cruzados","6 páginas clonadas conservan el título de otro tratamiento (ver la tabla de evidencia).","Google muestra el nombre equivocado y no posiciona la página correcta.","Título y descripción únicos por página."],
+ ["SEO","crit","Sin título principal ni meta descripción","Inicio, Conócenos y Contacto no tienen <code>&lt;h1&gt;</code> ni <code>&lt;meta name=\"description\"&gt;</code>.","Google no sabe de qué trata la página ni qué texto mostrar en los resultados.","Un <code>&lt;h1&gt;</code> por página orientado a \"medicina estética en Zona Río, Tijuana\" y meta descripciones escritas a mano."],
+ ["SEO","high","Fotos sin texto alternativo","Las 92 imágenes de la portada tienen <code>alt=\"\"</code> vacío.","Los antes y después no aparecen en Google Imágenes, una fuente real de pacientes.","Texto alternativo descriptivo en cada foto (tratamiento y zona)."],
+ ["SEO","mid","Párrafos marcados como títulos","Biografías y listas de beneficios están dentro de <code>&lt;h2&gt;</code>, mientras los títulos de sección usan <code>&lt;h5&gt;</code>.","Google recibe una estructura de la página al revés.","Jerarquía ordenada: un <code>h1</code>, secciones en <code>h2</code>, texto en párrafos."],
+ ["SEO","mid","Sin datos estructurados de clínica","No hay marcado de clínica médica con dirección, horarios ni cédula profesional.","Se pierde la ficha enriquecida en Google y en mapas.","Datos estructurados de clínica médica con Torre Norte Consultorio 505, cédula y tratamientos."],
+ ["Velocidad","high","Más de 30 hojas de estilo","Cada visita descarga más de 30 archivos CSS de distintos plugins.","La página tarda en mostrarse, sobre todo con datos móviles, y Google lo penaliza.","Una sola hoja de estilos propia."],
+ ["Velocidad","high","Fotos PNG sin comprimir","Imágenes PNG de hasta 2048 px se cargan tal cual, aun en celular.","Consumo alto de datos y portada lenta.","Fotos en WebP al tamaño de la pantalla y con carga diferida."]
+];
+const SEV={crit:"Crítico",high:"Alto",mid:"Medio"};
+const AREAS=["Diseño","Conversión","SEO","Velocidad"],LAB={SEO:"Google (SEO)"};
+const st={area:"all",sev:"all"};
+document.getElementById("areas").innerHTML=AREAS.map(a=>{
+  const r=F.filter(f=>f[0]===a),c=k=>r.filter(f=>f[1]===k).length;
+  const seg=["crit","high","mid"].map(k=>c(k)?`<i style="flex:${c(k)};background:var(--${k})"></i>`:"").join("");
+  return `<div class="area"><div class="row"><span class="name">${LAB[a]||a}</span><span class="note">${r.length} fallas · ${c("crit")} críticas</span></div><div class="bar" aria-hidden="true">${seg}</div></div>`}).join("");
+function draw(){
+  const rows=F.filter(f=>(st.area==="all"||f[0]===st.area)&&(st.sev==="all"||f[1]===st.sev));
+  document.getElementById("list").innerHTML=rows.length?rows.map(f=>`<details class="f"><summary><span class="pill ${f[1]}">${SEV[f[1]]}</span><span class="t">${f[2]}</span><span class="a">${LAB[f[0]]||f[0]}</span></summary><div class="body"><div><h4>Qué pasa</h4><p>${f[3]}</p></div><div><h4>Qué provoca</h4><p>${f[4]}</p></div><div class="fix"><h4>Cómo se corrige</h4><p>${f[5]}</p></div></div></details>`).join(""):'<p class="empty">No hay fallas con ese filtro.</p>';
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  st[b.dataset.f]=b.dataset.v;
+  document.querySelectorAll(`.chip[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  draw();}));
+draw();
+</script>

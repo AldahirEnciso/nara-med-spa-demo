@@ -1,0 +1,69 @@
+# PROYECTO COMPARTIDO (Co-Cerebro Antigravity ↔ Claude) — Nara Med Spa
+
+## 1. Cerebro Activo y Rol
+- **Proyecto:** Rediseño Web Multi-Página + Auditoría Crítica para **Nara Med Spa** (`naramedspa.com`)
+- **Carpeta local del proyecto:** `E:\PROYECTOS-ANTIGRAVITY\nara-med-spa`
+- **Repositorio GitHub / GitHub Pages activo:**
+  - Repo: `https://github.com/AldahirEnciso/nara-med-spa-demo`
+  - Prototipo en vivo: `https://aldahirenciso.github.io/nara-med-spa-demo/`
+  - Auditoría en vivo: `https://aldahirenciso.github.io/nara-med-spa-demo/auditoria.html`
+- **Turno actual:** **Claude** (Detalles finales, refinamiento de copy/micro-interacciones y revisión cruzada).
+
+---
+
+## 2. Plan y Estado de Tareas
+- [x] Inspección exhaustiva de `https://naramedspa.com/` (API REST WP: 364 medios, 65 páginas, 5 videos, equipo médico, testimonios).
+- [x] Reporte de puntos negativos y áreas de mejora (`auditoria.html`).
+- [x] Arquitectura multi-página de 14 páginas + `auditoria.html` (15 archivos HTML en total).
+- [x] Mega-Menú desplegable de 5 columnas con puente invisible (`::before`) y retardo `360ms` para que no se cierre al mover el cursor.
+- [x] Simulador Anatómico Facial Interactivo (`#simulador-facial`) con 7 pines calibrados sobre el rostro y comparativa *"Si te lo realizas a tiempo vs. Si lo dejas pasar"*.
+- [x] Comparador Arrastrable Real de Antes/Después (`Drag Slider`) que separa la mitad superior (`ANTES REAL`) y la mitad inferior (`DESPUÉS REAL`) de las fotos compuestas de Nara.
+- [x] 7 Álbumes interactivos en modal con 55+ fotos reales agrupadas por procedimiento.
+- [x] Calculadora interactiva de Paquetes, Promociones y Ahorro vs. San Diego y Cirugía (`#calculadora-paquetes`).
+- [x] Mapa interactivo en vivo de Torre Norte Consultorio 505 (Zona Río) + Calculador de rutas desde Garita San Ysidro, Otay, Aeropuerto y Playas.
+- [ ] **Pendiente para Claude:** Pulir detalles finales que pida el usuario y hacer `git commit` + `git push origin main` para actualizar automáticamente el link de GitHub Pages.
+
+---
+
+## 3. Bitácora de Cambios y Estructura de Archivos
+Todos los archivos viven en `E:\PROYECTOS-ANTIGRAVITY\nara-med-spa`:
+
+1. **Generador maestro en Python:**
+   - `generate_site.py`: Script que genera de forma centralizada las 14 páginas del prototipo (compartiendo CSS, Mega-Menú, Footer, álbumes JSON de las 55+ fotos y widgets interactivos).
+   - **Tip para Claude:** Si quieres hacer un cambio global (en el menú, estilos, colores, footer o widgets compartidos), edita `generate_site.py` y ejecuta `python generate_site.py`. Si quieres editar solo la auditoría, edita directamente `auditoria.html`.
+2. **Páginas HTML generadas:**
+   - `index.html` (Portada con Hero + Video Vimeo, Simulador Facial 7 zonas, Comparador Arrastrable, 7 Álbumes, Calculadora de Paquetes/Ahorro, Tarjetas de Subpáginas, Sueroterapia Destacada y Mapa Zona Río).
+   - `auditoria.html` (Diagnóstico exclusivo de puntos negativos + puntos para mejorar de `naramedspa.com`).
+   - `antes-y-despues.html` (Comparador arrastrable + los 7 álbumes completos desplegados con 55+ casos reales).
+   - `sueroterapia.html` (Servicio destacado: los 7 sueros IV — NAD+, Glutatión, Biodefense, Stress Relief, Power Boost, Anti Aging y Vitamina C).
+   - `servicio-labios.html` (Aumento y diseño de labios + video + comparador + 10 casos + FAQs).
+   - `servicio-rinomodelacion.html` (Rinomodelación sin cirugía + video + comparador + 10 casos + FAQs).
+   - `servicio-toxina-botulinica.html` (Botox, Baby Botox, Bruxismo, Sonrisa Gingival y Sudoración + video + 6 casos + FAQs).
+   - `servicio-armonizacion-facial.html` (Armonización, Mandíbula, Mentón y Pómulos + video + 7 casos).
+   - `servicio-pdrn-rejuvenecimiento.html` (ADN de Salmón PDRN, Ojeras, Colágeno e Hilos PDO + 6 casos).
+   - `servicio-aparatologia.html` (Ultraformer HIFU, Láser CO2, Zeus RF y Soprano Titanium + video + 7 casos).
+   - `servicio-piel-corporal.html` (Acné, Melasma, Glúteos sin cirugía con video Vimeo `1027023903`, Control de Peso Tirzepatida y Várices + 9 casos).
+   - `servicio-cosmetologia.html` (Limpiezas faciales, masajes y moldeo corporal + video + galería).
+   - `conocenos.html` (Historia, filosofía, equipo médico con Céd. Prof. `11777648` y galería de instalaciones en Torre Norte).
+   - `blog.html` (4 artículos completos para SEO: PDRN, Labios, Rinomodelación y Toxina Botulínica).
+   - `contacto.html` (Mapa interactivo en vivo + calculador de tiempo desde garitas + formulario que prellena WhatsApp `+52 663 206 1157`).
+
+---
+
+## 4. Cómo Publicar Cambios al Link Compartible
+Después de hacer cualquier ajuste en `E:\PROYECTOS-ANTIGRAVITY\nara-med-spa`, basta con correr:
+```bash
+git add -A && git commit -m "Ajustes finales Claude" && git push origin main
+```
+En ~40 segundos se actualiza automáticamente `https://aldahirenciso.github.io/nara-med-spa-demo/`.
+
+---
+
+## 5. Turno Claude — 2026-11-24
+- Artefacto **Diagnóstico** (21 fallas filtrables, evidencia, plan en 3 fases): https://claude.ai/artifact/Y8wd8th7ZQWSSneXJQ2iMS — fuente `_entregables/diagnostico-nara.html`.
+- Artefacto **Prototipo para cliente** (14 páginas): https://claude.ai/artifact/AqFM6ZtCCsx2dDyw5HKbzA — se arma con `python build_artefacto.py` → `_artefacto/`.
+  - El visor de artefactos bloquea imágenes externas e iframes: el script baja las 92 fotos a WebP locales (6.3 MB), cambia YouTube/Vimeo/mapa por tarjetas que abren en otra pestaña y `window.open` por enlace.
+  - Los HTML originales y GitHub Pages no se tocaron. Tras regenerar con `generate_site.py`, correr `build_artefacto.py` y republicar.
+- Ojo: mientras trabajaba apareció `build_claude_artifact.py` + `NARA-ARTEFACTO-CLAUDE-COMPLETO.html` (no son míos). Ese bundle deja las fotos apuntando a naramedspa.com, que el artefacto bloquea.
+- Pendiente de validar con el usuario: precios de la calculadora (p. ej. $3,200–$4,800 MXN, $75,000 MXN cirugía) — confirmar que son reales de Nara antes de enviar.
+- Sin commit/push en este turno.
